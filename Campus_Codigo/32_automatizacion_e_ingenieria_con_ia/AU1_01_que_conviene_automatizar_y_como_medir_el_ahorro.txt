@@ -1,0 +1,17 @@
+# Automatización e Ingeniería con IA · AU1 · Qué conviene automatizar y cómo medir el ahorro
+#
+# EXPLICADO FÁCIL:
+# Si haces la misma tarea aburrida cada semana, esa es la primera candidata: una
+# máquina nunca se cansa ni se equivoca por distracción.
+#
+# FÓRMULAS / SINTAXIS:
+#   repetitiva
+#   reglas claras
+#   alto volumen
+#   ahorro = tiempo × frecuencia × costo − costo de automatizar
+
+Ejemplo: conciliar facturas
+• 30 min por día × 22 días = 11 h/mes
+• Costo de la hora: $12 → $132/mes
+• Automatizar: 16 h de desarrollo = $192 una vez + $20/mes mantenimiento
+• Recuperación: $192 / ($132 − $20) ≈ 1,7 meses

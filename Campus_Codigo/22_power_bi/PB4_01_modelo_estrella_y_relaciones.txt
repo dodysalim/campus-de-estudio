@@ -1,0 +1,23 @@
+# Power BI · PB4 · Modelo estrella y relaciones
+#
+# EXPLICADO FÁCIL:
+# Un buen modelo es como una estrella: en el centro la tabla de hechos (las ventas) y
+# alrededor las tablas de dimensiones (clientes, productos, fechas) que describen cada
+# venta. Así los filtros fluyen de las dimensiones hacia los hechos.
+#
+# FÓRMULAS / SINTAXIS:
+#   hechos / dimensiones
+#   1:*
+#   filtro unidireccional
+#   tabla de fechas
+#   USERELATIONSHIP
+#   claves numéricas
+
+Ventas (hechos): IdVenta, IdProducto, IdCliente, Fecha, Cantidad, Total
+Producto (dim): IdProducto, Nombre, Categoría
+Cliente  (dim): IdCliente, Nombre, Ciudad
+Fecha    (dim): Fecha, Año, Mes, Trimestre
+
+Relaciones: Producto[IdProducto] 1 → * Ventas[IdProducto]
+            Cliente[IdCliente]  1 → * Ventas[IdCliente]
+            Fecha[Fecha]        1 → * Ventas[Fecha]

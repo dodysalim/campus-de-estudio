@@ -1,0 +1,23 @@
+# Power BI · PB2 · Medidas DAX: SUM, COUNT y DIVIDE
+#
+# EXPLICADO FÁCIL:
+# Una medida es una fórmula que se recalcula según lo que mires: si filtras por Quito,
+# suma solo Quito; si eliges marzo, suma marzo. Es como una calculadora inteligente
+# que se adapta al filtro.
+#
+# FÓRMULAS / SINTAXIS:
+#   Medida = SUM(Tabla[Col])
+#   COUNTROWS(Tabla)
+#   DISTINCTCOUNT()
+#   SUMX(Tabla, [a] * [b])
+#   DIVIDE(a, b)
+
+Ingresos = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])
+Pedidos = COUNTROWS(Ventas)
+Ticket Promedio = DIVIDE([Ingresos], [Pedidos])
+
+# --- RESULTADO ESPERADO ---
+# Con los datos del ejemplo de este libro (7 pedidos):
+# Ingresos = 1985
+# Pedidos = 7
+# Ticket Promedio = 283,57

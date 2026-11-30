@@ -1,0 +1,14 @@
+# Ciencia de Datos · 12 · Programación orientada a objetos
+#
+# EXPLICADO FÁCIL:
+# Una clase es un molde de galletas; los objetos son las galletas. El molde «Fruta»
+# define que toda fruta tiene color y peso; luego creas una manzana y una pera. La
+# herencia permite que «Manzana» herede todo de «Fruta» y agregue lo suyo.
+#
+# FÓRMULAS / SINTAXIS:
+#   class Perro:
+#     def __init__(self, nombre):
+#         self.nombre = nombre
+
+class Animal: def hablar(self): ...
+class Gato(Animal): def hablar(self): return "Miau"  # herencia + polimorfismo

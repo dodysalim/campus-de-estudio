@@ -1,0 +1,17 @@
+# IA Generativa · GA1 · La arquitectura Transformer y la atención
+#
+# EXPLICADO FÁCIL:
+# Al leer 'el banco del parque', tu cerebro presta atención a 'parque' para saber que
+# no es un banco financiero. La atención hace eso: cada palabra mira a las demás para
+# entender su contexto.
+#
+# FÓRMULAS / SINTAXIS:
+#   Atención = softmax(QKᵀ/√d)·V
+#   cabezas múltiples
+#   máscara causal
+#   temperatura
+#   top-p
+
+Temperatura = 0,2  → respuestas más deterministas y conservadoras
+Temperatura = 1,0  → más variedad y creatividad
+top-p = 0,9        → muestrea solo entre los tokens que suman 90 % de probabilidad

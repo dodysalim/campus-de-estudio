@@ -1,0 +1,27 @@
+# Power BI · PB4 · DAX: contexto de filtro y CALCULATE
+#
+# EXPLICADO FÁCIL:
+# El mismo número cambia según dónde lo mires: ventas totales, ventas de Quito, ventas
+# de Quito en 2026. Ese 'dónde' es el contexto de filtro. CALCULATE te deja cambiar el
+# contexto a voluntad, como cambiar de lente.
+#
+# FÓRMULAS / SINTAXIS:
+#   CALCULATE
+#   FILTER
+#   ALL
+#   REMOVEFILTERS
+#   SUMX
+#   VAR / RETURN
+#   transición de contexto
+
+Ventas Quito = CALCULATE ( [Ventas], Cliente[Ciudad] = "Quito" )
+
+% del Total =
+VAR Parcial = [Ventas]
+VAR Total   = CALCULATE ( [Ventas], REMOVEFILTERS ( Producto ) )
+RETURN DIVIDE ( Parcial, Total )
+
+Margen = SUMX ( Ventas, Ventas[Cantidad] * ( Ventas[Precio] - Ventas[Costo] ) )
+
+# --- RESULTADO ESPERADO ---
+# Con 4 productos y Quito = 815 de un total de 1.675: % del Total = 48,66 %

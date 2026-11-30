@@ -1,0 +1,29 @@
+# Power BI · PB1 · Limpiar y transformar datos
+#
+# EXPLICADO FÁCIL:
+# Los datos casi siempre llegan sucios. Limpiarlos es como lavar y pelar las verduras
+# antes de cocinar: sin eso, el plato sale mal. Estas son las tareas de limpieza más
+# comunes.
+#
+# FÓRMULAS / SINTAXIS:
+#   Quitar duplicados
+#   Cambiar tipo
+#   Reemplazar valores
+#   Dividir columna
+#   Unpivot
+#   Columna condicional
+#   Fill Down
+
+let
+    Origen = Excel.CurrentWorkbook(){[Name="Ventas"]}[Content],
+    SinDuplicados = Table.Distinct(Origen),
+    SinVacios = Table.SelectRows(SinDuplicados, each [Cantidad] <> null),
+    Total = Table.AddColumn(SinVacios, "Total", each [Cantidad] * [Precio], type number),
+    Texto = Table.TransformColumns(Total, {{"Producto", Text.Proper, type text}})
+in
+    Texto
+
+# --- RESULTADO ESPERADO ---
+# Producto  | Cantidad | Precio | Total
+# Laptop    | 1        | 800    | 800
+# Mouse     | 2        | 15     | 30

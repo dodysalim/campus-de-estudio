@@ -1,0 +1,16 @@
+# Automatización e Ingeniería con IA · AU2 · Humano en el circuito y flujos de aprobación
+#
+# EXPLICADO FÁCIL:
+# Un copiloto no pilota solo: la IA propone, la persona decide en lo importante.
+#
+# FÓRMULAS / SINTAXIS:
+#   autonomía por riesgo
+#   aprobación
+#   evidencia visible
+#   sombra → sugerencia → automático
+#   muestreo de auditoría
+
+Matriz de autonomía:
+Riesgo bajo (clasificar un correo)   → automático + auditoría 5 %
+Riesgo medio (responder al cliente) → IA redacta, persona aprueba
+Riesgo alto (reembolso > $500)      → decisión humana con resumen de la IA

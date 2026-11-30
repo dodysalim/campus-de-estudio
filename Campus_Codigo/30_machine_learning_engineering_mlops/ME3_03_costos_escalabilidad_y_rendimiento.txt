@@ -1,0 +1,19 @@
+# Machine Learning Engineering (MLOps) · ME3 · Costos, escalabilidad y rendimiento
+#
+# EXPLICADO FÁCIL:
+# Un modelo perfecto que cuesta más de lo que gana no sirve. Un senior piensa en
+# dólares y milisegundos.
+#
+# FÓRMULAS / SINTAXIS:
+#   latencia p95
+#   throughput
+#   cuantización
+#   destilación
+#   autoescalado
+#   SLO
+#   costo / 1000 predicciones
+
+Decisión de ingeniería (ejemplo):
+Modelo A: AUC 0,91 · 220 ms · $4,0 / 1000 predicciones
+Modelo B: AUC 0,90 · 25 ms · $0,3 / 1000 predicciones
+→ Elegir B si el SLO es 100 ms; la diferencia de 0,01 AUC no justifica 13× el costo.

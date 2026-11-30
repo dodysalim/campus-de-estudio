@@ -1,0 +1,21 @@
+# Full Stack: Backend · BE3 · Monolito, microservicios y diseño de sistemas
+#
+# EXPLICADO FÁCIL:
+# Una ciudad pequeña funciona con una sola alcaldía; una metrópolis necesita distritos
+# con sus propias oficinas, pero entonces hay que coordinarlos.
+#
+# FÓRMULAS / SINTAXIS:
+#   monolito modular
+#   microservicios
+#   eventos
+#   saga
+#   CQRS
+#   sharding
+#   réplicas
+#   CAP
+#   estimaciones
+
+Estimación (ejemplo): 1 M de usuarios, 10 peticiones/día cada uno
+→ 10 M/día ≈ 116 peticiones/segundo promedio, ~350 en pico (×3)
+→ 1 instancia atiende ~100 rps → ≈ 4 instancias + balanceador
+→ lecturas 90 %: caché + réplicas de lectura

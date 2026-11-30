@@ -1,0 +1,13 @@
+# Ciencia de Datos · 13 · Excel: fórmulas, tablas dinámicas y Power Query
+#
+# EXPLICADO FÁCIL:
+# Excel es la navaja suiza de los datos. Las fórmulas calculan solas; BUSCARX
+# encuentra información en otra tabla como buscar un nombre en la lista de contactos;
+# la tabla dinámica resume miles de filas arrastrando campos, como pedir «ventas por
+# mes y por ciudad» en segundos.
+#
+# FÓRMULAS / SINTAXIS:
+#   =SUMAR.SI(rango_criterio; criterio; rango_suma)
+#   =BUSCARX(valor; matriz_busqueda; matriz_resultado)
+
+=SI(B2>=7;"Aprobado";"Reprobado")

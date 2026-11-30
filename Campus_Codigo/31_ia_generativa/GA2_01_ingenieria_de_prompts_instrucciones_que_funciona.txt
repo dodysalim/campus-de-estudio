@@ -1,0 +1,22 @@
+# IA Generativa · GA2 · Ingeniería de prompts: instrucciones que funcionan
+#
+# EXPLICADO FÁCIL:
+# Es como darle una tarea a un practicante brillante pero que no sabe nada de tu
+# empresa: sé claro, da contexto, ejemplos y el formato exacto que esperas.
+#
+# FÓRMULAS / SINTAXIS:
+#   rol
+#   contexto
+#   tarea
+#   restricciones
+#   formato
+#   few-shot
+#   delimitadores
+#   iterar con evaluaciones
+
+Rol: Eres analista de atención al cliente.
+Tarea: Clasifica el mensaje en {facturación, técnico, ventas}.
+Reglas: responde solo con JSON; si no encaja, usa "otro".
+Ejemplo:
+  Mensaje: «No me llega la factura» → {"categoria":"facturación"}
+Mensaje: «"""{texto}"""»

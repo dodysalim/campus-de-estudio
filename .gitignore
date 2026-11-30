@@ -1,0 +1,19 @@
+# Archivos locales y temporales
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Entornos y cachés de desarrollo
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Variables y credenciales locales
+.env
+.env.*
+!.env.example

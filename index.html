@@ -1,5 +1,11 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Campus de Estudio: cursos, libros, ejercicios, herramientas y aplicación Android para estudiar en un solo lugar.">
+<meta name="theme-color" content="#f4f1ec">
 <title>Campus de Estudio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* Layout: portada con saludo y progreso global; cuadrícula de materias; fila de libros PDF */
@@ -12,7 +18,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f2a;--fg:#eceef4;--muted:#a0a6b8;--line:#2b2f3d;--mat:#6c8fd6;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#12141b;--card:#1c1f2a;--fg:#eceef4;--muted:#a0a6b8;--line:#2b2f3d;--mat:#6c8fd6;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
 h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch}
@@ -54,6 +60,8 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 .note{color:var(--muted);font-size:.88rem;margin-top:18px}
 @media (max-width:760px){.intro .dots{display:none}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <section class="hero">
@@ -71,6 +79,16 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
   <section class="sec">
     <a class="card" href="agenda.html" style="--c:#14213d"><span class="ic">⏰</span><h3>Agenda de estudio · 5:00 a 21:00</h3><span class="d">Tu día completo, hora por hora: materias, pausas, comidas e inglés. Marca cada bloque y mira tu avance.</span><span class="go">Abrir agenda →</span></a>
   </section>
+  <section class="sec" aria-labelledby="descargas-titulo">
+    <h2 id="descargas-titulo">Descargas del proyecto</h2>
+    <p>Instala la aplicación en Android o descarga el código fuente completo.</p>
+    <div class="grid">
+      <a class="card" href="android/Campus_de_Estudio_Android_v3.apk" download style="--c:#287a54"><span class="ic">APK</span><h3>Campus de Estudio para Android</h3><span class="d">Instalador Android · versión 3. Descarga el APK y ábrelo en tu teléfono para instalarlo.</span><span class="facts"><span>Android</span><span>86 MB</span></span><span class="go">Descargar APK ↓</span></a>
+      <a class="card" href="Campus_Codigo.zip" download style="--c:#305b8e"><span class="ic">{ }</span><h3>Código fuente de los cursos</h3><span class="d">46 cursos con notebooks, ejemplos y archivos de apoyo. También puedes explorar la carpeta en GitHub.</span><span class="facts"><span>46 cursos</span><span>Python, SQL y más</span></span><span class="go">Descargar código ↓</span></a>
+      <a class="card" href="https://github.com/dodysalim/campus-de-estudio/tree/main/Campus_Codigo" target="_blank" rel="noopener" style="--c:#343b4b"><span class="ic">GH</span><h3>Explorar código fuente</h3><span class="d">Consulta los cursos, notebooks y archivos directamente en el repositorio.</span><span class="facts"><span>46 cursos</span><span>Repositorio público</span></span><span class="go">Ver código en GitHub ↗</span></a>
+    </div>
+  </section>
+
   <section class="sec">
     <h2>Materias</h2>
     <p>Cada materia está separada y guarda tu avance en este navegador.</p>
@@ -279,3 +297,5 @@ rows=`<div class="mrow"><span>Inglés</span><span class="track"><i style="width:
 document.getElementById("mini").innerHTML=rows;
 document.getElementById("tot").textContent=tot;
 </script>
+</body>
+</html>

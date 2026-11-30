@@ -1,0 +1,22 @@
+# Power BI · PB1 · Obtener datos y Power Query
+#
+# EXPLICADO FÁCIL:
+# Power Query es el taller de limpieza: recibes datos sucios (títulos repetidos,
+# fechas como texto, filas vacías) y los dejas ordenados con unos clics. Lo mejor:
+# cada paso queda grabado, y cuando lleguen datos nuevos todo se repite solo.
+#
+# FÓRMULAS / SINTAXIS:
+#   Obtener datos → Transformar datos
+#   pasos aplicados
+#   lenguaje M
+#   Importar vs DirectQuery
+
+let
+    Origen = Csv.Document(File.Contents("C:\datos\ventas.csv"), [Delimiter=",", Encoding=65001]),
+    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+    Tipos = Table.TransformColumnTypes(Encabezados, {{"Fecha", type date}, {"Cantidad", Int64.Type}, {"Precio", type number}})
+in
+    Tipos
+
+# --- RESULTADO ESPERADO ---
+# El resultado es una tabla con la fila de encabezados correcta y las columnas Fecha, Cantidad y Precio con su tipo de dato.

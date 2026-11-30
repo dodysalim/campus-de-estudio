@@ -1,0 +1,19 @@
+# IA Generativa · GA3 · Imágenes, audio y modelos multimodales
+#
+# EXPLICADO FÁCIL:
+# Pasar de escribir a dibujar, hablar y ver: los modelos multimodales entienden varios
+# tipos de datos a la vez.
+#
+# FÓRMULAS / SINTAXIS:
+#   difusión
+#   visión-lenguaje
+#   OCR
+#   Whisper
+#   TTS
+#   marca de agua
+#   derechos de autor
+
+Flujo de procesamiento de facturas (multimodal):
+Foto/PDF → modelo de visión → JSON {proveedor, fecha, total, IVA}
+→ validación (suma de líneas = total) → ERP
+Si la validación falla → revisión humana

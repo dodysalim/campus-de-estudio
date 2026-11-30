@@ -1,0 +1,8 @@
+CAMPUS DE ESTUDIO - VERSION NUEVA (v8)
+1) PC: abre Campus_de_Estudio\index.html en Chrome o Edge.
+2) Celular Android: instala Campus_de_Estudio_Android_v3.apk (desinstala la anterior si da error; permite origen desconocido y el microfono).
+3) Codigo: Campus_Codigo (carpeta) o Campus_Codigo.zip (46 cursos).
+4) Todo en un solo archivo: Campus_de_Estudio_FINAL.zip.
+5) Que se probo y que no: INFORME_FINAL_CAMPUS.md (seccion 'Actualizacion v8'). Pruebas repetibles: carpeta _pruebas.
+Novedades v8: cursos de Electricidad, Refrigeracion, Soldadura y Reparacion de computadoras; Gramatica inglesa por niveles A0-C2; examen escrito sin opciones y sin retroceso; conversaciones de estudio en los libros; traductor con lectura en voz alta.
+Las versiones anteriores estan en _versiones_anteriores\pre_v8_20261026.

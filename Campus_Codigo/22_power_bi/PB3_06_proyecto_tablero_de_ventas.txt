@@ -1,0 +1,20 @@
+# Power BI · PB3 · Proyecto: tablero de ventas
+#
+# EXPLICADO FÁCIL:
+# Es hora de juntar todo: importas los datos, los limpias, armas una estrella,
+# escribes tres medidas y dibujas un tablero que el gerente entienda en 10 segundos.
+#
+# FÓRMULAS / SINTAXIS:
+#   Conectar → limpiar → modelar → medir → visualizar → publicar
+
+Medidas del proyecto:
+Ingresos = SUMX(Ventas, Ventas[Cantidad] * Ventas[Precio])
+Pedidos = COUNTROWS(Ventas)
+Ticket Promedio = DIVIDE([Ingresos], [Pedidos])
+Ingresos YTD = TOTALYTD([Ingresos], Calendario[Date])
+Crecimiento % = DIVIDE([Ingresos] - [Ingresos Año Anterior], [Ingresos Año Anterior])
+
+# --- RESULTADO ESPERADO ---
+# Resultado esperado con los datos de ejemplo:
+# Ingresos: 1 985 · Pedidos: 7 · Ticket promedio: 283,57
+# Ingresos por mes: enero 830 · febrero 240 · marzo 915

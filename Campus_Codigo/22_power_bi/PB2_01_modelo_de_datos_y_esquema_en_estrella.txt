@@ -1,0 +1,18 @@
+# Power BI · PB2 · Modelo de datos y esquema en estrella
+#
+# EXPLICADO FÁCIL:
+# Un buen modelo es como un sistema de archivos bien organizado: una tabla central con
+# lo que pasó (las ventas) rodeada de tablas pequeñas con los detalles (productos,
+# clientes, fechas). Se parece a una estrella.
+#
+# FÓRMULAS / SINTAXIS:
+#   Hechos (ventas)
+#   Dimensiones (producto, cliente, fecha)
+#   relación uno a varios
+#   filtro de dimensión a hechos
+
+Dimensión Productos (1) ──┐
+Dimensión Clientes  (1) ──┼──► Hechos Ventas (*)
+Dimensión Fechas    (1) ──┘
+
+Cada flecha: clave de la dimensión → columna de la tabla de hechos

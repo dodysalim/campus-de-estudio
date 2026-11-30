@@ -1,0 +1,19 @@
+# Power BI · PB3 · Seguridad a nivel de fila (RLS)
+#
+# EXPLICADO FÁCIL:
+# A veces cada persona debe ver solo lo suyo: el gerente de Quito solo ve Quito. La
+# seguridad por filas es como dar a cada empleado una llave que abre solo su propio
+# cajón.
+#
+# FÓRMULAS / SINTAXIS:
+#   Rol con filtro DAX
+#   USERPRINCIPALNAME()
+#   Administrar roles
+#   Ver como
+#   OLS
+
+Rol "Gerente Quito":
+    Clientes[Ciudad] = "Quito"
+
+Rol dinámico:
+    Gerentes[Correo] = USERPRINCIPALNAME()

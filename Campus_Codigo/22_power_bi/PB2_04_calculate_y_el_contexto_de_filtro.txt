@@ -1,0 +1,25 @@
+# Power BI · PB2 · CALCULATE y el contexto de filtro
+#
+# EXPLICADO FÁCIL:
+# CALCULATE es la función más importante de DAX: te permite cambiar los filtros de una
+# medida. Es como decir 'dame las ventas, pero solo de la categoría Tecnología, sin
+# importar qué filtro haya puesto el usuario'.
+#
+# FÓRMULAS / SINTAXIS:
+#   CALCULATE([Medida], Tabla[Col] = valor)
+#   ALL(Tabla)
+#   REMOVEFILTERS()
+#   ALLEXCEPT()
+#   FILTER(Tabla, condición)
+
+Ingresos Tecnología =
+CALCULATE([Ingresos], Productos[Categoria] = "Tecnología")
+
+Ingresos Totales = CALCULATE([Ingresos], ALL(Productos))
+
+% del Total = DIVIDE([Ingresos], [Ingresos Totales])
+
+# --- RESULTADO ESPERADO ---
+# Para Tecnología (Laptop, Mouse): Ingresos Tecnología = 800 + 30 + 15 + 800 = 1645
+# Ingresos Totales = 1985
+# % del Total (Tecnología) = 82,87 %

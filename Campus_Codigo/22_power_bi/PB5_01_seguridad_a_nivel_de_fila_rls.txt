@@ -1,0 +1,19 @@
+# Power BI · PB5 · Seguridad a nivel de fila (RLS)
+#
+# EXPLICADO FÁCIL:
+# Un gerente regional no debe ver las ventas de otras regiones. RLS pone un 'portero'
+# que filtra automáticamente los datos según quién entra.
+#
+# FÓRMULAS / SINTAXIS:
+#   roles
+#   filtro DAX
+#   USERPRINCIPALNAME()
+#   RLS dinámico
+#   OLS
+#   Ver como
+
+// Rol estático
+[Region] = "Sierra"
+
+// Rol dinámico: tabla Permisos[Correo], Permisos[Region]
+Permisos[Correo] = USERPRINCIPALNAME ()

@@ -1,0 +1,27 @@
+# Power BI · PB2 · Inteligencia de tiempo
+#
+# EXPLICADO FÁCIL:
+# Con la inteligencia de tiempo comparas 'este mes contra el mismo mes del año
+# pasado', acumulas lo que va del año o calculas el crecimiento, sin escribir fórmulas
+# complicadas.
+#
+# FÓRMULAS / SINTAXIS:
+#   TOTALYTD([M], Fechas[Date])
+#   SAMEPERIODLASTYEAR(Fechas[Date])
+#   DATEADD(Fechas[Date], -1, MONTH)
+#   VAR … RETURN
+
+Ingresos YTD = TOTALYTD([Ingresos], Calendario[Date])
+
+Ingresos Año Anterior =
+CALCULATE([Ingresos], SAMEPERIODLASTYEAR(Calendario[Date]))
+
+Crecimiento % =
+VAR Actual = [Ingresos]
+VAR Anterior = [Ingresos Año Anterior]
+RETURN DIVIDE(Actual - Anterior, Anterior)
+
+# --- RESULTADO ESPERADO ---
+# Con las ventas de enero a marzo del ejemplo:
+# Ingresos YTD en marzo = 830 + 240 + 915 = 1985
+# Ingresos YTD en febrero = 1070

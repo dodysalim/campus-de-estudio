@@ -1,0 +1,29 @@
+/*
+Full Stack: Frontend · FE1 · Diseño con Flexbox y Grid, y diseño adaptable
+
+EXPLICADO FÁCIL:
+Flexbox acomoda cosas en una fila o columna como libros en un estante; Grid las
+acomoda en filas y columnas como una hoja cuadriculada. El diseño adaptable hace que
+se vea bien en celular y en pantalla grande.
+
+FÓRMULAS / SINTAXIS:
+  display:flex
+  justify-content
+  align-items
+  gap
+  display:grid
+  repeat(auto-fit, minmax())
+  @media
+  mobile-first
+
+*/
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.barra { display: flex; justify-content: space-between; align-items: center; }
+@media (min-width: 768px) {
+  .barra { padding: 1rem 3rem; }
+}

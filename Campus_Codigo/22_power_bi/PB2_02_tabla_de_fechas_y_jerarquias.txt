@@ -1,0 +1,29 @@
+# Power BI · PB2 · Tabla de fechas y jerarquías
+#
+# EXPLICADO FÁCIL:
+# Para analizar por mes, trimestre o año necesitas un calendario completo, sin días
+# faltantes. Es como el calendario de la pared: cada día tiene su casilla, aunque ese
+# día no se haya vendido nada.
+#
+# FÓRMULAS / SINTAXIS:
+#   CALENDAR(inicio, fin)
+#   CALENDARAUTO()
+#   YEAR()
+#   MONTH()
+#   FORMAT(fecha, "MMMM")
+#   marcar como tabla de fechas
+
+Calendario =
+ADDCOLUMNS(
+    CALENDAR(DATE(2026, 1, 1), DATE(2026, 12, 31)),
+    "Año", YEAR([Date]),
+    "MesNum", MONTH([Date]),
+    "Mes", FORMAT([Date], "MMMM"),
+    "Trimestre", "T" & QUARTER([Date])
+)
+
+# --- RESULTADO ESPERADO ---
+# Date       | Año  | MesNum | Mes     | Trimestre
+# 01/01/2026 | 2026 | 1      | enero   | T1
+# 02/01/2026 | 2026 | 1      | enero   | T1
+# …

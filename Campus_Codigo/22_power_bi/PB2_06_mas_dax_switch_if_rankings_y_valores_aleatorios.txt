@@ -1,0 +1,32 @@
+# Power BI · PB2 · Más DAX: SWITCH, IF, rankings y valores aleatorios
+#
+# EXPLICADO FÁCIL:
+# Con SWITCH y RANKX conviertes números en etiquetas y posiciones: 'Alto', 'Medio' o
+# 'Bajo', o 'Top 3 de productos'. Es lo que hace que un informe cuente una historia.
+#
+# FÓRMULAS / SINTAXIS:
+#   SWITCH(TRUE(), …)
+#   RANKX(ALL(T[c]), [M])
+#   TOPN(3, T, [M])
+#   SELECTEDVALUE()
+#   RELATED()
+#   COALESCE()
+
+Nivel Ventas =
+SWITCH(
+    TRUE(),
+    [Ingresos] >= 500, "Alto",
+    [Ingresos] >= 100, "Medio",
+    "Bajo"
+)
+
+Ranking Productos =
+RANKX(ALL(Productos[Nombre]), [Ingresos])
+
+# --- RESULTADO ESPERADO ---
+# Producto  | Ingresos | Nivel  | Ranking
+# Laptop    | 1600     | Alto   | 1
+# Escritorio| 120      | Medio  | 2
+# Silla     | 120      | Medio  | 2
+# Libro     | 100      | Medio  | 4
+# Mouse     | 45       | Bajo   | 5

@@ -1,0 +1,24 @@
+# Power BI · PB1 · Combinar consultas: anexar y fusionar
+#
+# EXPLICADO FÁCIL:
+# Anexar es apilar tablas una encima de otra, como juntar las listas de ventas de
+# enero, febrero y marzo en una sola. Fusionar es unir tablas lado a lado usando una
+# columna en común, como buscar con BUSCARV, pero mucho más potente.
+#
+# FÓRMULAS / SINTAXIS:
+#   Anexar = apilar filas
+#   Fusionar = unir columnas por clave
+#   tipos de unión: interna, izquierda, derecha, completa, anti
+
+let
+    Enero = Excel.CurrentWorkbook(){[Name="VentasEnero"]}[Content],
+    Febrero = Excel.CurrentWorkbook(){[Name="VentasFebrero"]}[Content],
+    Todo = Table.Combine({Enero, Febrero}),
+    Productos = Excel.CurrentWorkbook(){[Name="Productos"]}[Content],
+    Unido = Table.NestedJoin(Todo, {"ProductoID"}, Productos, {"ProductoID"}, "Producto", JoinKind.LeftOuter),
+    Expandido = Table.ExpandTableColumn(Unido, "Producto", {"Nombre", "Categoria"})
+in
+    Expandido
+
+# --- RESULTADO ESPERADO ---
+# Una sola tabla con las ventas de enero y febrero y las columnas Nombre y Categoria del producto.

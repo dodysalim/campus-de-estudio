@@ -1,0 +1,15 @@
+# Lógica de Programación · LP3 · Cómo resolver problemas de programación (método senior)
+#
+# EXPLICADO FÁCIL:
+# Un programador experto no empieza a escribir de inmediato: primero entiende, luego
+# planea, luego prueba. Ese método sirve para cualquier problema.
+#
+# FÓRMULAS / SINTAXIS:
+#   entender → ejemplos → plan → implementar → revisar → mejorar
+
+Ejemplo: «hallar los dos números de una lista que suman 10»
+1) Entender → entrada: lista; salida: pareja; ¿hay repetidos?
+2) Ejemplo → [2, 7, 8, 3] → (2, 8) y (7, 3)
+3) Plan → recorrer; guardar en un diccionario los vistos; buscar 10 − x
+4) Costo → O(n) en lugar de O(n²)
+5) Probar → lista vacía, un solo elemento, sin pareja

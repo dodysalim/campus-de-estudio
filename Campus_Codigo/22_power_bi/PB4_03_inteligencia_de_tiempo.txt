@@ -1,0 +1,19 @@
+# Power BI · PB4 · Inteligencia de tiempo
+#
+# EXPLICADO FÁCIL:
+# Comparar este mes con el mes pasado o con el mismo mes del año anterior es lo más
+# pedido en los informes. DAX tiene funciones listas, siempre que tengas una buena
+# tabla de fechas.
+#
+# FÓRMULAS / SINTAXIS:
+#   TOTALYTD
+#   SAMEPERIODLASTYEAR
+#   DATEADD
+#   DATESINPERIOD
+#   CALENDAR
+#   grupos de cálculo
+
+Ventas YTD = TOTALYTD ( [Ventas], 'Fecha'[Fecha] )
+Ventas Año Anterior = CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( 'Fecha'[Fecha] ) )
+Crecimiento % = DIVIDE ( [Ventas] - [Ventas Año Anterior], [Ventas Año Anterior] )
+Ultimos 90 días = CALCULATE ( [Ventas], DATESINPERIOD ( 'Fecha'[Fecha], MAX ( 'Fecha'[Fecha] ), -90, DAY ) )

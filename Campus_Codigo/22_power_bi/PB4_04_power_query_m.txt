@@ -1,0 +1,23 @@
+# Power BI · PB4 · Power Query M
+#
+# EXPLICADO FÁCIL:
+# Power Query es el lavadero de datos: traes información sucia de varias fuentes y la
+# dejas limpia con pasos grabados que se repiten solos cada vez que actualizas.
+#
+# FÓRMULAS / SINTAXIS:
+#   let … in
+#   Table.SelectRows
+#   Table.AddColumn
+#   Table.Group
+#   Unpivot
+#   query folding
+#   parámetros
+
+let
+    Origen   = Sql.Database("servidor", "tienda"),
+    Ventas   = Origen{[Schema="dbo", Item="Ventas"]}[Data],
+    Filtrado = Table.SelectRows(Ventas, each [Fecha] >= #date(2026, 1, 1)),
+    Con_IVA  = Table.AddColumn(Filtrado, "Total_IVA", each [Total] * 1.15, type number),
+    Agrupado = Table.Group(Con_IVA, {"Ciudad"}, {{"Ventas", each List.Sum([Total_IVA]), type number}})
+in
+    Agrupado

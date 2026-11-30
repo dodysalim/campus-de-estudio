@@ -1,0 +1,8 @@
+# Ciencia de Datos · 13 · Análisis exploratorio de datos (EDA)
+#
+# EXPLICADO FÁCIL:
+# Explorar los datos es como revisar una casa antes de comprarla: miras cada cuarto,
+# buscas grietas (errores), cuentas ventanas (estadísticas) y ves cómo se conectan los
+# espacios (correlaciones). Así evitas sorpresas más adelante.
+
+Checklist: df.shape, df.info(), df.isna().sum(), df.describe(), histogramas, df.corr(), boxplots por categoría.

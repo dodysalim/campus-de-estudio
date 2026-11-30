@@ -1,0 +1,19 @@
+# Google Sheets · GS3 · Gobierno, seguridad y buenas prácticas de colaboración (visión senior)
+#
+# EXPLICADO FÁCIL:
+# Cuando muchas personas usan la misma hoja, hay que ordenar, proteger y documentar.
+#
+# FÓRMULAS / SINTAXIS:
+#   Léeme
+#   permisos mínimos
+#   hoja de control
+#   respaldo
+#   BigQuery para grandes volúmenes
+
+Lista de verificación antes de compartir:
+[ ] Hoja «Léeme» con propósito y responsable
+[ ] Rangos con fórmulas protegidos
+[ ] Permisos mínimos y por grupo
+[ ] Hoja de control (totales cuadran)
+[ ] Sin datos personales públicos
+[ ] Copia de respaldo y nombre de versión

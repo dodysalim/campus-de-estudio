@@ -1,0 +1,19 @@
+# Full Stack: Backend · BE3 · Observabilidad: logs, métricas y trazas
+#
+# EXPLICADO FÁCIL:
+# Cuando algo falla a las 3 a.m., los instrumentos del avión te dicen qué pasó sin
+# adivinar.
+#
+# FÓRMULAS / SINTAXIS:
+#   logs estructurados
+#   métricas RED
+#   trazas
+#   OpenTelemetry
+#   SLO
+#   /health
+#   alertas
+
+{"ts":"2026-10-19T18:30:01Z","nivel":"error","ruta":"POST /pedidos",
+ "id_peticion":"a1b2c3","ms":1850,"error":"timeout en pagos"}
+
+Métricas RED: Rate (rps) · Errors (%) · Duration (p95)
