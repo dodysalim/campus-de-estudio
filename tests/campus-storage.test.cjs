@@ -5,7 +5,7 @@ const test = require('node:test');
 const vm = require('node:vm');
 
 const adapterSource = fs.readFileSync(
-  path.join(__dirname, '..', 'campus-storage.js'),
+  path.join(__dirname, '..', 'web', 'assets', 'js', 'campus-storage.js'),
   'utf8',
 );
 
