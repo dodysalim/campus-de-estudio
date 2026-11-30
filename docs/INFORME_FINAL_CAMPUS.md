@@ -1,4 +1,6 @@
-# INFORME FINAL — Campus_de_Estudio_v2
+# Informe histórico de revisión — Campus_de_Estudio_v2
+
+> **Vigencia:** este informe registra una revisión realizada el 24 de octubre de 2026 y una actualización v8 del 26 de octubre. Describe esa versión anterior, sus rutas locales y sus resultados de prueba; no es una guía de uso ni un informe completo de la arquitectura reorganizada después. Para la documentación vigente, comienza en [`docs/README.md`](README.md) y el [README del proyecto](../README.md).
 
 Fecha de la revisión: 24-oct-2026. Carpeta: `C:\Users\DODY DUEÑAS\Documents\Campus_de_Estudio_v2`.
 
@@ -178,3 +180,18 @@ No eliminé ni sobrescribí ZIP, APK, recursos ni respaldos. Lo único que reemp
 - El traductor depende de un servicio de traducción en Internet no oficial; no se pudo probar desde el entorno de trabajo.
 - El Inglés (app aparte) no tiene todavía el examen escrito.
 - Los ejemplos de código nuevos se ejecutaron y sus resultados se revisaron; los cálculos técnicos (electricidad, refrigeración, soldadura) son ilustrativos y no sustituyen normas ni a un profesional.
+
+---
+
+## Estado del repositorio reorganizado (30-nov-2026)
+
+Esta sección registra comprobaciones realizadas después de integrar el sitio, los cursos fuente, la APK y la arquitectura compartida en un solo repositorio. No sustituye la revisión académica histórica anterior.
+
+- El repositorio contiene 53 páginas HTML; 48 cursos cargan `course-runtime.js` y `course.css` compartidos.
+- `Campus_Codigo/` contiene 46 carpetas de curso y el APK está en `android/`.
+- `npm test` pasó: cinco pruebas unitarias de `CampusStorage` y la validación estática de páginas, rutas, recursos, cursos y estructura ZIP del APK.
+- `python -m compileall -q Campus_Codigo` terminó correctamente para los scripts Python del material.
+- Chrome cargó correctamente nueve páginas representativas después de extraer los recursos compartidos.
+- No se ejecutó el conjunto Playwright completo durante esta reorganización porque Playwright no estaba instalado. Las instrucciones vigentes están en [`tests/README.md`](../tests/README.md).
+- La validación de estructura del APK no equivale a instalarlo ni probarlo en un teléfono Android. El repositorio tampoco contiene el proyecto Android nativo para reconstruirlo.
+- La comprobación de estas páginas y archivos no revisa manualmente la corrección de cada ejercicio ni confirma la vigencia del temario de admisión.

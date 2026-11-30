@@ -1,8 +1,10 @@
-# Campus de Estudio · Repositorio de código
+# Código fuente educativo del Campus
 
-Todos los ejemplos de los libros y de la app, como archivos que puedes abrir, ejecutar y modificar.
+Este directorio reúne el material editable de **46 cursos**: notebooks, HTML de referencia, scripts y archivos por tema. El sitio de la plataforma está en la raíz del repositorio. Estos cursos **no** son el código fuente nativo de la APK Android.
 
-**Cada curso trae tres formas de estudiarlo:** (1) un **cuaderno Jupyter `.ipynb`** con todos los temas explicados, el código ejecutable y sus resultados; (2) el mismo cuaderno ya compilado en **`.html`** (ábrelo con doble clic en el navegador: fórmulas en LaTeX, código y resultados, sin internet), y un **script `.py` del curso completo**; (3) **un archivo por tema** (`.py`, `.js`, `.sql`, `.java`, `.cpp`, `.go`, `.R`, `.sh`, o `.md` para los apuntes), con el resultado esperado al final.
+En cada carpeta encontrarás un README con su índice de temas y requisitos. Para volver al proyecto, consulta el [README principal](../README.md); para descargar estos cursos, usa [`Campus_Codigo.zip`](../Campus_Codigo.zip).
+
+Según la materia, el contenido está disponible como notebook Jupyter, referencia HTML, script del curso y archivos por tema. Los READMEs individuales indican qué formatos existen en cada curso y qué herramientas requiere. Los ejemplos no se ejecutan todos desde Python: Java, C++, Go, JavaScript, R y Bash necesitan sus respectivos intérpretes o compiladores.
 
 - **01 · Notación Matemática** → carpeta `01_notacion_matematica/` (16 temas)
 - **02 · Teoría de Conjuntos** → carpeta `02_teoria_de_conjuntos/` (12 temas)
@@ -52,13 +54,34 @@ Todos los ejemplos de los libros y de la app, como archivos que puedes abrir, ej
 - **46 · Gramática Inglesa por Niveles A0–C2** → carpeta `46_gramatica_inglesa_por_niveles_a0c2/` (31 temas)
 
 ## Cómo usarlo
-0. **Cuadernos:** `pip install jupyterlab` y luego `jupyter lab` dentro de esta carpeta; abre el `.ipynb` del curso y ejecuta las celdas en orden (Shift+Enter). Los ejemplos en otros lenguajes (Java, C++, Go, JavaScript, R, Bash) se ejecutan con la función `ejecutar()` de la primera celda y necesitan ese lenguaje instalado; SQL usa SQLite, que ya viene con Python.
-1. Instala Python 3.10+ y, para los ejemplos de datos/IA: `pip install -r requirements.txt`.
-2. Abre esta carpeta en VS Code (`code .`).
-3. Abre cualquier archivo y ejecútalo (Python: `python archivo.py`; JavaScript: `node archivo.js`; Go: `go run archivo.go`; C++: `g++ archivo.cpp -o prog && ./prog`; Java: `javac Clase.java && java Clase`; R: `Rscript archivo.R`).
-4. Al final de cada archivo está el **RESULTADO ESPERADO** para comparar con lo que tú obtienes.
-5. Cambia los números, rompe el código y vuelve a ejecutar: así se aprende.
+
+El sitio se puede abrir sin instalar herramientas. Los pasos siguientes son para ejecutar los notebooks y ejemplos de código fuente.
+
+1. Instala Python 3.10 o superior.
+2. Crea un entorno virtual desde esta carpeta:
+
+   **Windows PowerShell**
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   ```
+
+   **macOS o Linux**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   ```
+
+   Las dependencias de `requirements.txt` son para notebooks y ejemplos que las necesitan; no son requisito para leer los HTML ni los apuntes Markdown.
+3. Para abrir notebooks, ejecuta `jupyter lab` desde esta carpeta, abre el `.ipynb` del curso y ejecuta las celdas en orden con `Shift+Enter`.
+4. Para ejecutar archivos individuales, usa el intérprete correspondiente: `python archivo.py`, `node archivo.js`, `go run archivo.go`, `Rscript archivo.R`, `javac Clase.java` seguido de `java Clase`, o un compilador C/C++ instalado.
+5. Algunos notebooks llaman Java, C++, Go, JavaScript, R o Bash desde Python; instala el lenguaje correspondiente. Los ejemplos SQL usan SQLite desde Python.
+6. Compara el resultado con la sección **RESULTADO ESPERADO** cuando esté disponible. Cambia los datos y vuelve a ejecutar para practicar.
 
 Los temas de Matemáticas, Física, Comunicación y Literatura son apuntes en `.md` (con fórmulas, ejemplos y ejercicios resueltos).
 
-Guarda tus avances con git: `git add . && git commit -m "mi avance"`.
+No incluyas el entorno `.venv`, cachés, credenciales ni datos personales en los cambios que compartas.

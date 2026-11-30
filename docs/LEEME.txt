@@ -1,8 +1,57 @@
-CAMPUS DE ESTUDIO - VERSION NUEVA (v8)
-1) PC: abre Campus_de_Estudio\index.html en Chrome o Edge.
-2) Celular Android: instala Campus_de_Estudio_Android_v3.apk (desinstala la anterior si da error; permite origen desconocido y el microfono).
-3) Codigo: Campus_Codigo (carpeta) o Campus_Codigo.zip (46 cursos).
-4) Todo en un solo archivo: Campus_de_Estudio_FINAL.zip.
-5) Que se probo y que no: INFORME_FINAL_CAMPUS.md (seccion 'Actualizacion v8'). Pruebas repetibles: carpeta _pruebas.
-Novedades v8: cursos de Electricidad, Refrigeracion, Soldadura y Reparacion de computadoras; Gramatica inglesa por niveles A0-C2; examen escrito sin opciones y sin retroceso; conversaciones de estudio en los libros; traductor con lectura en voz alta.
-Las versiones anteriores estan en _versiones_anteriores\pre_v8_20261026.
+CAMPUS DE ESTUDIO — GUÍA RÁPIDA
+================================
+
+Este repositorio reúne el sitio web, los cursos fuente, la APK y documentación.
+
+SITIO WEB
+---------
+La portada es index.html, en la raíz. Para abrirlo con un servidor local:
+
+    python -m http.server 8000
+
+Después abre http://localhost:8000. También puedes abrir index.html directamente
+en Chrome o Edge. El servidor local es preferible para permisos de voz y pruebas.
+
+ANDROID
+-------
+Instalador: android/Campus_de_Estudio_Android_v3.apk
+Abre el archivo en Android y sigue las instrucciones del sistema. Autoriza el
+micrófono solo si vas a utilizar las funciones de voz. Consulta
+android/README.md para detalles y límites de distribución.
+
+CÓDIGO FUENTE EDUCATIVO
+-----------------------
+Campus_Codigo/ contiene 46 cursos con ejemplos, notebooks y archivos por tema.
+Campus_Codigo.zip es el paquete comprimido de esos cursos. No es el código nativo
+de la aplicación Android.
+El ZIP combinado histórico Campus_de_Estudio_FINAL.zip no está en GitHub porque
+supera el límite de 100 MiB por archivo; sus componentes están separados en el
+repositorio. GitHub documenta sus límites en:
+https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
+
+PRUEBAS
+-------
+Comprobaciones rápidas: npm test
+Sintaxis de Python:       python -m compileall -q Campus_Codigo
+Pruebas de navegador:     consulta tests/README.md (requieren Playwright).
+
+PUBLICACIÓN WEB
+---------------
+En GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
+GitHub mostrará la URL cuando complete el despliegue.
+
+DOCUMENTACIÓN
+-------------
+docs/README.md                  Índice de documentación
+ARCHITECTURE.md                 Diseño y responsabilidades
+CONTRIBUTING.md                 Guía para cambios
+docs/INFORME_FINAL_CAMPUS.md    Informe histórico de octubre de 2026
+
+NOTAS
+-----
+- El progreso vive en el almacenamiento local del navegador/dispositivo; no se
+  sincroniza y puede borrarse al limpiar datos o desinstalar la aplicación.
+- El traductor requiere conexión y puede enviar el texto a servicios externos.
+- El informe de octubre describe una versión anterior; no sustituye las pruebas
+  y guías vigentes del repositorio.
+- No hay una licencia general para redistribuir todos los libros y recursos.
