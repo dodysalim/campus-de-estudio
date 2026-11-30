@@ -1,47 +1,59 @@
-# Architecture
+# Arquitectura
 
-## System map
+Campus de Estudio es una aplicación web estática. No necesita un servidor de aplicación, un paso de compilación ni dependencias de Node para funcionar. El repositorio también contiene un flujo separado para resumir la estructura de sus cursos.
+
+## Mapa del sistema
 
 ```text
-web/index.html and course pages
-  -> shared JavaScript adapters
-  -> browser localStorage for user progress
+web/*.html
+  -> cursos y herramientas de estudio
+  -> runtime compartido y adaptador de almacenamiento
+  -> localStorage del navegador
 
-web course metadata (PAGE)
+metadata PAGE de los cursos
   -> src/campus_analytics/catalog.py
-  -> data/processed/course_catalog.csv and .json
-  -> notebooks/ and reports/
+  -> data/processed/course_catalog.csv y .json
+  -> notebook y reportes descriptivos
 
-curriculum/code/ is separate educational source material.
-android/ contains a distributable APK only.
+curriculum/code/ -> material educativo editable
+android/          -> APK compilada, sin proyecto Android nativo
 ```
 
-## Web application
+## Aplicación web
 
-- `web/*.html` contains the home page, tools, and course pages. Pages remain together because they link to one another using relative URLs.
-- `web/assets/js/course-runtime.js` owns common course navigation, search, exercises, and progress integration.
-- `web/assets/js/campus-storage.js` isolates JSON reads and writes to browser storage and handles unavailable storage.
-- `web/assets/css/course.css` holds shared course styles and local KaTeX font references.
-- `index.html` at the repository root redirects to `web/`, preserving the current GitHub Pages root publishing setup.
+| Componente | Responsabilidad |
+|---|---|
+| `web/*.html` | Portada, herramientas y 48 páginas de curso con su contenido. Las páginas permanecen juntas para conservar sus rutas relativas. |
+| `web/assets/js/course-runtime.js` | Navegación por bloques y temas, búsqueda, ejercicios y conexión con el progreso de los cursos. |
+| `web/assets/js/campus-storage.js` | Lectura, escritura y borrado de valores JSON en el almacenamiento del navegador; maneja errores y almacenamiento no disponible. |
+| `web/assets/css/course.css` | Estilos compartidos y responsivos de las páginas de curso. |
+| `web/assets/fonts/katex_fonts/` | Fuentes locales para las expresiones matemáticas. |
+| `index.html` | Redirección desde la raíz del repositorio hacia `web/` para GitHub Pages. |
 
-The course runtime is a shared service for pages; the storage adapter is its persistence boundary. Pages declare content and load storage before the runtime. Keep course metadata separate from behavior, and keep browser persistence behind the adapter.
+Cada curso declara sus datos en constantes JavaScript, normalmente `PAGE` y, en algunas páginas, `DATA` o `FIG`. El adaptador de almacenamiento se carga antes del código que lo usa; el runtime se carga después de los datos del curso. Así, el contenido queda separado de la lógica común y el acceso a `localStorage` se mantiene detrás de una interfaz pequeña.
 
-## Curriculum analytics
+La portada, agenda, inglés y traductor tienen interacciones específicas. Conservan sus propios flujos y pueden reutilizar el adaptador cuando guardan datos.
 
-`src/campus_analytics/catalog.py` reads the `PAGE` object embedded in each course page and emits aggregate metadata. It uses the Python standard library, sorts records deterministically, and supports `--build` and `--check`. The optional `analysis` dependencies support the notebook only.
+## Responsabilidades y SOLID
 
-The catalog has one record per page. It contains counts and provenance, not full question text, answers, student records, or learning outcomes. `data/README.md` documents fields and limits.
+SOLID sirve como guía para separar responsabilidades; la web no usa una jerarquía de clases orientada a objetos.
 
-## Design principles
+- **Responsabilidad única:** contenido, runtime, estilos, almacenamiento y generación del catálogo tienen funciones distintas.
+- **Abierto para extensión:** se puede agregar una página de curso que use el contrato de datos compartido sin copiar el runtime.
+- **Sustitución de Liskov:** no hay subtipos en esta capa; las páginas siguen el contrato de datos que consume el runtime.
+- **Segregación de interfaces:** `CampusStorage` expone operaciones pequeñas para obtener, guardar y borrar JSON.
+- **Inversión de dependencias:** el runtime usa el adaptador, no accede directamente a `window.localStorage`.
 
-- Single responsibility: browser storage, course rendering, content, and catalog extraction have separate owners.
-- Open for extension: a new course can declare data without copying shared runtime behavior.
-- Substitutability: course pages follow the data contract consumed by the runtime.
-- Interface segregation: the browser storage adapter exposes small read, write, and delete operations.
-- Dependency inversion: the runtime calls the storage interface rather than browser storage directly.
+El progreso se almacena localmente en el navegador y no se sincroniza entre dispositivos. No se deben guardar secretos ni datos personales sensibles en `localStorage`.
 
-These principles describe the current static design; they do not claim a full native Android source project or a server backend.
+## Flujo de análisis curricular
 
-## Deploy and package boundaries
+`src/campus_analytics/catalog.py` lee el objeto `PAGE` de las páginas de curso y produce una fila por curso. Resume identificadores, procedencia, bloques, temas, preguntas, ejercicios e indicadores declarados. No copia el texto de las lecciones ni las respuestas.
 
-GitHub Pages serves the repository root. Its redirect sends users to `web/`; application assets remain below that directory. The Android folder contains only the built APK and cannot be rebuilt from this repository. The curriculum examples are independent of both the web runtime and the APK.
+El generador usa la biblioteca estándar de Python, ordena los registros de forma determinista y ofrece `--build` para generar los archivos y `--check` para detectar si los archivos comprometidos están desactualizados. El notebook usa las dependencias opcionales pandas y matplotlib. Los conteos describen la estructura publicada; no son mediciones de estudiantes, aprendizaje ni calidad pedagógica. Consulta `data/README.md` para el diccionario y las limitaciones.
+
+## Desarrollo y publicación
+
+Desde la raíz, inicia `python -m http.server 8000` y abre <http://localhost:8000/web/>. La página `index.html` de la raíz redirige a la aplicación. GitHub Pages puede servirla desde la raíz de `main` sin cambiar esa configuración.
+
+`curriculum/code/` contiene ejemplos educativos independientes del runtime web. `android/` solo contiene la APK; este repositorio no tiene el proyecto Gradle ni el código nativo necesario para reconstruirla.
