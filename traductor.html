@@ -67,6 +67,8 @@ button.mic.on{outline:4px solid #e9a100;animation:p 1s infinite}
 .note{font-size:.85rem;color:var(--muted)}
 .hide{display:none}
 </style>
+
+<script src="campus-storage.js"></script>
 </head>
 <body>
 <main>
@@ -137,7 +139,7 @@ var NAME={en:"Inglés",es:"Español"},CODE={en:"en-US",es:"es-ES"};
 var $=function(i){return document.getElementById(i)};
 var from="en",to="es",last={out:"",lang:"es"},timer=null,reqId=0;
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function store(k,v){return v===undefined?CampusStorage.getJson(k,null):CampusStorage.setJson(k,v)}
 
 /* ---------- Traducción ---------- */
 var nativeCache={};

@@ -17,10 +17,14 @@ index.html                  Inicio y entrada al sitio publicado con Pages
 Libro_*.pdf                 Libros de apoyo
 audio/                      Recursos de audio
 katex_fonts/                Fuentes para fórmulas matemáticas
+course.css                  Estilos compartidos de los cursos
+course-runtime.js           Motor compartido de lecciones y evaluaciones
+campus-storage.js           Interfaz segura para progreso local
 Campus_Codigo/              Fuente editable de los cursos (46 materias)
 android/                    Instalador APK para Android
 docs/                       Instrucciones e informe del proyecto
 tests/                      Pruebas de navegador y validación de cursos
+tools/                      Validadores del proyecto
 ```
 
 ## Ejecutar la web
@@ -48,7 +52,7 @@ Descarga el APK desde [`android/Campus_de_Estudio_Android_v3.apk`](android/Campu
 
 ## Pruebas
 
-Las pruebas de navegador están en [`tests/`](tests/README.md). Necesitan Python, Playwright y Chromium; las instrucciones para instalarlos y ejecutar cada prueba están en ese directorio. La validación estática de este paquete comprobó las rutas locales de las 53 páginas HTML y la estructura interna del APK.
+La arquitectura y sus límites están documentados en [`ARCHITECTURE.md`](ARCHITECTURE.md). Ejecuta `npm test` para validar los enlaces y recursos locales, revisar la APK y correr las pruebas de la capa de almacenamiento. `python -m compileall -q Campus_Codigo` verifica la sintaxis de los scripts fuente. Las pruebas de navegador más detalladas están en [`tests/`](tests/README.md) y requieren Playwright y Chromium.
 
 ## Código fuente
 

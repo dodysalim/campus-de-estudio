@@ -1,5 +1,7 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Inglés desde Cero</title>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script src="campus-storage.js"></script>
+</head><body>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap">
 <style>
@@ -600,8 +602,8 @@ const DEEPL=[{"id": "pro", "lessons": [{"h": "A fondo: forma, uso y contraste", 
 
 // ===== ESTADO =====
 let S={xp:0,streak:0,last:"",done:{}};
-try{const r=localStorage.getItem("ingles0");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem("ingles0",JSON.stringify(S))}catch(e){}};
+S=Object.assign(S,CampusStorage.getJson("ingles0",{}));
+const save=()=>CampusStorage.setJson("ingles0",S);
 
 // ===== VOZ =====
 let VEN=null,VES=null;
@@ -1000,7 +1002,7 @@ function showProjects(){
 }
 function resetAll(){
   if(!confirm("¿Borrar TODO tu progreso, errores y resultados de este dispositivo? Esta acción no se puede deshacer."))return;
-  try{localStorage.removeItem("ingles0")}catch(e){}
+  CampusStorage.remove("ingles0");
   S={xp:0,streak:0,last:"",done:{},err:{},exams:{},mastery:{},self:{},free:false};save();renderHome();
 }
 function matchU(u){

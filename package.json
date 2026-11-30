@@ -1,0 +1,14 @@
+{
+  "name": "campus-de-estudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus educativo estático con cursos, recursos y app Android",
+  "scripts": {
+    "test": "node --test tests/campus-storage.test.cjs && python tools/validate_site.py",
+    "test:storage": "node --test tests/campus-storage.test.cjs",
+    "validate": "python tools/validate_site.py"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

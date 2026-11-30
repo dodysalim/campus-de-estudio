@@ -4,6 +4,8 @@ Estos seis scripts conservan las comprobaciones automatizadas del proyecto. Las 
 
 ## Preparación
 
+Las pruebas de almacenamiento y validación estática no requieren paquetes de Node externos: usa `npm test` con Node.js 20 o superior y Python 3.12 o superior.
+
 Desde la raíz del repositorio:
 
 ```bash

@@ -13,6 +13,8 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 informe_datos.json
+node_modules/
+npm-debug.log*
 
 # Variables y credenciales locales
 .env

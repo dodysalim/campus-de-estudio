@@ -1,5 +1,11 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Campus de Estudio: cursos, ejercicios y material educativo en espa?ol.">
+<meta name="theme-color" content="#f4f1ec">
 <title>Campus de Estudio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* Layout: portada con saludo y progreso global; cuadrícula de materias; fila de libros PDF */
@@ -54,6 +60,10 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 .note{color:var(--muted);font-size:.88rem;margin-top:18px}
 @media (max-width:760px){.intro .dots{display:none}}
 </style>
+<script src="campus-storage.js"></script>
+</head>
+<body>
+
 
 <div class="wrap">
   <section class="hero">
@@ -248,9 +258,8 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 const COUNTS={"matematicas": {"t": 164, "b": 11, "ej": 168}, "fisica": {"t": 52, "b": 8, "ej": 156}, "lenguaje": {"t": 39, "b": 8, "ej": 117}, "datos": {"t": 71, "b": 6, "ej": 0}, "simulacro": {"t": 247, "b": 26, "ej": 441}, "python": {"t": 31, "b": 5, "ej": 93}, "r": {"t": 25, "b": 5, "ej": 75}, "sql": {"t": 28, "b": 5, "ej": 84}, "powerbi": {"t": 26, "b": 5, "ej": 78}, "java": {"t": 28, "b": 5, "ej": 84}, "javascript": {"t": 26, "b": 5, "ej": 78}, "cpp": {"t": 24, "b": 5, "ej": 72}, "go": {"t": 22, "b": 5, "ej": 66}, "bash": {"t": 24, "b": 5, "ej": 72}, "cdatos": {"t": 12, "b": 3, "ej": 36}, "adatos": {"t": 12, "b": 3, "ej": 36}, "ml": {"t": 13, "b": 3, "ej": 39}, "mle": {"t": 11, "b": 3, "ej": 33}, "genai": {"t": 12, "b": 3, "ej": 36}, "auto": {"t": 12, "b": 3, "ej": 36}, "back": {"t": 12, "b": 3, "ej": 36}, "front": {"t": 14, "b": 3, "ej": 42}, "fluidos": {"t": 13, "b": 3, "ej": 39}, "termo": {"t": 13, "b": 3, "ej": 39}, "termoflu": {"t": 13, "b": 3, "ej": 39}, "edo": {"t": 13, "b": 3, "ej": 39}, "cmv": {"t": 12, "b": 3, "ej": 36}, "alg": {"t": 13, "b": 3, "ej": 39}, "est": {"t": 16, "b": 3, "ej": 48}, "cont": {"t": 12, "b": 3, "ej": 36}, "fin": {"t": 10, "b": 3, "ej": 30}, "eco": {"t": 11, "b": 3, "ej": 33}, "prod": {"t": 11, "b": 3, "ej": 33}, "io": {"t": 10, "b": 3, "ej": 30}, "conj": {"t": 12, "b": 3, "ej": 36}, "logica": {"t": 12, "b": 3, "ej": 36}, "logprog": {"t": 13, "b": 3, "ej": 39}, "excel": {"t": 16, "b": 3, "ej": 48}, "sheets": {"t": 13, "b": 3, "ej": 39}, "tableau": {"t": 13, "b": 3, "ej": 39}, "notacion": {"t": 16, "b": 3, "ej": 48}, "comunic": {"t": 14, "b": 3, "ej": 42}, "literatura": {"t": 14, "b": 3, "ej": 42}};
 const COL={matematicas:"var(--mat)",fisica:"var(--fis)",lenguaje:"var(--len)",datos:"var(--dat)"};
 const NAME={matematicas:"Matemáticas",fisica:"Física",lenguaje:"Lenguaje",datos:"Ciencia de Datos"};
-let sum={},eng=null;
-try{sum=JSON.parse(localStorage.getItem("study_summary")||"{}")}catch(e){}
-try{eng=JSON.parse(localStorage.getItem("ingles0")||"null")}catch(e){}
+const storedSummary=CampusStorage.getJson("study_summary",{});
+let sum=storedSummary&&typeof storedSummary==="object"&&!Array.isArray(storedSummary)?storedSummary:{},eng=CampusStorage.getJson("ingles0",null);
 for(const k of Object.keys(COUNTS)){const el=document.getElementById("f-"+k);if(!el)continue;const c=COUNTS[k];
   el.innerHTML=k==="simulacro"?`<span>${c.t} preguntas</span><span>20, 40 u 80 min</span>`:`<span>${c.b} bloques</span><span>${c.t} temas</span>${c.ej?`<span>${c.ej} ejercicios</span>`:""}`}
 let tot=0,rows="";
@@ -261,3 +270,5 @@ rows=`<div class="mrow"><span>Inglés</span><span class="track"><i style="width:
 document.getElementById("mini").innerHTML=rows;
 document.getElementById("tot").textContent=tot;
 </script>
+</body>
+</html>
