@@ -20,6 +20,7 @@ katex_fonts/                Fuentes para fórmulas matemáticas
 Campus_Codigo/              Fuente editable de los cursos (46 materias)
 android/                    Instalador APK para Android
 docs/                       Instrucciones e informe del proyecto
+tests/                      Pruebas de navegador y validación de cursos
 ```
 
 ## Ejecutar la web
@@ -45,10 +46,16 @@ Descarga el APK desde [`android/Campus_de_Estudio_Android_v3.apk`](android/Campu
 
 `.nojekyll` está incluido para que Pages publique los recursos estáticos directamente. El sitio necesita conservar la estructura y los nombres de archivo de esta carpeta.
 
+## Pruebas
+
+Las pruebas de navegador están en [`tests/`](tests/README.md). Necesitan Python, Playwright y Chromium; las instrucciones para instalarlos y ejecutar cada prueba están en ese directorio. La validación estática de este paquete comprobó las rutas locales de las 53 páginas HTML y la estructura interna del APK.
+
 ## Código fuente
 
 El directorio [`Campus_Codigo/`](Campus_Codigo/README.md) conserva los 46 cursos editables con notebooks, ejemplos y materiales por tema. Consulta su README para las herramientas y dependencias opcionales de cada curso.
 
 ## Límites y distribución
+
+El ZIP monolítico de distribución no se incluye porque supera el límite de 100 MB por archivo de GitHub; su contenido está organizado en los directorios del repositorio y el ZIP de cursos más pequeño permanece disponible.
 
 El proyecto contiene materiales educativos en PDF y archivos de terceros. Revisa los derechos de cada recurso antes de redistribuirlo. No se ha agregado una licencia general porque no se proporcionó una autorización para relicenciar todos los materiales.
