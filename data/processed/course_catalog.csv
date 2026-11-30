@@ -1,49 +1,49 @@
 course_id,title,source_path,blocks,topics,questions,multiple_choice_questions,exercises,exam,exam_only,html_bytes
-adatos,Análisis de Datos,web/adatos.html,3,12,12,12,36,False,False,511774
-alg,Álgebra Lineal,web/alg.html,3,13,13,13,39,False,False,700860
-auto,Automatización e Ingeniería con IA,web/auto.html,3,12,12,12,36,False,False,303147
-back,Full Stack: Backend,web/back.html,3,12,12,12,36,False,False,314940
-bash,"Bash, Linux y Git",web/bash.html,5,24,24,24,72,False,False,474917
-cdatos,Fundamentos de Ciencia de Datos,web/cdatos.html,3,12,12,12,36,False,False,447794
-cmv,Cálculo Multivariable,web/cmv.html,3,12,12,12,36,False,False,1261073
-comunic,Comunicación Profesional,web/comunic.html,3,14,14,14,42,False,False,446229
-conj,Teoría de Conjuntos,web/conj.html,3,12,12,12,36,False,False,483275
-cont,Contabilidad,web/cont.html,3,12,12,12,36,False,False,535753
-cpp,C++,web/cpp.html,5,24,24,24,72,False,False,619088
-datos,Ciencia de Datos,web/datos.html,6,71,71,71,0,False,False,396754
-eco,Economía,web/eco.html,3,11,11,11,33,False,False,596055
-edo,Ecuaciones Diferenciales,web/edo.html,3,13,13,13,39,False,False,1021439
-elec,Electricidad,web/elec.html,5,18,18,18,72,False,False,240250
-est,Estadística,web/est.html,3,16,16,16,48,False,False,916464
-excel,Excel,web/excel.html,3,16,16,16,48,False,False,449240
-fin,Finanzas,web/fin.html,3,10,10,10,30,False,False,557186
-fisica,Física,web/fisica.html,8,52,52,52,156,True,False,1353411
-fluidos,Mecánica de Fluidos,web/fluidos.html,3,13,13,13,39,False,False,843253
-front,Full Stack: Frontend,web/front.html,3,14,14,14,42,False,False,380092
-genai,IA Generativa,web/genai.html,3,12,12,12,36,False,False,340578
-go,Go,web/go.html,5,22,22,22,66,False,False,540935
-gram,Gramática Inglesa por Niveles A0–C2,web/gram.html,7,31,31,31,124,False,False,56154
-io,Investigación de Operaciones,web/io.html,3,10,10,10,30,False,False,563665
-java,Java,web/java.html,5,28,28,28,84,False,False,722789
-javascript,JavaScript,web/javascript.html,5,26,26,26,78,False,False,591727
-lenguaje,Lenguaje,web/lenguaje.html,8,39,39,39,117,True,False,76967
-literatura,Literatura,web/literatura.html,3,14,14,14,42,False,False,531373
-logica,Lógica Matemática,web/logica.html,3,12,12,12,36,False,False,473626
-logprog,Lógica de Programación,web/logprog.html,3,13,13,13,39,False,False,451331
-matematicas,Matemáticas,web/matematicas.html,11,164,164,164,168,True,False,4321575
-ml,Machine Learning,web/ml.html,3,13,13,13,39,False,False,568665
-mle,Machine Learning Engineering (MLOps),web/mle.html,3,11,11,11,33,False,False,330438
-notacion,Notación Matemática,web/notacion.html,3,16,16,16,48,False,False,1056542
-pc,Reparación de Computadoras,web/pc.html,5,15,15,15,60,False,False,81069
-powerbi,Power BI,web/powerbi.html,5,26,26,26,78,False,False,598809
-prod,Fundamentos de Producción,web/prod.html,3,11,11,11,33,False,False,508904
-python,Python,web/python.html,5,31,31,31,93,False,False,824406
-r,R y RStudio,web/r.html,5,25,25,25,75,False,False,646939
-refri,Refrigeración y Aire Acondicionado,web/refri.html,5,15,15,15,60,False,False,151638
-sheets,Google Sheets,web/sheets.html,3,13,13,13,39,False,False,323238
-simulacro,Simulacro UG,web/simulacro.html,26,247,247,247,441,True,True,4715572
-sold,Soldadura,web/sold.html,5,15,15,15,60,False,False,104314
-sql,SQL,web/sql.html,5,28,28,28,84,False,False,707893
-tableau,Tableau,web/tableau.html,3,13,13,13,39,False,False,401492
-termo,Termodinámica,web/termo.html,3,13,13,13,39,False,False,744677
-termoflu,Termofluidos y Transferencia de Calor,web/termoflu.html,3,13,13,13,39,False,False,815111
+adatos,Análisis de Datos,web/adatos.html,3,12,12,12,36,False,False,512322
+alg,Álgebra Lineal,web/alg.html,3,13,13,13,39,False,False,701408
+auto,Automatización e Ingeniería con IA,web/auto.html,3,12,12,12,36,False,False,303695
+back,Full Stack: Backend,web/back.html,3,12,12,12,36,False,False,315488
+bash,"Bash, Linux y Git",web/bash.html,5,24,24,24,72,False,False,475465
+cdatos,Fundamentos de Ciencia de Datos,web/cdatos.html,3,12,12,12,36,False,False,448342
+cmv,Cálculo Multivariable,web/cmv.html,3,12,12,12,36,False,False,1261621
+comunic,Comunicación Profesional,web/comunic.html,3,14,14,14,42,False,False,446777
+conj,Teoría de Conjuntos,web/conj.html,3,12,12,12,36,False,False,483823
+cont,Contabilidad,web/cont.html,3,12,12,12,36,False,False,536301
+cpp,C++,web/cpp.html,5,24,24,24,72,False,False,619636
+datos,Ciencia de Datos,web/datos.html,6,71,71,71,0,False,False,397302
+eco,Economía,web/eco.html,3,11,11,11,33,False,False,596603
+edo,Ecuaciones Diferenciales,web/edo.html,3,13,13,13,39,False,False,1021987
+elec,Electricidad,web/elec.html,5,18,18,18,72,False,False,240798
+est,Estadística,web/est.html,3,16,16,16,48,False,False,917012
+excel,Excel,web/excel.html,3,16,16,16,48,False,False,449788
+fin,Finanzas,web/fin.html,3,10,10,10,30,False,False,557734
+fisica,Física,web/fisica.html,8,52,52,52,156,True,False,1353959
+fluidos,Mecánica de Fluidos,web/fluidos.html,3,13,13,13,39,False,False,843801
+front,Full Stack: Frontend,web/front.html,3,14,14,14,42,False,False,380640
+genai,IA Generativa,web/genai.html,3,12,12,12,36,False,False,341126
+go,Go,web/go.html,5,22,22,22,66,False,False,541483
+gram,Gramática Inglesa por Niveles A0–C2,web/gram.html,7,31,31,31,124,False,False,56702
+io,Investigación de Operaciones,web/io.html,3,10,10,10,30,False,False,564213
+java,Java,web/java.html,5,28,28,28,84,False,False,723337
+javascript,JavaScript,web/javascript.html,5,26,26,26,78,False,False,592275
+lenguaje,Lenguaje,web/lenguaje.html,8,39,39,39,117,True,False,77515
+literatura,Literatura,web/literatura.html,3,14,14,14,42,False,False,531921
+logica,Lógica Matemática,web/logica.html,3,12,12,12,36,False,False,474174
+logprog,Lógica de Programación,web/logprog.html,3,13,13,13,39,False,False,451879
+matematicas,Matemáticas,web/matematicas.html,11,164,164,164,168,True,False,4322123
+ml,Machine Learning,web/ml.html,3,13,13,13,39,False,False,569213
+mle,Machine Learning Engineering (MLOps),web/mle.html,3,11,11,11,33,False,False,330986
+notacion,Notación Matemática,web/notacion.html,3,16,16,16,48,False,False,1057090
+pc,Reparación de Computadoras,web/pc.html,5,15,15,15,60,False,False,81617
+powerbi,Power BI,web/powerbi.html,5,26,26,26,78,False,False,599357
+prod,Fundamentos de Producción,web/prod.html,3,11,11,11,33,False,False,509452
+python,Python,web/python.html,5,31,31,31,93,False,False,824954
+r,R y RStudio,web/r.html,5,25,25,25,75,False,False,647487
+refri,Refrigeración y Aire Acondicionado,web/refri.html,5,15,15,15,60,False,False,152186
+sheets,Google Sheets,web/sheets.html,3,13,13,13,39,False,False,323786
+simulacro,Simulacro UG,web/simulacro.html,26,247,247,247,441,True,True,4716120
+sold,Soldadura,web/sold.html,5,15,15,15,60,False,False,104862
+sql,SQL,web/sql.html,5,28,28,28,84,False,False,708441
+tableau,Tableau,web/tableau.html,3,13,13,13,39,False,False,402040
+termo,Termodinámica,web/termo.html,3,13,13,13,39,False,False,745225
+termoflu,Termofluidos y Transferencia de Calor,web/termoflu.html,3,13,13,13,39,False,False,815659

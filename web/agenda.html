@@ -26,7 +26,16 @@ a.back{display:inline-block;text-decoration:none;font-weight:700;background:var(
 .tips{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:22px;box-shadow:var(--shadow)}.tips ul{margin:.5rem 0 0;padding-left:1.2rem}
 .btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--soft);color:var(--fg);cursor:pointer;margin-top:12px}
 @media print{body{background:#fff}.days,.btn,.back,.chk{display:none}.slot{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
-</style><script src="assets/js/campus-storage.js"></script></head><body><div class="wrap">
+</style><script src="assets/js/campus-storage.js"></script><link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Campus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#14213d">
+<link rel="stylesheet" href="./assets/css/responsive.css">
+<script defer src="./assets/js/pwa-register.js"></script>
+</head><body><div class="wrap">
 <a class="back" href="index.html">← Menú principal</a>
 <header class="hero"><h1>Agenda de estudio · 5:00 a 21:00</h1><p>Un día completo con pausas, comidas y descanso. Marca cada bloque al terminarlo y mira cómo sube tu avance.</p></header>
 <div class="days" id="days"></div>

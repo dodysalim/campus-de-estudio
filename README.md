@@ -45,6 +45,7 @@ Consulta [`curriculum/code/README.md`](curriculum/code/README.md) para el indice
 
 ## Documentacion
 
+- [Instalar en iPhone/iPad](docs/INSTALAR_IOS.md): guia de la PWA y sus limites.
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): responsabilidades y limites entre componentes.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): convenciones de desarrollo.
 - [`docs/README.md`](docs/README.md): indice de documentacion vigente e historica.

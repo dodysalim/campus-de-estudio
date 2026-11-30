@@ -10,7 +10,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 511774
+    "html_bytes": 512322
   },
   {
     "course_id": "alg",
@@ -23,7 +23,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 700860
+    "html_bytes": 701408
   },
   {
     "course_id": "auto",
@@ -36,7 +36,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 303147
+    "html_bytes": 303695
   },
   {
     "course_id": "back",
@@ -49,7 +49,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 314940
+    "html_bytes": 315488
   },
   {
     "course_id": "bash",
@@ -62,7 +62,7 @@
     "exercises": 72,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 474917
+    "html_bytes": 475465
   },
   {
     "course_id": "cdatos",
@@ -75,7 +75,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 447794
+    "html_bytes": 448342
   },
   {
     "course_id": "cmv",
@@ -88,7 +88,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 1261073
+    "html_bytes": 1261621
   },
   {
     "course_id": "comunic",
@@ -101,7 +101,7 @@
     "exercises": 42,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 446229
+    "html_bytes": 446777
   },
   {
     "course_id": "conj",
@@ -114,7 +114,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 483275
+    "html_bytes": 483823
   },
   {
     "course_id": "cont",
@@ -127,7 +127,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 535753
+    "html_bytes": 536301
   },
   {
     "course_id": "cpp",
@@ -140,7 +140,7 @@
     "exercises": 72,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 619088
+    "html_bytes": 619636
   },
   {
     "course_id": "datos",
@@ -153,7 +153,7 @@
     "exercises": 0,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 396754
+    "html_bytes": 397302
   },
   {
     "course_id": "eco",
@@ -166,7 +166,7 @@
     "exercises": 33,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 596055
+    "html_bytes": 596603
   },
   {
     "course_id": "edo",
@@ -179,7 +179,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 1021439
+    "html_bytes": 1021987
   },
   {
     "course_id": "elec",
@@ -192,7 +192,7 @@
     "exercises": 72,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 240250
+    "html_bytes": 240798
   },
   {
     "course_id": "est",
@@ -205,7 +205,7 @@
     "exercises": 48,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 916464
+    "html_bytes": 917012
   },
   {
     "course_id": "excel",
@@ -218,7 +218,7 @@
     "exercises": 48,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 449240
+    "html_bytes": 449788
   },
   {
     "course_id": "fin",
@@ -231,7 +231,7 @@
     "exercises": 30,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 557186
+    "html_bytes": 557734
   },
   {
     "course_id": "fisica",
@@ -244,7 +244,7 @@
     "exercises": 156,
     "exam": true,
     "exam_only": false,
-    "html_bytes": 1353411
+    "html_bytes": 1353959
   },
   {
     "course_id": "fluidos",
@@ -257,7 +257,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 843253
+    "html_bytes": 843801
   },
   {
     "course_id": "front",
@@ -270,7 +270,7 @@
     "exercises": 42,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 380092
+    "html_bytes": 380640
   },
   {
     "course_id": "genai",
@@ -283,7 +283,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 340578
+    "html_bytes": 341126
   },
   {
     "course_id": "go",
@@ -296,7 +296,7 @@
     "exercises": 66,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 540935
+    "html_bytes": 541483
   },
   {
     "course_id": "gram",
@@ -309,7 +309,7 @@
     "exercises": 124,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 56154
+    "html_bytes": 56702
   },
   {
     "course_id": "io",
@@ -322,7 +322,7 @@
     "exercises": 30,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 563665
+    "html_bytes": 564213
   },
   {
     "course_id": "java",
@@ -335,7 +335,7 @@
     "exercises": 84,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 722789
+    "html_bytes": 723337
   },
   {
     "course_id": "javascript",
@@ -348,7 +348,7 @@
     "exercises": 78,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 591727
+    "html_bytes": 592275
   },
   {
     "course_id": "lenguaje",
@@ -361,7 +361,7 @@
     "exercises": 117,
     "exam": true,
     "exam_only": false,
-    "html_bytes": 76967
+    "html_bytes": 77515
   },
   {
     "course_id": "literatura",
@@ -374,7 +374,7 @@
     "exercises": 42,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 531373
+    "html_bytes": 531921
   },
   {
     "course_id": "logica",
@@ -387,7 +387,7 @@
     "exercises": 36,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 473626
+    "html_bytes": 474174
   },
   {
     "course_id": "logprog",
@@ -400,7 +400,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 451331
+    "html_bytes": 451879
   },
   {
     "course_id": "matematicas",
@@ -413,7 +413,7 @@
     "exercises": 168,
     "exam": true,
     "exam_only": false,
-    "html_bytes": 4321575
+    "html_bytes": 4322123
   },
   {
     "course_id": "ml",
@@ -426,7 +426,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 568665
+    "html_bytes": 569213
   },
   {
     "course_id": "mle",
@@ -439,7 +439,7 @@
     "exercises": 33,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 330438
+    "html_bytes": 330986
   },
   {
     "course_id": "notacion",
@@ -452,7 +452,7 @@
     "exercises": 48,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 1056542
+    "html_bytes": 1057090
   },
   {
     "course_id": "pc",
@@ -465,7 +465,7 @@
     "exercises": 60,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 81069
+    "html_bytes": 81617
   },
   {
     "course_id": "powerbi",
@@ -478,7 +478,7 @@
     "exercises": 78,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 598809
+    "html_bytes": 599357
   },
   {
     "course_id": "prod",
@@ -491,7 +491,7 @@
     "exercises": 33,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 508904
+    "html_bytes": 509452
   },
   {
     "course_id": "python",
@@ -504,7 +504,7 @@
     "exercises": 93,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 824406
+    "html_bytes": 824954
   },
   {
     "course_id": "r",
@@ -517,7 +517,7 @@
     "exercises": 75,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 646939
+    "html_bytes": 647487
   },
   {
     "course_id": "refri",
@@ -530,7 +530,7 @@
     "exercises": 60,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 151638
+    "html_bytes": 152186
   },
   {
     "course_id": "sheets",
@@ -543,7 +543,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 323238
+    "html_bytes": 323786
   },
   {
     "course_id": "simulacro",
@@ -556,7 +556,7 @@
     "exercises": 441,
     "exam": true,
     "exam_only": true,
-    "html_bytes": 4715572
+    "html_bytes": 4716120
   },
   {
     "course_id": "sold",
@@ -569,7 +569,7 @@
     "exercises": 60,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 104314
+    "html_bytes": 104862
   },
   {
     "course_id": "sql",
@@ -582,7 +582,7 @@
     "exercises": 84,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 707893
+    "html_bytes": 708441
   },
   {
     "course_id": "tableau",
@@ -595,7 +595,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 401492
+    "html_bytes": 402040
   },
   {
     "course_id": "termo",
@@ -608,7 +608,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 744677
+    "html_bytes": 745225
   },
   {
     "course_id": "termoflu",
@@ -621,6 +621,6 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 815111
+    "html_bytes": 815659
   }
 ]

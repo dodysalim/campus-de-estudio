@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Campus de Estudio: cursos, libros, ejercicios, herramientas y aplicación Android para estudiar en un solo lugar.">
-<meta name="theme-color" content="#f4f1ec">
+<meta name="theme-color" content="#14213d">
 <title>Campus de Estudio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -62,10 +62,22 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 </style>
 
 <script src="assets/js/campus-storage.js"></script>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Campus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="stylesheet" href="./assets/css/responsive.css">
+<script defer src="./assets/js/pwa-register.js"></script>
 </head>
 <body>
 
 <div class="wrap">
+<aside class="pwa-banner" id="pwa-banner" aria-label="Instalar Campus de Estudio"><div><strong>Instala Campus de Estudio</strong><p>Abre el campus como una app desde tu pantalla de inicio.</p></div><div class="pwa-actions"><button class="pwa-primary" id="pwa-install" type="button" hidden>Instalar app</button><button class="pwa-secondary" id="pwa-help-button" type="button">Ver pasos</button></div></aside>
+<dialog class="pwa-dialog" id="pwa-help" aria-labelledby="pwa-title"><div class="pwa-dialog-head"><h2 id="pwa-title">Instalar Campus de Estudio</h2><button type="button" data-close-dialog aria-label="Cerrar">?</button></div><h3>iPhone o iPad</h3><ol><li>Abre este sitio en Safari.</li><li>Toca Compartir.</li><li>Elige ?Agregar a pantalla de inicio?.</li><li>Confirma con Agregar. El icono abrira el campus a pantalla completa.</li></ol><h3>Android</h3><p>En Chrome, abre el menu y toca ?Instalar app? o ?Agregar a pantalla principal?. Si aparece el boton Instalar app, tambien puedes usarlo.</p><h3>PC</h3><p>En Chrome o Edge, usa el icono Instalar de la barra de direcciones o la opcion de instalacion del menu.</p><form method="dialog"><button class="pwa-primary">Listo</button></form></dialog>
+
   <section class="hero">
     <div class="intro"><div class="dots" aria-hidden="true"></div>
       <h1>Campus de Estudio</h1>

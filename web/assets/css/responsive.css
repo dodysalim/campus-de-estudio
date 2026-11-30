@@ -1,0 +1,18 @@
+/* Shared responsive rules for phones, tablets, desktop, and touch screens. */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1rem}body{min-width:320px}img,video,svg{max-width:100%}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{scroll-margin-block:1rem}
+@media(min-width:1025px){.wrap{max-width:1040px}.lesson,.exam{max-width:960px;margin-inline:auto}}
+@media(min-width:641px) and (max-width:1024px){.wrap{width:100%;max-width:100%;padding-inline:clamp(20px,4vw,40px)}.grid,.blocks,.cta{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}}
+@media(max-width:640px){body{font-size:16px;line-height:1.55}.wrap{width:100%;padding:14px max(16px,env(safe-area-inset-left,0px)) calc(84px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}.hero{padding:20px 18px;border-radius:18px}.hero h1{font-size:clamp(1.65rem,8vw,2.25rem)}.hero svg.deco{width:120px;right:-22px;opacity:.35}.stats{gap:8px}.stat{flex:1 1 100px;padding:8px 10px}.cta,.blocks{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.card,.ctab,.blk{padding:16px}.bhead,.lesson,.exam,.plan{padding:16px;border-radius:16px}.lesson h1{font-size:1.35rem}.lesson .exp{font-size:1rem}.bhead .acts>*{flex:1 1 138px}.trow{padding:12px;gap:10px}.rtable{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}.capw table{max-width:100%;-webkit-overflow-scrolling:touch}.lfoot{padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));gap:8px}.lfoot button{min-height:44px;flex:1}}
+@media(max-width:380px){.wrap{padding-inline:12px}.hero{padding:18px 15px}.stats .stat{flex-basis:88px}.stat b{font-size:1.1rem}}
+@media(pointer:coarse){button,.btn,.back,.ctab,.blk,.trow{min-height:44px}input,select,textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.pwa-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;padding:14px 18px;border:1px solid var(--line,#d7dce5);border-radius:16px;background:var(--card,#fff);color:var(--fg,#182131);box-shadow:0 4px 16px rgba(15,21,32,.08)}
+.pwa-banner p{margin:3px 0 0;color:var(--muted,#667085);font-size:.92rem}
+.pwa-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pwa-primary,.pwa-secondary{min-height:44px;border:0;border-radius:11px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}
+.pwa-primary{background:#214e8a;color:#fff}.pwa-secondary{background:#e9eef5;color:#182131}
+.pwa-dialog{width:min(560px,calc(100vw - 24px));max-height:min(82dvh,760px);overflow:auto;border:1px solid var(--line,#d7dce5);border-radius:20px;padding:22px;background:var(--card,#fff);color:var(--fg,#182131);box-shadow:0 22px 60px rgba(0,0,0,.28)}
+.pwa-dialog::backdrop{background:rgba(9,16,29,.58);backdrop-filter:blur(3px)}
+.pwa-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pwa-dialog h2{font-size:1.3rem}.pwa-dialog h3{margin:18px 0 6px;font-size:1rem}.pwa-dialog p,.pwa-dialog li{line-height:1.55}.pwa-dialog ol{padding-left:1.3rem}.pwa-dialog-head button{min-width:44px;min-height:44px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:1.5rem}.pwa-dialog form{display:flex;justify-content:flex-end;margin-top:16px}
+@media(max-width:640px){.pwa-banner{align-items:stretch;flex-direction:column;margin-bottom:14px;padding:14px;border-radius:14px}.pwa-actions>*{flex:1}.pwa-dialog{padding:18px}}

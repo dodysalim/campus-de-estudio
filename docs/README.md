@@ -9,3 +9,5 @@
 - [Data catalog](../data/README.md): provenance, dictionary, and reproduction.
 - [Data quality](../reports/data_quality.md): coverage and limitations.
 - [Historical review](../reports/historical/INFORME_FINAL_CAMPUS.md): dated project review.
+
+- [Instalacion en iPhone/iPad](INSTALAR_IOS.md): agregar la PWA a la pantalla de inicio.
