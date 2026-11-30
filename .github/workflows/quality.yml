@@ -28,5 +28,9 @@ jobs:
         run: npm run test:storage
       - name: Validate static site and downloads
         run: npm run validate
+      - name: Check derived curriculum catalog
+        run: python -m campus_analytics.catalog --check
+        env:
+          PYTHONPATH: src
       - name: Check course Python syntax
-        run: python -m compileall -q Campus_Codigo
+        run: python -m compileall -q curriculum/code

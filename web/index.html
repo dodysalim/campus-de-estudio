@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Campus de Estudio: cursos, libros, ejercicios, herramientas y aplicación Android para estudiar en un solo lugar.">
+<meta name="theme-color" content="#f4f1ec">
+<title>Campus de Estudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: portada con saludo y progreso global; cuadrícula de materias; fila de libros PDF */
+:root{
+  --bg:#f4f1ec; --card:#ffffff; --fg:#1b2030; --muted:#5f6577; --line:#e4e0d8;
+  --eng:#2f6fe4; --mat:#14213d; --fis:#c4552a; --len:#9b2f5d; --dat:#0f7a66; --sim:#e9a100;
+  --display:"Sora",system-ui,sans-serif; --body:"Source Sans 3",system-ui,sans-serif;
+  --shadow:0 6px 20px rgba(27,32,48,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f2a;--fg:#eceef4;--muted:#a0a6b8;--line:#2b2f3d;--mat:#6c8fd6;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141b;--card:#1c1f2a;--fg:#eceef4;--muted:#a0a6b8;--line:#2b2f3d;--mat:#6c8fd6;--shadow:0 6px 20px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:stretch}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.intro{background:#1b2030;color:#fff;border-radius:26px;padding:28px;position:relative;overflow:hidden}
+.intro h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;position:relative;max-width:12ch}
+.intro p{opacity:.9;max-width:52ch;margin:.7rem 0 0;position:relative}
+.intro .dots{position:absolute;right:-30px;bottom:-30px;width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--eng) 0 20%,var(--mat) 0 40%,var(--fis) 0 60%,var(--len) 0 80%,var(--dat) 0);opacity:.9}
+.intro .dots::after{content:"";position:absolute;inset:55px;border-radius:50%;background:#1b2030}
+.overall{background:var(--card);border-radius:26px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.overall h2{font-size:1rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.big{font-family:var(--display);font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.mini{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:.92rem}
+.mrow span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.track{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px}
+.sec{margin-top:30px}
+.sec>h2{font-size:1.3rem;margin-bottom:4px}
+.sec>p{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--fg);background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow);border-top:7px solid var(--c);transition:transform .15s;min-width:0}
+.card:hover{transform:translateY(-3px)}
+.card:focus-visible,.book:focus-visible{outline:3px solid var(--sim);outline-offset:3px}
+.card .ic{width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem}
+.card h3{font-size:1.25rem}
+.card .d{color:var(--muted);font-size:.95rem}
+.card .facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.card .facts span{background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--fg);border-radius:8px;padding:2px 8px;font-size:.8rem;font-weight:700}
+.card .go{font-weight:800;color:var(--c)}
+.card.sim{background:linear-gradient(0deg,var(--card),var(--card)) padding-box;border-top-color:var(--sim)}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.book{display:flex;flex-direction:column;justify-content:space-between;gap:10px;aspect-ratio:3/4;max-width:100%;text-decoration:none;color:#fff;background:var(--c);border-radius:6px 16px 16px 6px;padding:16px;box-shadow:var(--shadow),inset 8px 0 0 rgba(0,0,0,.18)}
+.book b{font-family:var(--display);font-size:1.15rem;line-height:1.15}
+.book small{opacity:.9;font-size:.82rem}
+.book span.dl{font-weight:800;font-size:.85rem;background:rgba(255,255,255,.18);border-radius:8px;padding:4px 8px;align-self:flex-start}
+.plan{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.plan ol{margin:.5rem 0 0;padding-left:1.2rem;display:grid;gap:4px}
+.note{color:var(--muted);font-size:.88rem;margin-top:18px}
+@media (max-width:760px){.intro .dots{display:none}}
+</style>
+
+<script src="assets/js/campus-storage.js"></script>
+</head>
+<body>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="intro"><div class="dots" aria-hidden="true"></div>
+      <h1>Campus de Estudio</h1>
+      <p>Todo tu material en un solo lugar: Inglés de A0 a C2, y Matemáticas, Física y Lenguaje para el examen de la Universidad de Guayaquil, más Ciencia de Datos para tu carrera. Cada tema empieza explicado fácil, con ejemplos de la vida diaria, y termina en nivel profesional.</p>
+    </div>
+    <div class="overall">
+      <h2>Tu progreso</h2>
+      <div><span class="big" id="tot">0</span> <span style="color:var(--muted)">temas respondidos</span></div>
+      <div class="mini" id="mini"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <a class="card" href="agenda.html" style="--c:#14213d"><span class="ic">⏰</span><h3>Agenda de estudio · 5:00 a 21:00</h3><span class="d">Tu día completo, hora por hora: materias, pausas, comidas e inglés. Marca cada bloque y mira tu avance.</span><span class="go">Abrir agenda →</span></a>
+  </section>
+  <section class="sec" aria-labelledby="descargas-titulo">
+    <h2 id="descargas-titulo">Descargas del proyecto</h2>
+    <p>Instala la aplicación en Android o descarga el código fuente completo.</p>
+    <div class="grid">
+      <a class="card" href="../android/Campus_de_Estudio_Android_v3.apk" download style="--c:#287a54"><span class="ic">APK</span><h3>Campus de Estudio para Android</h3><span class="d">Instalador Android · versión 3. Descarga el APK y ábrelo en tu teléfono para instalarlo.</span><span class="facts"><span>Android</span><span>86 MB</span></span><span class="go">Descargar APK ↓</span></a>
+      <a class="card" href="assets/downloads/Campus_Codigo.zip" download style="--c:#305b8e"><span class="ic">{ }</span><h3>Código fuente de los cursos</h3><span class="d">46 cursos con notebooks, scripts, archivos por tema y requisitos documentados. Descarga el ZIP y consulta su README antes de preparar el entorno.</span><span class="facts"><span>46 cursos</span><span>Python, SQL y más</span></span><span class="go">Descargar código ↓</span></a>
+      <a class="card" href="https://github.com/dodysalim/campus-de-estudio/tree/main/curriculum/code" target="_blank" rel="noopener" style="--c:#343b4b"><span class="ic">GH</span><h3>Explorar código fuente</h3><span class="d">Consulta los cursos, notebooks y archivos directamente en el repositorio.</span><span class="facts"><span>46 cursos</span><span>Repositorio público</span></span><span class="go">Ver código en GitHub ↗</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Materias</h2>
+    <p>Cada materia está separada y guarda tu avance en este navegador.</p>
+    <div class="grid">
+      <a class="card" href="ingles.html" style="--c:var(--eng)"><span class="ic">EN</span><h3>Inglés</h3><span class="d">Estilo Duolingo, de A0 a C2, con audio en inglés y español y pronunciación: gramática, 4 habilidades, vocabulario por temas, preparación de examen, inglés profesional, técnico, Producción, Datos e Inteligencia Artificial.</span><span class="facts"><span>A0 a C2</span><span>179 unidades</span><span>Producción, Datos e IA</span><span>Audio</span></span><span class="go">Entrar →</span></a>
+      <a class="card" href="traductor.html" style="--c:var(--eng)"><span class="ic">⇄</span><h3>Traductor de voz</h3><span class="d">Habla en inglés y te lo traduce al español; habla en español y te lo da en inglés. Con micrófono, escritura, lectura en voz alta e historial. Funciona en móvil y PC (necesita Internet).</span><span class="facts"><span>EN ⇄ ES</span><span>Voz</span><span>Móvil y PC</span></span><span class="go">Entrar →</span></a>
+      <a class="card" href="gram.html" style="--c:var(--eng)"><span class="ic">Gr</span><h3>Gramática inglesa por niveles</h3><span class="d">Todos los conceptos gramaticales del inglés explicados en español, de A0 a C2: to be, tiempos verbales, condicionales, pasiva, estilo indirecto, inversión, elipsis y registro académico. Con práctica escrita sin opciones.</span><span class="facts" id="f-gram"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="matematicas.html" style="--c:var(--mat)"><span class="ic">∑</span><h3>Matemáticas</h3><span class="d">Aritmética y Álgebra según el temario de Baldor, y todo el temario UG: funciones, geometría, cálculo, matrices y estadística.</span><span class="facts" id="f-matematicas"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="fisica.html" style="--c:var(--fis)"><span class="ic">F</span><h3>Física</h3><span class="d">Medición, movimiento, fuerzas, energía, calor, ondas, luz, electricidad, magnetismo y física moderna.</span><span class="facts" id="f-fisica"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="lenguaje.html" style="--c:var(--len)"><span class="ic">Aa</span><h3>Lenguaje</h3><span class="d">Comprensión lectora, razonamiento verbal, gramática, ortografía, redacción con APA y literatura.</span><span class="facts" id="f-lenguaje"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="datos.html" style="--c:var(--dat)"><span class="ic">{ }</span><h3>Ciencia de Datos</h3><span class="d">Python, SQL, Power BI, ingeniería de datos, inteligencia artificial e ingeniería de software.</span><span class="facts" id="f-datos"></span><span class="go">Entrar →</span></a>
+      <a class="card sim" href="simulacro.html" style="--c:var(--sim)"><span class="ic">✓</span><h3>Simulacro UG</h3><span class="d">Examen de práctica cronometrado que mezcla Matemáticas, Física y Lenguaje, con nota y análisis por bloque.</span><span class="facts" id="f-simulacro"></span><span class="go">Hacer simulacro →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Lenguajes de programación</h2>
+    <p>Un curso por lenguaje, de cero a nivel senior: explicado fácil, con código que funciona, resultados reales, ejercicios y lecciones tipo Duolingo.</p>
+    <div class="grid">
+      <a class="card" href="python.html" style="--c:#3776ab"><span class="ic">Py</span><h3>Python</h3><span class="d">Variables, funciones, clases, NumPy y pandas.</span><span class="facts" id="f-python"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="r.html" style="--c:#276dc3"><span class="ic">R</span><h3>R y RStudio</h3><span class="d">Estadística, tidyverse, gráficos y regresión.</span><span class="facts" id="f-r"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="sql.html" style="--c:#00758f"><span class="ic">SQL</span><h3>SQL</h3><span class="d">SELECT, JOIN, ventanas, índices y diseño.</span><span class="facts" id="f-sql"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="powerbi.html" style="--c:#b58900"><span class="ic">BI</span><h3>Power BI</h3><span class="d">Power Query, modelo, DAX y tableros.</span><span class="facts" id="f-powerbi"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="java.html" style="--c:#d9622b"><span class="ic">Jv</span><h3>Java</h3><span class="d">Orientación a objetos, colecciones y streams.</span><span class="facts" id="f-java"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="javascript.html" style="--c:#a88a00"><span class="ic">JS</span><h3>JavaScript</h3><span class="d">Funciones, JSON, asincronía y fetch.</span><span class="facts" id="f-javascript"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="cpp.html" style="--c:#00599c"><span class="ic">C++</span><h3>C++</h3><span class="d">Punteros, memoria, plantillas y STL.</span><span class="facts" id="f-cpp"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="go.html" style="--c:#00859c"><span class="ic">Go</span><h3>Go</h3><span class="d">Slices, interfaces y concurrencia.</span><span class="facts" id="f-go"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="bash.html" style="--c:#3c8d2f"><span class="ic">$_</span><h3>Bash, Linux y Git</h3><span class="d">Terminal, scripts y control de versiones.</span><span class="facts" id="f-bash"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Lógica y fundamentos</h2>
+    <p>Notación matemática, conjuntos, lógica matemática y lógica de programación: la base para pensar con orden. De lo más básico a nivel senior.</p>
+    <div class="grid">
+      <a class="card" href="notacion.html" style="--c:#1a2a4a"><span class="ic">∑</span><h3>Notación Matemática</h3><span class="d">Qué significa cada símbolo: operaciones, potencias, letras griegas, conjuntos, lógica, funciones, sumatorias, límites, integrales, vectores,…</span><span class="facts" id="f-notacion"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="conj.html" style="--c:#241b4a"><span class="ic">∈</span><h3>Teoría de Conjuntos</h3><span class="d">Conjuntos y notación, subconjuntos, operaciones, diagramas de Venn, álgebra de conjuntos, relaciones, funciones, conteo, infinitos y aplicaciones.</span><span class="facts" id="f-conj"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="logica.html" style="--c:#3a1d2e"><span class="ic">∀</span><h3>Lógica Matemática</h3><span class="d">Proposiciones, conectivos, tablas de verdad, equivalencias, inferencias, cuantificadores, demostraciones, inducción, circuitos y límites de la…</span><span class="facts" id="f-logica"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="logprog.html" style="--c:#0f2c3d"><span class="ic">LP</span><h3>Lógica de Programación</h3><span class="d">Algoritmos, variables, pseudocódigo, decisiones, ciclos, listas, funciones, depuración, búsqueda y ordenamiento, Big-O, recursión y estructuras de…</span><span class="facts" id="f-logprog"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Herramientas de análisis</h2>
+    <p>Excel, Google Sheets y Tableau para trabajar y mostrar datos. De lo más básico a nivel senior.</p>
+    <div class="grid">
+      <a class="card" href="excel.html" style="--c:#0f3d24"><span class="ic">XL</span><h3>Excel</h3><span class="d">Libros y celdas, fórmulas y referencias, funciones, gráficos, SI, BUSCARX, tablas dinámicas, validación, funciones dinámicas, Power Query, Power…</span><span class="facts" id="f-excel"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="sheets.html" style="--c:#0d3b2e"><span class="ic">GS</span><h3>Google Sheets</h3><span class="d">Hojas en la nube, fórmulas, colaboración, BUSCARX, ARRAYFORMULA, QUERY, tablas dinámicas, validación, importación de datos, Apps Script, Looker…</span><span class="facts" id="f-sheets"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="tableau.html" style="--c:#1a2742"><span class="ic">TB</span><h3>Tableau</h3><span class="d">Interfaz y conceptos, dimensiones y medidas, gráficos, filtros, campos calculados, mapas, parámetros, dashboards, uniones, expresiones LOD,…</span><span class="facts" id="f-tableau"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Oficios técnicos</h2>
+    <p>Material de estudio desde lo básico hasta lo avanzado, con seguridad en cada tema. La práctica real y la certificación se hacen con un instructor o institución autorizada.</p>
+    <div class="grid">
+      <a class="card" href="elec.html" style="--c:#1f2a44"><span class="ic">⚡</span><h3>Electricidad</h3><span class="d">Cargas, corriente, tensión y ley de Ohm, circuitos serie/paralelo, potencia, corriente alterna, trifásica, instalaciones, protecciones, puesta a tierra, motores y diagnóstico, con seguridad desde la primera página.</span><span class="facts" id="f-elec"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="refri.html" style="--c:#0b3c5d"><span class="ic">❄</span><h3>Refrigeración y Aire Acondicionado</h3><span class="d">Calor y presión, ciclo de compresión de vapor, refrigerantes, componentes, vacío y carga, sobrecalentamiento y subenfriamiento, carga térmica, aire acondicionado y diagnóstico de fallas.</span><span class="facts" id="f-refri"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="sold.html" style="--c:#3a2412"><span class="ic">🔥</span><h3>Soldadura</h3><span class="d">Seguridad y EPP, arco eléctrico, SMAW, MIG/MAG, TIG, oxicorte y plasma, uniones y posiciones, aporte de calor, defectos, inspección, WPS y calificación, y costos.</span><span class="facts" id="f-sold"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="pc.html" style="--c:#0f2c3d"><span class="ic">🖥</span><h3>Reparación de Computadoras</h3><span class="d">ESD y seguridad, componentes, método de diagnóstico, fuentes de poder, placa base y BIOS, procesador y enfriamiento, RAM, discos y recuperación de datos, portátiles, sistema operativo, redes y seguridad.</span><span class="facts" id="f-pc"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Comunicación y Literatura</h2>
+    <p>Comunicación profesional para el trabajo y literatura universal, hispanoamericana y ecuatoriana. De lo más básico a nivel senior.</p>
+    <div class="grid">
+      <a class="card" href="comunic.html" style="--c:#3a2a1a"><span class="ic">✉</span><h3>Comunicación Profesional</h3><span class="d">Cómo comunicar bien en el trabajo: escucha, asertividad, correos, informes, currículum, presentaciones, reuniones, negociación, entrevistas y…</span><span class="facts" id="f-comunic"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="literatura.html" style="--c:#3b1830"><span class="ic">📖</span><h3>Literatura</h3><span class="d">Géneros, recursos, narración y métrica, historia de la literatura universal e hispanoamericana, literatura ecuatoriana, cómo analizar obras y plan…</span><span class="facts" id="f-literatura"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Datos, IA y Software</h2>
+    <p>Del dato al modelo en producción, la IA generativa, la automatización y el desarrollo web completo. De lo más básico a nivel senior.</p>
+    <div class="grid">
+      <a class="card" href="cdatos.html" style="--c:#0f2b2a"><span class="ic">CD</span><h3>Fundamentos de Ciencia de Datos</h3><span class="d">Qué es la ciencia de datos, el ciclo de un proyecto, tipos de datos, estadística descriptiva, primeros modelos, ética y ruta profesional.</span><span class="facts" id="f-cdatos"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="adatos.html" style="--c:#12304a"><span class="ic">AD</span><h3>Análisis de Datos</h3><span class="d">Limpieza y preparación con pandas, estadística aplicada, pruebas A/B, series de tiempo, segmentación, KPIs y comunicación de resultados.</span><span class="facts" id="f-adatos"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="ml.html" style="--c:#1d1b3a"><span class="ic">ML</span><h3>Machine Learning</h3><span class="d">Regresión, clasificación, métricas, validación, ensambles, boosting, clustering, PCA, desbalance, explicabilidad y redes neuronales.</span><span class="facts" id="f-ml"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="mle.html" style="--c:#2a1b3d"><span class="ic">ME</span><h3>Machine Learning Engineering (MLOps)</h3><span class="d">Del cuaderno a producción: reproducibilidad, pruebas, seguimiento, orquestación, despliegue, monitoreo, costos y gobierno.</span><span class="facts" id="f-mle"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="genai.html" style="--c:#2b0f2f"><span class="ic">IA</span><h3>IA Generativa</h3><span class="d">Cómo funcionan los LLM, tokens, embeddings, transformers, prompting, salidas estructuradas, RAG, evaluación, agentes, ajuste fino, multimodal y…</span><span class="facts" id="f-genai"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="auto.html" style="--c:#3a2a0a"><span class="ic">AI</span><h3>Automatización e Ingeniería con IA</h3><span class="d">Qué automatizar, scripts y APIs, herramientas sin código, extracción y clasificación con IA, humano en el circuito, colas y arquitectura de…</span><span class="facts" id="f-auto"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="back.html" style="--c:#13293d"><span class="ic">BE</span><h3>Full Stack: Backend</h3><span class="d">HTTP y APIs REST, FastAPI y Express, capas, bases de datos y transacciones, autenticación, seguridad OWASP, asincronía, pruebas, Docker, CI/CD,…</span><span class="facts" id="f-back"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="front.html" style="--c:#3a1d12"><span class="ic">FE</span><h3>Full Stack: Frontend</h3><span class="d">HTML, CSS, Flexbox y Grid, accesibilidad, JavaScript moderno, DOM, fetch, React, estado, TypeScript, rendimiento, pruebas, seguridad y arquitectura.</span><span class="facts" id="f-front"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Ingeniería y Ciencias</h2>
+    <p>Fluidos, termodinámica, transferencia de calor y las matemáticas que las sostienen. De lo más básico a nivel senior.</p>
+    <div class="grid">
+      <a class="card" href="fluidos.html" style="--c:#06304a"><span class="ic">MF</span><h3>Mecánica de Fluidos</h3><span class="d">Propiedades, hidrostática, empuje, continuidad, Bernoulli, energía, medición de caudal, Reynolds, pérdidas en tuberías, bombas, flujo externo y…</span><span class="facts" id="f-fluidos"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="termo.html" style="--c:#3d1408"><span class="ic">TD</span><h3>Termodinámica</h3><span class="d">Sistemas y propiedades, gas ideal, primera y segunda ley, entropía, ciclos Otto, Diesel, Brayton y Rankine, refrigeración, exergía, psicrometría y…</span><span class="facts" id="f-termo"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="termoflu.html" style="--c:#3a0f1a"><span class="ic">TF</span><h3>Termofluidos y Transferencia de Calor</h3><span class="d">Conducción, resistencias, aletas, régimen transitorio, convección forzada y natural, radiación, ebullición, intercambiadores LMTD y NTU, torres de…</span><span class="facts" id="f-termoflu"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="edo.html" style="--c:#1a2b4d"><span class="ic">ED</span><h3>Ecuaciones Diferenciales</h3><span class="d">EDO de primer orden, lineales de orden superior, vibraciones, Laplace, sistemas y estabilidad, series, métodos numéricos, ecuaciones en derivadas…</span><span class="facts" id="f-edo"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="cmv.html" style="--c:#1d2f2f"><span class="ic">CV</span><h3>Cálculo Multivariable</h3><span class="d">Vectores, rectas y planos, derivadas parciales y gradiente, optimización con Lagrange, integrales dobles y triples, cambios de coordenadas y…</span><span class="facts" id="f-cmv"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="alg.html" style="--c:#2a1f4d"><span class="ic">AL</span><h3>Álgebra Lineal</h3><span class="d">Sistemas y Gauss, matrices, determinantes, LU, espacios vectoriales, transformaciones, mínimos cuadrados, autovalores, SVD, PCA, Markov y álgebra…</span><span class="facts" id="f-alg"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="est.html" style="--c:#102a43"><span class="ic">ES</span><h3>Estadística</h3><span class="d">Descriptiva, probabilidad y Bayes, distribuciones, intervalos de confianza, pruebas de hipótesis, chi-cuadrado, ANOVA, regresión, estadística…</span><span class="facts" id="f-est"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Economía, Gestión y Producción</h2>
+    <p>Contabilidad, finanzas, economía, producción e investigación de operaciones para decidir bien. De lo más básico a nivel senior.</p>
+    <div class="grid">
+      <a class="card" href="cont.html" style="--c:#173026"><span class="ic">CO</span><h3>Contabilidad</h3><span class="d">Ecuación contable, partida doble, diario y mayor, IVA y retenciones en Ecuador, ajustes, inventarios, estados financieros, razones, costos,…</span><span class="facts" id="f-cont"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="fin.html" style="--c:#1d2a46"><span class="ic">FI</span><h3>Finanzas</h3><span class="d">Valor del dinero en el tiempo, préstamos, bonos, VAN y TIR, riesgo y CAPM, WACC, capital de trabajo, valoración de empresas, derivados y finanzas…</span><span class="facts" id="f-fin"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="eco.html" style="--c:#3a2410"><span class="ic">EC</span><h3>Economía</h3><span class="d">Escasez y costo de oportunidad, oferta y demanda, elasticidad, consumidor, costos, mercados, teoría de juegos, PIB, inflación, Keynes, comercio y…</span><span class="facts" id="f-eco"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="prod.html" style="--c:#2b2b2b"><span class="ic">PD</span><h3>Fundamentos de Producción</h3><span class="d">Sistemas productivos, métodos y tiempos, capacidad, pronósticos, inventarios, MRP, programación, calidad, Lean y Six Sigma, mantenimiento y cadena…</span><span class="facts" id="f-prod"></span><span class="go">Entrar →</span></a>
+      <a class="card" href="io.html" style="--c:#102a43"><span class="ic">IO</span><h3>Investigación de Operaciones</h3><span class="d">Modelado, programación lineal y simplex, dualidad, transporte y asignación, redes, programación entera, colas, simulación, decisión y optimización…</span><span class="facts" id="f-io"></span><span class="go">Entrar →</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Repositorio de código</h2>
+    <p>Todos los ejemplos de matemática, programación, datos e IA como archivos que puedes abrir, ejecutar y modificar en tu computadora (con el resultado esperado al final de cada uno).</p>
+    <div class="grid">
+      <a class="card" href="assets/downloads/Campus_Codigo.zip" style="--c:#1f2430"><span class="ic">&lt;/&gt;</span><h3>Campus_Codigo (ZIP)</h3><span class="d">46 cursos con notebooks, scripts, archivos por tema y requisitos documentados. Descarga el ZIP y consulta su README antes de preparar el entorno.</span><span class="go">Abrir ZIP →</span></a>
+      
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Libros para imprimir</h2>
+    <p>Un libro PDF por materia, tamaño A4, con índice, gráficos, ejercicios y respuestas.</p>
+    <div class="books">
+      <a class="book" href="assets/books/Libro_Ingles.pdf" target="_blank" rel="noopener" style="--c:#2f6fe4"><b>English from Zero to Pro</b><small>396 páginas · A0 a C2, 4 habilidades, vocabulario por temas, examen, técnico, datos e IA</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Matematicas.pdf" target="_blank" rel="noopener" style="--c:#14213d"><b>Matemáticas desde Cero</b><small>178 páginas · Baldor + temario UG</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Fisica.pdf" target="_blank" rel="noopener" style="--c:#8a3a1c"><b>Física desde Cero</b><small>79 páginas · 52 temas, 156 ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Lenguaje.pdf" target="_blank" rel="noopener" style="--c:#7a2349"><b>Lenguaje desde Cero</b><small>56 páginas · 39 temas, 117 ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Ciencia_de_Datos.pdf" target="_blank" rel="noopener" style="--c:#0f5f52"><b>Ciencia de Datos desde Cero</b><small>74 páginas · Python a IA</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Python.pdf" target="_blank" rel="noopener" style="--c:#3776ab"><b>Python de Cero a Senior</b><small>56 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_R.pdf" target="_blank" rel="noopener" style="--c:#276dc3"><b>R de Cero a Senior</b><small>45 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_SQL.pdf" target="_blank" rel="noopener" style="--c:#00758f"><b>SQL de Cero a Senior</b><small>48 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Power_BI.pdf" target="_blank" rel="noopener" style="--c:#8a6a00"><b>Power BI de Cero a Senior</b><small>47 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Java.pdf" target="_blank" rel="noopener" style="--c:#a8480a"><b>Java de Cero a Senior</b><small>57 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_JavaScript.pdf" target="_blank" rel="noopener" style="--c:#4d4a10"><b>JavaScript de Cero a Senior</b><small>47 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Cpp.pdf" target="_blank" rel="noopener" style="--c:#00467f"><b>C++ de Cero a Senior</b><small>47 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Go.pdf" target="_blank" rel="noopener" style="--c:#007d9c"><b>Go de Cero a Senior</b><small>48 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Bash_Linux_Git.pdf" target="_blank" rel="noopener" style="--c:#1c3a1c"><b>Bash, Linux y Git de Cero a Senior</b><small>44 páginas · niveles básico, avanzado y senior</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Fundamentos_Ciencia_de_Datos.pdf" target="_blank" rel="noopener" style="--c:#0f2b2a"><b>Fundamentos de Ciencia de Datos de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Analisis_de_Datos.pdf" target="_blank" rel="noopener" style="--c:#12304a"><b>Análisis de Datos de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Machine_Learning.pdf" target="_blank" rel="noopener" style="--c:#1d1b3a"><b>Machine Learning de Cero a Senior de Cero a Senior</b><small>31 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_ML_Engineering.pdf" target="_blank" rel="noopener" style="--c:#2a1b3d"><b>Machine Learning Engineering de Cero a Senior de Cero a Senior</b><small>28 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_IA_Generativa.pdf" target="_blank" rel="noopener" style="--c:#2b0f2f"><b>IA Generativa de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Automatizacion_e_IA.pdf" target="_blank" rel="noopener" style="--c:#3a2a0a"><b>Automatización e Ingeniería con IA de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Backend.pdf" target="_blank" rel="noopener" style="--c:#13293d"><b>Full Stack Backend de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Frontend.pdf" target="_blank" rel="noopener" style="--c:#3a1d12"><b>Full Stack Frontend de Cero a Senior de Cero a Senior</b><small>32 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Mecanica_de_Fluidos.pdf" target="_blank" rel="noopener" style="--c:#06304a"><b>Mecánica de Fluidos de Cero a Senior de Cero a Senior</b><small>32 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Termodinamica.pdf" target="_blank" rel="noopener" style="--c:#3d1408"><b>Termodinámica de Cero a Senior de Cero a Senior</b><small>31 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Termofluidos.pdf" target="_blank" rel="noopener" style="--c:#3a0f1a"><b>Termofluidos de Cero a Senior de Cero a Senior</b><small>32 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Ecuaciones_Diferenciales.pdf" target="_blank" rel="noopener" style="--c:#1a2b4d"><b>Ecuaciones Diferenciales de Cero a Senior de Cero a Senior</b><small>31 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Calculo_Multivariable.pdf" target="_blank" rel="noopener" style="--c:#1d2f2f"><b>Cálculo Multivariable de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Algebra_Lineal.pdf" target="_blank" rel="noopener" style="--c:#2a1f4d"><b>Álgebra Lineal de Cero a Senior de Cero a Senior</b><small>31 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Estadistica.pdf" target="_blank" rel="noopener" style="--c:#102a43"><b>Estadística de Cero a Senior de Cero a Senior</b><small>37 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Contabilidad.pdf" target="_blank" rel="noopener" style="--c:#173026"><b>Contabilidad de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Finanzas.pdf" target="_blank" rel="noopener" style="--c:#1d2a46"><b>Finanzas de Cero a Senior de Cero a Senior</b><small>27 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Economia.pdf" target="_blank" rel="noopener" style="--c:#3a2410"><b>Economía de Cero a Senior de Cero a Senior</b><small>28 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Produccion.pdf" target="_blank" rel="noopener" style="--c:#2b2b2b"><b>Fundamentos de Producción de Cero a Senior de Cero a Senior</b><small>28 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Investigacion_de_Operaciones.pdf" target="_blank" rel="noopener" style="--c:#102a43"><b>Investigación de Operaciones de Cero a Senior de Cero a Senior</b><small>26 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Teoria_de_Conjuntos.pdf" target="_blank" rel="noopener" style="--c:#241b4a"><b>Teoría de Conjuntos de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Logica_Matematica.pdf" target="_blank" rel="noopener" style="--c:#3a1d2e"><b>Lógica Matemática de Cero a Senior de Cero a Senior</b><small>29 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Logica_de_Programacion.pdf" target="_blank" rel="noopener" style="--c:#0f2c3d"><b>Lógica de Programación de Cero a Senior de Cero a Senior</b><small>30 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Excel.pdf" target="_blank" rel="noopener" style="--c:#0f3d24"><b>Excel de Cero a Senior de Cero a Senior</b><small>35 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Google_Sheets.pdf" target="_blank" rel="noopener" style="--c:#0d3b2e"><b>Google Sheets de Cero a Senior de Cero a Senior</b><small>30 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Tableau.pdf" target="_blank" rel="noopener" style="--c:#1a2742"><b>Tableau de Cero a Senior de Cero a Senior</b><small>32 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Notacion_Matematica.pdf" target="_blank" rel="noopener" style="--c:#1a2a4a"><b>Notación Matemática: guía de símbolos de Cero a Senior</b><small>39 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Comunicacion_Profesional.pdf" target="_blank" rel="noopener" style="--c:#3a2a1a"><b>Comunicación Profesional de Cero a Senior de Cero a Senior</b><small>32 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Literatura.pdf" target="_blank" rel="noopener" style="--c:#3b1830"><b>Literatura de Cero a Senior de Cero a Senior</b><small>34 páginas · tres niveles, ejemplos y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Electricidad.pdf" target="_blank" rel="noopener" style="--c:#1f2a44"><b>Electricidad de Cero a Avanzado</b><small>41 páginas · con conversaciones de estudio y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Refrigeracion.pdf" target="_blank" rel="noopener" style="--c:#0b3c5d"><b>Refrigeración de Cero a Avanzado</b><small>38 páginas · con conversaciones de estudio y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Soldadura.pdf" target="_blank" rel="noopener" style="--c:#3a2412"><b>Soldadura de Cero a Avanzado</b><small>40 páginas · con conversaciones de estudio y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Reparacion_PC.pdf" target="_blank" rel="noopener" style="--c:#0f2c3d"><b>Reparación de Computadoras de Cero a Avanzado</b><small>38 páginas · con conversaciones de estudio y ejercicios</small><span class="dl">Abrir PDF</span></a>
+      <a class="book" href="assets/books/Libro_Gramatica_Ingles.pdf" target="_blank" rel="noopener" style="--c:#12294d"><b>Gramática Inglesa de A0 a C2</b><small>54 páginas · todos los conceptos por niveles</small><span class="dl">Abrir PDF</span></a>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="plan"><b>Plan sugerido</b>
+      <ol>
+        <li>Todos los días: 15 minutos de Inglés.</li>
+        <li>Lunes, miércoles y viernes: Matemáticas (empieza por los bloques A y B).</li>
+        <li>Martes y jueves: Física y Lenguaje, alternando.</li>
+        <li>Sábado: un simulacro UG y repaso de lo que salió en rojo.</li>
+        <li>Después del examen: Ciencia de Datos, un bloque por semana.</li>
+      </ol>
+    </div>
+    <p class="note">Confirma el temario y las fechas vigentes en los canales oficiales de admisión de la Universidad de Guayaquil.</p>
+  </section>
+</div>
+
+<script>
+const COUNTS={"matematicas": {"t": 164, "b": 11, "ej": 168}, "fisica": {"t": 52, "b": 8, "ej": 156}, "lenguaje": {"t": 39, "b": 8, "ej": 117}, "datos": {"t": 71, "b": 6, "ej": 0}, "simulacro": {"t": 247, "b": 26, "ej": 441}, "python": {"t": 31, "b": 5, "ej": 93}, "r": {"t": 25, "b": 5, "ej": 75}, "sql": {"t": 28, "b": 5, "ej": 84}, "powerbi": {"t": 26, "b": 5, "ej": 78}, "java": {"t": 28, "b": 5, "ej": 84}, "javascript": {"t": 26, "b": 5, "ej": 78}, "cpp": {"t": 24, "b": 5, "ej": 72}, "go": {"t": 22, "b": 5, "ej": 66}, "bash": {"t": 24, "b": 5, "ej": 72}, "cdatos": {"t": 12, "b": 3, "ej": 36}, "adatos": {"t": 12, "b": 3, "ej": 36}, "ml": {"t": 13, "b": 3, "ej": 39}, "mle": {"t": 11, "b": 3, "ej": 33}, "genai": {"t": 12, "b": 3, "ej": 36}, "auto": {"t": 12, "b": 3, "ej": 36}, "back": {"t": 12, "b": 3, "ej": 36}, "front": {"t": 14, "b": 3, "ej": 42}, "fluidos": {"t": 13, "b": 3, "ej": 39}, "termo": {"t": 13, "b": 3, "ej": 39}, "termoflu": {"t": 13, "b": 3, "ej": 39}, "edo": {"t": 13, "b": 3, "ej": 39}, "cmv": {"t": 12, "b": 3, "ej": 36}, "alg": {"t": 13, "b": 3, "ej": 39}, "est": {"t": 16, "b": 3, "ej": 48}, "cont": {"t": 12, "b": 3, "ej": 36}, "fin": {"t": 10, "b": 3, "ej": 30}, "eco": {"t": 11, "b": 3, "ej": 33}, "prod": {"t": 11, "b": 3, "ej": 33}, "io": {"t": 10, "b": 3, "ej": 30}, "conj": {"t": 12, "b": 3, "ej": 36}, "logica": {"t": 12, "b": 3, "ej": 36}, "logprog": {"t": 13, "b": 3, "ej": 39}, "excel": {"t": 16, "b": 3, "ej": 48}, "sheets": {"t": 13, "b": 3, "ej": 39}, "tableau": {"t": 13, "b": 3, "ej": 39}, "notacion": {"t": 16, "b": 3, "ej": 48}, "comunic": {"t": 14, "b": 3, "ej": 42}, "literatura": {"t": 14, "b": 3, "ej": 42}, "elec": {"t": 18, "b": 5, "ej": 72}, "refri": {"t": 15, "b": 5, "ej": 60}, "sold": {"t": 15, "b": 5, "ej": 60}, "pc": {"t": 15, "b": 5, "ej": 60}, "gram": {"t": 31, "b": 7, "ej": 124}};
+const COL={matematicas:"var(--mat)",fisica:"var(--fis)",lenguaje:"var(--len)",datos:"var(--dat)"};
+const NAME={matematicas:"Matemáticas",fisica:"Física",lenguaje:"Lenguaje",datos:"Ciencia de Datos"};
+const storedSummary=CampusStorage.getJson("study_summary",{});
+let sum=storedSummary&&typeof storedSummary==="object"&&!Array.isArray(storedSummary)?storedSummary:{},eng=CampusStorage.getJson("ingles0",null);
+for(const k of Object.keys(COUNTS)){const el=document.getElementById("f-"+k);if(!el)continue;const c=COUNTS[k];
+  el.innerHTML=k==="simulacro"?`<span>${c.t} preguntas</span><span>20, 40 u 80 min</span>`:`<span>${c.b} bloques</span><span>${c.t} temas</span>${c.ej?`<span>${c.ej} ejercicios</span>`:""}`}
+let tot=0,rows="";
+for(const k of ["matematicas","fisica","lenguaje","datos"]){const s=sum[k]||{d:0,n:COUNTS[k].t};tot+=s.d||0;const p=Math.round((s.d||0)/COUNTS[k].t*100);
+  rows+=`<div class="mrow"><span>${NAME[k]}</span><span class="track"><i style="width:${p}%;background:${COL[k]}"></i></span><span>${p}%</span></div>`}
+const done=eng&&eng.done?Object.keys(eng.done).length:0;
+rows=`<div class="mrow"><span>Inglés</span><span class="track"><i style="width:${Math.round(done/179*100)}%;background:var(--eng)"></i></span><span>${done}/179</span></div>`+rows;
+document.getElementById("mini").innerHTML=rows;
+document.getElementById("tot").textContent=tot;
+</script>
+</body>
+</html>

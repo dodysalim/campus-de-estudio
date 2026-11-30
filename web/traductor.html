@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Traductor inglés ⇄ español · Campus de Estudio</title>
+<script>
+/* Puente de voz para la app Android (el WebView no trae voz): usa el dictado y la voz del teléfono */
+(function(){
+ window.__nativeApp=false;
+ var ua=navigator.userAgent;
+ /* Solo dentro de la app (WebView de Android): el WebView puede declarar el dictado aunque no funcione */
+ if(!/Android/i.test(ua)||!(/; wv\)/.test(ua)||(/Version\/4\.0/.test(ua)&&location.protocol==="file:")))return;
+ window.__nativeApp=true;
+ var cur=null;
+ function SR(){this.lang="es-ES";this.interimResults=false;this.continuous=false;this.maxAlternatives=1}
+ SR.prototype.start=function(){cur=this;if(this.onstart)this.onstart();window.location.href="campus-speech://listen?lang="+this.lang};
+ SR.prototype.stop=SR.prototype.abort=function(){};
+ window.__spRes=function(t){var r=cur;cur=null;if(!r)return;var a=[{transcript:t,confidence:0.9}];a.isFinal=true;
+   if(r.onresult)r.onresult({resultIndex:0,results:[a]});if(r.onend)r.onend()};
+ window.__spErr=function(c){var r=cur;cur=null;if(!r)return;
+   if(r.onerror)r.onerror({error:c==="cancel"?"no-speech":"service-not-allowed"});if(r.onend)r.onend()};
+ window.webkitSpeechRecognition=window.SpeechRecognition=SR;
+})();
+</script>
+<style>
+:root{--bg:#f4f1ec;--card:#fff;--fg:#1b2030;--muted:#5f6577;--line:#e4e0d8;--en:#2f6fe4;--es:#c4552a;--ok:#0f7a66;--bad:#b3261e;--sel:#eef3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141b;--card:#1c1f2a;--fg:#eceef4;--muted:#a0a6b8;--line:#2b2f3d;--en:#6c9bff;--es:#ff8a5c;--sel:#232a40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:14px}
+a.back{color:var(--muted);text-decoration:none;font-size:.95rem}
+h1{font-size:1.5rem;margin:.3em 0 .1em}
+p.sub{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:10px;border-radius:14px;font:600 1rem system-ui;cursor:pointer}
+.tab.on{background:var(--en);color:#fff;border-color:var(--en)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px}
+.langbar{display:flex;align-items:center;gap:8px}
+.langbar .lg{flex:1;text-align:center;font-weight:700;padding:10px;border-radius:12px;background:var(--sel)}
+.swap{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer}
+textarea{width:100%;font:inherit;font-size:1.2rem;border:0;outline:0;background:transparent;color:var(--fg);min-height:110px;resize:vertical}
+.out{font-size:1.25rem;min-height:70px;word-break:break-word;white-space:pre-wrap}
+.out.ph{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.sp{flex:1}
+button.s{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:9px 13px;cursor:pointer;min-height:42px}
+button.s:disabled{opacity:.45;cursor:not-allowed}
+button.mic{border:0;background:var(--en);color:#fff;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer}
+button.mic.on{outline:4px solid #e9a100;animation:p 1s infinite}
+@keyframes p{50%{transform:scale(1.06)}}
+.mics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigmic{border:0;border-radius:18px;padding:16px 8px;color:#fff;font:700 1.05rem system-ui;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px}
+.bigmic small{font-weight:500;opacity:.92}.bigmic .ico{font-size:1.8rem}
+.bigmic.en{background:#2f6fe4}.bigmic.es{background:#c4552a}
+.bigmic.on{outline:4px solid #e9a100;animation:p 1s infinite}
+.bigmic:disabled{opacity:.45}
+.status{min-height:1.4em;color:var(--muted);font-size:.93rem;margin:8px 0 0}
+.status.err{color:var(--bad)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:92%;border-radius:16px;padding:10px 14px;border:1px solid var(--line)}
+.bub.en{align-self:flex-start;background:var(--sel)}
+.bub.es{align-self:flex-end;background:var(--card);border-color:var(--es)}
+.bub .o{font-size:.95rem;color:var(--muted)}
+.bub .t{font-size:1.2rem}
+.bub .row{margin-top:4px}
+.note{font-size:.85rem;color:var(--muted)}
+.hide{display:none}
+</style>
+
+<script src="assets/js/campus-storage.js"></script>
+</head>
+<body>
+<main>
+<a class="back" href="index.html">← Campus</a>
+<h1>🌐 Traductor inglés ⇄ español</h1>
+<p class="sub">Escribe o habla, lee la traducción y escúchala en voz alta.</p>
+
+<div class="tabs" role="tablist">
+  <button class="tab on" id="tabT" type="button">Traductor</button>
+  <button class="tab" id="tabC" type="button">Conversación</button>
+</div>
+
+<!-- ============ TRADUCTOR ============ -->
+<section id="pT">
+  <div class="card">
+    <div class="langbar">
+      <div class="lg" id="lgFrom">Inglés</div>
+      <button class="swap" id="swap" type="button" aria-label="Intercambiar idiomas">⇄</button>
+      <div class="lg" id="lgTo">Español</div>
+    </div>
+  </div>
+  <div class="card">
+    <textarea id="inp" placeholder="Escribe aquí o pulsa el micrófono" aria-label="Texto a traducir"></textarea>
+    <div class="row">
+      <button class="mic" id="mic" type="button" aria-label="Hablar">🎤</button>
+      <button class="s" id="spIn" type="button">🔊 Escuchar</button>
+      <span class="sp"></span>
+      <button class="s" id="clr" type="button">✖ Borrar</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <div class="out ph" id="out" aria-live="polite">La traducción aparecerá aquí.</div>
+    <div class="row">
+      <button class="s" id="spOut" type="button">🔊 Escuchar</button>
+      <button class="s" id="spSlow" type="button">🐢 Lento</button>
+      <button class="s" id="copy" type="button">📋 Copiar</button>
+      <span class="sp"></span>
+      <label class="note" for="auto">Leer sola</label>
+      <select id="auto" class="s"><option value="1">Sí</option><option value="0">No</option></select>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONVERSACIÓN ============ -->
+<section id="pC" class="hide">
+  <div class="card">
+    <div class="mics">
+      <button class="bigmic en" id="cEN" type="button"><span class="ico">🎤</span>Hablo inglés<small>EN → ES</small></button>
+      <button class="bigmic es" id="cES" type="button"><span class="ico">🎤</span>Hablo español<small>ES → EN</small></button>
+    </div>
+    <p class="status" id="cstatus" role="status" aria-live="polite">Cada persona pulsa su botón y habla. La traducción se lee en voz alta.</p>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin:0 0 8px"><b>Conversación</b><button class="s" id="cclr" type="button">Borrar</button></div>
+    <div class="chat" id="chat"></div>
+  </div>
+</section>
+
+<p class="note" id="caps"></p>
+<p class="note">Traducción automática: puede fallar con modismos o frases largas. Úsala para practicar. Necesita Internet. Si no escuchas la voz, instala «Servicios de voz de Google» y el paquete de voz del idioma en los ajustes del teléfono.</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var NAME={en:"Inglés",es:"Español"},CODE={en:"en-US",es:"es-ES"};
+var $=function(i){return document.getElementById(i)};
+var from="en",to="es",last={out:"",lang:"es"},timer=null,reqId=0;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function store(k,v){return v===undefined?CampusStorage.getJson(k,null):CampusStorage.setJson(k,v)}
+
+/* ---------- Traducción ---------- */
+var nativeCache={};
+function nativeTranslate(text,f,t){
+  if(!window.Translator||!window.Translator.availability)return Promise.reject(new Error("no"));
+  var k=f+t;
+  var p=nativeCache[k]||(nativeCache[k]=window.Translator.availability({sourceLanguage:f,targetLanguage:t}).then(function(a){
+    if(a!=="available")throw new Error("no");return window.Translator.create({sourceLanguage:f,targetLanguage:t})}));
+  var lim=new Promise(function(_,rej){setTimeout(function(){delete nativeCache[k];rej(new Error("timeout"))},3000)});
+  return Promise.race([p.then(function(x){return x.translate(text)}),lim]);
+}
+function fetchJson(url,ms){
+  var ctl=window.AbortController?new AbortController():null;
+  if(ctl)setTimeout(function(){ctl.abort()},ms||12000);
+  return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()});
+}
+function googleTranslate(text,f,t){
+  return fetchJson("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+f+"&tl="+t+"&dt=t&q="+encodeURIComponent(text)).then(function(j){
+    if(!j||!j[0])throw new Error("vacío");
+    var s="";j[0].forEach(function(x){if(x&&x[0])s+=x[0]});
+    if(!s)throw new Error("vacío");return s;
+  });
+}
+function myMemory(text,f,t){
+  return fetchJson("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair="+f+"|"+t).then(function(j){
+    var s=j&&j.responseData&&j.responseData.translatedText;
+    if(!s||(j.responseStatus&&Number(j.responseStatus)!==200))throw new Error("vacío");return s;
+  });
+}
+function translate(text,f,t){
+  return nativeTranslate(text,f,t).catch(function(){return googleTranslate(text,f,t)}).catch(function(){return myMemory(text,f,t)});
+}
+function guessLang(text){
+  var s=" "+text.toLowerCase().replace(/[^a-záéíóúñü\s]/g," ")+" ",es=0,en=0;
+  [" el "," la "," los "," las "," de "," que "," y "," en "," un "," una "," es "," por "," con "," para "," no "," qué "," cómo "," yo "," me "," mi "," está "," gracias "," hola "].forEach(function(w){if(s.indexOf(w)>=0)es++});
+  [" the "," is "," are "," and "," to "," of "," you "," i "," my "," what "," how "," this "," that "," with "," for "," do "," does "," have "," hello "," thanks "].forEach(function(w){if(s.indexOf(w)>=0)en++});
+  if(/[áéíóúñ¿¡]/.test(text))es+=2;
+  return es>en?"es":"en";
+}
+
+/* ---------- Voz de salida ---------- */
+var voices=[];
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
+if("speechSynthesis" in window){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+function say(m,err,id){var e=$(id||"status");e.textContent=m;e.className="status"+(err?" err":"")}
+function speak(text,lang,rate,statusId){
+  if(!text)return;
+  if(window.__nativeApp){
+    window.location.href="campus-speech://speak?txt="+encodeURIComponent(text)+"&lang="+lang;
+    return;
+  }
+  if(!("speechSynthesis" in window)){say("Este navegador no puede leer en voz alta.",true,statusId);return}
+  try{
+    loadVoices();
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);u.lang=CODE[lang];u.rate=rate||1;
+    var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf(lang)===0})[0];
+    if(v)u.voice=v;
+    else if(voices.length)say("No hay una voz instalada para "+NAME[lang].toLowerCase()+". Instálala en los ajustes del sistema.",true,statusId);
+    speechSynthesis.speak(u);
+    if(speechSynthesis.paused)speechSynthesis.resume();
+  }catch(e){say("No se pudo reproducir la voz.",true,statusId)}
+}
+
+/* ---------- Pestaña Traductor ---------- */
+function setLangs(){
+  $("lgFrom").textContent=NAME[from];$("lgTo").textContent=NAME[to];
+  $("inp").lang=from;
+  store("trad_dir",{from:from,to:to});
+}
+function showOut(t,ph){var o=$("out");o.textContent=t;o.className="out"+(ph?" ph":"")}
+function doTranslate(auto){
+  var text=$("inp").value.trim();
+  if(!text){showOut("La traducción aparecerá aquí.",true);last.out="";return}
+  var id=++reqId;
+  showOut("Traduciendo…",true);
+  translate(text,from,to).then(function(out){
+    if(id!==reqId)return;
+    showOut(out,false);last.out=out;last.lang=to;say("");
+    store("trad_text",$("inp").value);
+    if(auto&&$("auto").value==="1")speak(out,to,1);
+  }).catch(function(){
+    if(id!==reqId)return;
+    showOut("—",true);say("No se pudo traducir. Revisa tu conexión a Internet.",true);
+  });
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(function(){doTranslate(false)},700)}
+$("inp").addEventListener("input",function(){
+  /* detección automática del idioma: solo cambia si el texto es claramente del otro idioma */
+  var v=$("inp").value;
+  if(v.trim().split(/\s+/).length>=3){var g=guessLang(v);if(g!==from){to=from;from=g;setLangs()}}
+  schedule();
+});
+$("swap").onclick=function(){
+  var t=from;from=to;to=t;
+  if(last.out){$("inp").value=last.out}
+  setLangs();doTranslate(false);
+};
+$("clr").onclick=function(){$("inp").value="";showOut("La traducción aparecerá aquí.",true);last.out="";say("");$("inp").focus()};
+$("spIn").onclick=function(){speak($("inp").value.trim(),from,1)};
+$("spOut").onclick=function(){speak(last.out,last.lang||to,1)};
+$("spSlow").onclick=function(){speak(last.out,last.lang||to,.6)};
+$("copy").onclick=function(){
+  if(!last.out)return;
+  try{navigator.clipboard.writeText(last.out).then(function(){say("Copiado.")},function(){say("No se pudo copiar.",true)})}catch(e){say("No se pudo copiar.",true)}
+};
+$("auto").onchange=function(){store("trad_auto",$("auto").value)};
+
+/* ---------- Reconocimiento de voz (compartido) ---------- */
+var rec=null,listening=false;
+function listen(lang,btn,onText,statusId){
+  if(!SR){say("Este navegador no tiene reconocimiento de voz. Escribe el texto.",true,statusId);return}
+  if(listening){try{rec.stop()}catch(e){}return}
+  rec=new SR();rec.lang=CODE[lang];rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  var fin="",inter="";
+  rec.onstart=function(){listening=true;btn.classList.add("on");say("Escuchando en "+NAME[lang].toLowerCase()+"… habla ahora.",false,statusId)};
+  rec.onresult=function(e){
+    inter="";
+    for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else inter+=r[0].transcript}
+    onText((fin+inter).trim(),false);
+  };
+  rec.onerror=function(e){
+    var m={"not-allowed":"No hay permiso para el micrófono. Actívalo en los ajustes.","service-not-allowed":"El dictado no está disponible. Instala o activa la app de Google.",
+      "no-speech":"No te escuché. Acércate al micrófono e inténtalo otra vez.","audio-capture":"No se encontró micrófono.","network":"El dictado necesita Internet."}[e.error]||("Error de voz: "+e.error);
+    say(m,true,statusId);
+  };
+  rec.onend=function(){listening=false;btn.classList.remove("on");var t=(fin||inter).trim();if(t)onText(t,true)};
+  try{rec.start()}catch(e){say("No se pudo iniciar el micrófono.",true,statusId)}
+}
+$("mic").onclick=function(){
+  listen(from,$("mic"),function(t,done){$("inp").value=t;if(done){say("");doTranslate(true)}},"status");
+};
+
+/* ---------- Pestaña Conversación ---------- */
+function addBubble(orig,fl,out,tl){
+  var d=document.createElement("div");d.className="bub "+fl;
+  var o=document.createElement("div");o.className="o";o.textContent=NAME[fl]+": "+orig;
+  var t=document.createElement("div");t.className="t";t.textContent=out;
+  var r=document.createElement("div");r.className="row";
+  var b=document.createElement("button");b.className="s";b.type="button";b.textContent="🔊 Escuchar";b.onclick=function(){speak(out,tl,1,"cstatus")};
+  r.appendChild(b);d.appendChild(o);d.appendChild(t);d.appendChild(r);
+  var c=$("chat");c.insertBefore(d,c.firstChild);
+  var h=store("trad_chat")||[];h.unshift({o:orig,fl:fl,t:out,tl:tl});store("trad_chat",h.slice(0,40));
+}
+function chatRun(text,fl){
+  var tl=fl==="en"?"es":"en";
+  say("Traduciendo…",false,"cstatus");
+  translate(text,fl,tl).then(function(out){
+    addBubble(text,fl,out,tl);say("Listo.",false,"cstatus");speak(out,tl,1,"cstatus");
+  }).catch(function(){say("No se pudo traducir. Revisa tu conexión a Internet.",true,"cstatus")});
+}
+function convMic(lang,btn){
+  listen(lang,btn,function(t,done){if(done)chatRun(t,lang);else say("«"+t+"»",false,"cstatus")},"cstatus");
+}
+$("cEN").onclick=function(){convMic("en",$("cEN"))};
+$("cES").onclick=function(){convMic("es",$("cES"))};
+$("cclr").onclick=function(){store("trad_chat",[]);$("chat").textContent=""};
+(function(){var h=store("trad_chat")||[];h.slice().reverse().forEach(function(x){
+  var d=document.createElement("div");d.className="bub "+x.fl;
+  var o=document.createElement("div");o.className="o";o.textContent=NAME[x.fl]+": "+x.o;
+  var t=document.createElement("div");t.className="t";t.textContent=x.t;
+  var r=document.createElement("div");r.className="row";
+  var b=document.createElement("button");b.className="s";b.type="button";b.textContent="🔊 Escuchar";b.onclick=function(){speak(x.t,x.tl,1,"cstatus")};
+  r.appendChild(b);d.appendChild(o);d.appendChild(t);d.appendChild(r);$("chat").insertBefore(d,$("chat").firstChild)})})();
+
+/* ---------- Pestañas ---------- */
+function tab(c){
+  $("pT").classList.toggle("hide",c);$("pC").classList.toggle("hide",!c);
+  $("tabT").classList.toggle("on",!c);$("tabC").classList.toggle("on",c);
+}
+$("tabT").onclick=function(){tab(false)};$("tabC").onclick=function(){tab(true)};
+
+/* ---------- Inicio ---------- */
+var d=store("trad_dir");if(d&&NAME[d.from]&&NAME[d.to]){from=d.from;to=d.to}
+var a=store("trad_auto");if(a!==null)$("auto").value=a;
+setLangs();
+var caps=[SR?"Dictado: disponible.":"Dictado: no disponible aquí (escribe el texto).",
+  (window.__nativeApp||"speechSynthesis" in window)?"Lectura en voz alta: disponible.":"Lectura en voz alta: no disponible."];
+$("caps").textContent=caps.join(" ");
+if(!SR){$("mic").disabled=true;$("cEN").disabled=true;$("cES").disabled=true}
+})();
+</script>
+</body>
+</html>

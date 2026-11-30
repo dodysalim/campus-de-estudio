@@ -1,7 +1,7 @@
 import os,json,re
 from playwright.sync_api import sync_playwright
 T=os.environ["CAMPUS_DIR"]
-A=os.path.join(os.environ["CAMPUS_DIR"],"audio")
+A=os.path.join(os.environ["CAMPUS_DIR"],"assets/audio")
 with sync_playwright() as p:
     b=p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"]); pg=b.new_page(); errs=[]
     pg.on("pageerror",lambda e:errs.append(str(e)[:120]))
@@ -15,6 +15,6 @@ with sync_playwright() as p:
     small=[f for f in files if os.path.exists(os.path.join(A,f)) and os.path.getsize(os.path.join(A,f))<1000]
     print("mp3 <1KB",len(small))
     # reproducir un audio
-    ok=pg.evaluate("""async()=>{const f=Object.values(AUD)[0];const a=new Audio('audio/'+f);return await new Promise(r=>{a.oncanplaythrough=()=>r('canplay '+a.duration.toFixed(1)+'s');a.onerror=()=>r('error');setTimeout(()=>r('timeout'),4000)})}""")
+    ok=pg.evaluate("""async()=>{const f=Object.values(AUD)[0];const a=new Audio('assets/audio/'+f);return await new Promise(r=>{a.oncanplaythrough=()=>r('canplay '+a.duration.toFixed(1)+'s');a.onerror=()=>r('error');setTimeout(()=>r('timeout'),4000)})}""")
     print("reproducción:",ok); print("errs",errs)
     b.close()

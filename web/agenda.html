@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda de Estudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--fg:#162033;--muted:#5d6880;--line:#e0e5ee;--soft:#eef3fb;--ok:#1a9e6a;--okbg:#e3f5ec;--gold:#e9a100;--display:"Sora",system-ui,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;--shadow:0 4px 16px rgba(22,32,51,.07);padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--card:#182131;--fg:#e9eef7;--muted:#9aa6bd;--line:#2a3549;--soft:#1d2a40;--okbg:#14352a;--shadow:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--card:#182131;--fg:#e9eef7;--muted:#9aa6bd;--line:#2a3549;--soft:#1d2a40;--okbg:#14352a;--shadow:0 4px 16px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.5 var(--body)}
+.wrap{max-width:760px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) 80px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15}
+a.back{display:inline-block;text-decoration:none;font-weight:700;background:var(--card);box-shadow:var(--shadow);border-radius:12px;padding:8px 14px;color:var(--fg);margin-bottom:14px}
+.hero{background:#14213d;color:#fff;border-radius:22px;padding:24px}.hero h1{font-size:1.9rem}.hero p{opacity:.9;margin:.4rem 0 0}
+.days{display:flex;gap:6px;margin:16px 0;overflow-x:auto}
+.days button{flex:1;min-width:52px;border:2px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 4px;font-weight:700;cursor:pointer}
+.days button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}.days button.today{border-color:var(--gold)}
+.prog{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{color:var(--muted);font-size:.92rem}
+.slot{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;margin:10px 0;border-left:7px solid var(--c)}
+.slot.now{outline:3px solid var(--gold)}
+.slot.done{opacity:.6}.slot.done .tt{text-decoration:line-through}
+.tm{font-family:var(--display);font-weight:700;font-size:.9rem;line-height:1.2}.tm span{display:block;color:var(--muted);font-weight:500;font-size:.8rem}
+.tt{font-weight:700}.ds{color:var(--muted);font-size:.92rem}
+.go{display:inline-block;margin-top:4px;font-weight:700;font-size:.9rem;color:var(--c);text-decoration:none}
+.chk{width:30px;height:30px;accent-color:var(--ok)}
+.rest{--c:#8a93a6}.slot.light{background:var(--soft);box-shadow:none}
+.tips{background:var(--card);border-radius:18px;padding:16px 18px;margin-top:22px;box-shadow:var(--shadow)}.tips ul{margin:.5rem 0 0;padding-left:1.2rem}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;background:var(--soft);color:var(--fg);cursor:pointer;margin-top:12px}
+@media print{body{background:#fff}.days,.btn,.back,.chk{display:none}.slot{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+</style><script src="assets/js/campus-storage.js"></script></head><body><div class="wrap">
+<a class="back" href="index.html">← Menú principal</a>
+<header class="hero"><h1>Agenda de estudio · 5:00 a 21:00</h1><p>Un día completo con pausas, comidas y descanso. Marca cada bloque al terminarlo y mira cómo sube tu avance.</p></header>
+<div class="days" id="days"></div>
+<div><b id="dtitle"></b><div class="prog"><i id="pbar"></i></div><div class="meta" id="pmeta"></div></div>
+<div id="list"></div>
+<div class="tips"><h3>Reglas que hacen que funcione</h3><ul>
+<li><b>Bloques de 90 minutos</b> con pausa de 15: 25 min de estudio y 5 de descanso, tres veces, se llama técnica Pomodoro.</li>
+<li><b>Lo más difícil, temprano.</b> Matemáticas y Física van a las 5:15 y 7:15, cuando la mente está fresca.</li>
+<li><b>Practica en vez de solo leer.</b> En cada bloque haz la lección interactiva y luego intenta sin mirar.</li>
+<li><b>Repasa tus errores.</b> Lo que fallaste queda en rojo en cada materia; el bloque de la tarde es para eso.</li>
+<li><b>Duerme 8 horas.</b> Cerrar a las 21:00 te deja dormir temprano y rendir al día siguiente.</li>
+<li>Los sábados se hace un simulacro completo y los domingos son más livianos para descansar.</li></ul>
+<button class="btn" onclick="print()">Imprimir esta agenda</button></div>
+</div>
+<script>
+const SUBJ={mat:["Matemáticas","matematicas.html","#2a78d6"],fis:["Física","fisica.html","#eb6834"],len:["Lenguaje","lenguaje.html","#e87ba4"],dat:["Programación y Datos","index.html#lenguajes","#1baf7a"],ing:["Inglés","ingles.html","#eda100"],sim:["Simulacro UG","simulacro.html","#14213d"]};
+const R={t:"rest"};
+const X=(a,b,t,d,s,l)=>({a,b,t,d,s,l});
+const FIX=(w)=>[
+ X("05:00","05:15","Despertar","Agua, estiramiento y 3 respiraciones profundas.",null),
+ X("06:45","07:15","Desayuno y aseo","Come algo ligero; sin celular.",null),
+ X("08:45","09:00","Pausa","Camina o mira lejos para descansar la vista.",null),
+ X("10:30","10:45","Pausa","Fruta, agua y estirarte.",null),
+ X("12:15","13:30","Almuerzo y descanso","Come tranquilo y descansa 20 minutos.",null),
+ X("16:00","16:30","Movimiento","Caminata, deporte o ejercicio.",null),
+ X("18:00","19:00","Cena y familia","Desconecta y descansa la mente.",null),
+ X("20:45","21:00","Cierre del día","Prepara la mochila y a dormir.",null)];
+const W={ // [S1,S2,S3,S4,S6,S7] por día; 0=domingo
+ 1:["mat","fis","len","dat","mat","fis"],2:["mat","len","fis","dat","len","mat"],3:["fis","mat","len","dat","fis","len"],
+ 4:["mat","fis","dat","len","mat","dat"],5:["len","mat","fis","dat","fis","mat"],6:["sim","sim","len","dat","mat","fis"],0:["mat","fis","len","dat",null,null]};
+const NAME=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const ACT={mat:["Lección y ejercicios","Haz las lecciones interactivas y resuelve en cuaderno."],fis:["Lección y problemas","Entiende la idea y practica fórmulas."],len:["Lectura y gramática","Una lección y una lectura corta."],dat:["Programación y datos","Elige un lenguaje del menú (Python, SQL, R, Power BI…), haz una lección y escribe el código a mano."],ing:["Lección del día","Una unidad con audio y repite en voz alta."],sim:["Simulacro cronometrado","Hazlo sin ayuda y con tiempo, como el examen real."]};
+function day(d){
+  const p=W[d],sl=[],f=FIX();
+  const s=(i,a,b,k,mode)=>{if(!k)return null;const n=SUBJ[k];let t,ds;
+    if(mode==="rev"){t="Repaso de errores · "+n[0];ds="Vuelve a lo que fallaste y rehaz las lecciones sin estrellas."}
+    else if(mode==="prac"){t="Práctica · "+n[0];ds="Ejercicios, preguntas tipo examen y quiz del bloque."}
+    else{t=ACT[k][0]+" · "+n[0];ds=ACT[k][1]}
+    return X(a,b,t,ds,k,n[1])};
+  const o=[f[0],s(0,"05:15","06:45",p[0]),f[1],s(1,"07:15","08:45",p[1]),f[2],s(2,"09:00","10:30",p[2]),f[3],s(3,"10:45","12:15",p[3]),f[4],
+   X("13:30","14:30","Inglés · lección del día","Una unidad con audio EN/ES, repite en voz alta.","ing","ingles.html"),
+   s(4,"14:30","16:00",p[4],"prac"),f[5],s(5,"16:30","18:00",p[5],"rev"),f[6],
+   X("19:00","20:00","Inglés · técnico y pronunciación","Vocabulario profesional y 10 minutos de escucha.","ing","ingles.html"),
+   X("20:00","20:45","Repaso final","Cierra con 10 preguntas y anota lo que te costó para mañana.",null),f[7]];
+  if(d===6){o[10]=X("14:30","16:00","Revisión del simulacro","Corrige cada error y entiende por qué fallaste.","sim","simulacro.html");o[12]=X("16:30","18:00","Libro en PDF","Lee los resúmenes y fórmulas del libro de tu materia más débil.",null,"index.html")}
+  if(d===0){o[10]=X("14:30","16:00","Tarde libre","Descanso real: familia, deporte o paseo.",null);o[12]=X("16:30","18:00","Planear la semana","Mira tu avance en el menú y elige 3 metas.",null,"index.html")}
+  return o.filter(Boolean)}
+const key=d=>"ag_"+d;let sel=new Date().getDay();
+const storedAgenda=CampusStorage.getJson("agenda",{});
+const st=Object.assign({},storedAgenda&&typeof storedAgenda==="object"&&!Array.isArray(storedAgenda)?storedAgenda:{});
+const wk=()=>{const n=new Date(),m=new Date(n);m.setDate(n.getDate()-((n.getDay()+6)%7));return m.toISOString().slice(0,10)};
+const dk=d=>wk()+"_"+d;
+const sv=()=>CampusStorage.setJson("agenda",st);
+const mins=t=>+t.slice(0,2)*60+ +t.slice(3);
+function draw(){
+  const ds=document.getElementById("days");ds.innerHTML=[1,2,3,4,5,6,0].map(d=>`<button class="${d===sel?"on":""} ${d===new Date().getDay()?"today":""}" data-d="${d}">${NAME[d].slice(0,3)}</button>`).join("");
+  ds.onclick=e=>{const b=e.target.closest("button");if(b){sel=+b.dataset.d;draw()}};
+  const list=day(sel),done=st[dk(sel)]||{};const now=new Date(),nm=now.getHours()*60+now.getMinutes(),isT=sel===now.getDay();
+  document.getElementById("dtitle").textContent=NAME[sel]+(isT?" · hoy":"");
+  document.getElementById("list").innerHTML=list.map((x,i)=>{const c=x.s?SUBJ[x.s][2]:"#8a93a6",light=!x.s;
+    const cur=isT&&nm>=mins(x.a)&&nm<mins(x.b);
+    return `<div class="slot ${light?"light":""} ${done[i]?"done":""} ${cur?"now":""}" style="--c:${c}"><div class="tm">${x.a}<span>${x.b}</span></div><div><div class="tt">${x.t}</div><div class="ds">${x.d}</div>${x.l&&x.l!=="index.html"?`<a class="go" href="${x.l}">Abrir ${x.s?SUBJ[x.s][0]:""} →</a>`:""}</div><input type="checkbox" class="chk" data-i="${i}" ${done[i]?"checked":""} aria-label="Marcar como hecho"></div>`}).join("");
+  document.getElementById("list").onchange=e=>{const c=e.target.closest(".chk");if(!c)return;const k=dk(sel);st[k]=st[k]||{};st[k][c.dataset.i]=c.checked;sv();draw()};
+  const nDone=Object.values(done).filter(Boolean).length;
+  document.getElementById("pbar").style.width=nDone/list.length*100+"%";
+  document.getElementById("pmeta").textContent=nDone+" de "+list.length+" bloques completados";
+const storedSummary=CampusStorage.getJson("study_summary",{});const all=storedSummary&&typeof storedSummary==="object"&&!Array.isArray(storedSummary)?storedSummary:{};all.agenda={d:nDone,n:list.length};CampusStorage.setJson("study_summary",all);
+}
+draw();
+</script></body></html>

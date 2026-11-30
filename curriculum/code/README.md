@@ -1,0 +1,56 @@
+# Educational source material
+
+This directory contains editable material for 46 subjects. Each subject folder has its own README, examples, and execution requirements. The material is independent of the web runtime and is not the native source code of the Android APK.
+
+## Subject folders
+
+- [`01_notacion_matematica/`](01_notacion_matematica/)
+- [`02_teoria_de_conjuntos/`](02_teoria_de_conjuntos/)
+- [`03_logica_matematica/`](03_logica_matematica/)
+- [`04_logica_de_programacion/`](04_logica_de_programacion/)
+- [`05_matematicas/`](05_matematicas/)
+- [`06_algebra_lineal/`](06_algebra_lineal/)
+- [`07_calculo_multivariable/`](07_calculo_multivariable/)
+- [`08_ecuaciones_diferenciales/`](08_ecuaciones_diferenciales/)
+- [`09_estadistica/`](09_estadistica/)
+- [`10_fisica/`](10_fisica/)
+- [`11_mecanica_de_fluidos/`](11_mecanica_de_fluidos/)
+- [`12_termodinamica/`](12_termodinamica/)
+- [`13_termofluidos_y_transferencia_de_calor/`](13_termofluidos_y_transferencia_de_calor/)
+- [`14_python/`](14_python/)
+- [`15_r_y_rstudio/`](15_r_y_rstudio/)
+- [`16_sql/`](16_sql/)
+- [`17_java/`](17_java/)
+- [`18_javascript/`](18_javascript/)
+- [`19_c/`](19_c/)
+- [`20_go/`](20_go/)
+- [`21_bash_linux_y_git/`](21_bash_linux_y_git/)
+- [`22_power_bi/`](22_power_bi/)
+- [`23_excel/`](23_excel/)
+- [`24_google_sheets/`](24_google_sheets/)
+- [`25_tableau/`](25_tableau/)
+- [`26_ciencia_de_datos/`](26_ciencia_de_datos/)
+- [`27_fundamentos_de_ciencia_de_datos/`](27_fundamentos_de_ciencia_de_datos/)
+- [`28_analisis_de_datos/`](28_analisis_de_datos/)
+- [`29_machine_learning/`](29_machine_learning/)
+- [`30_machine_learning_engineering_mlops/`](30_machine_learning_engineering_mlops/)
+- [`31_ia_generativa/`](31_ia_generativa/)
+- [`32_automatizacion_e_ingenieria_con_ia/`](32_automatizacion_e_ingenieria_con_ia/)
+- [`33_full_stack_backend/`](33_full_stack_backend/)
+- [`34_full_stack_frontend/`](34_full_stack_frontend/)
+- [`35_contabilidad/`](35_contabilidad/)
+- [`36_finanzas/`](36_finanzas/)
+- [`37_economia/`](37_economia/)
+- [`38_fundamentos_de_produccion/`](38_fundamentos_de_produccion/)
+- [`39_investigacion_de_operaciones/`](39_investigacion_de_operaciones/)
+- [`40_comunicacion_profesional/`](40_comunicacion_profesional/)
+- [`41_literatura/`](41_literatura/)
+- [`42_electricidad/`](42_electricidad/)
+- [`43_refrigeracion_y_aire_acondicionado/`](43_refrigeracion_y_aire_acondicionado/)
+- [`44_soldadura/`](44_soldadura/)
+- [`45_reparacion_de_computadoras/`](45_reparacion_de_computadoras/)
+- [`46_gramatica_inglesa_por_niveles_a0c2/`](46_gramatica_inglesa_por_niveles_a0c2/)
+
+## Bundle
+
+The downloadable archive is [`Campus_Codigo.zip`](../../web/assets/downloads/Campus_Codigo.zip). Examples may require Jupyter, Python, JavaScript, C++, Go, R, Bash, or other subject-specific tools. Review each subject README before running examples.

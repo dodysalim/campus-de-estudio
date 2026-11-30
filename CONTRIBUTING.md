@@ -1,52 +1,33 @@
-# Contribuir al Campus
+# Contributing
 
-Gracias por ayudar a mantener el material. Este repositorio sirve una web estática desde su raíz y conserva enlaces relativos; los cambios deben funcionar desde `http://localhost` y desde GitHub Pages.
+The application is a static site in `web/`. Keep page-to-page and asset links relative so the site works under GitHub Pages at `/campus-de-estudio/web/` and with a local server. The root `index.html` redirects to the application.
 
-## Preparar el entorno
+## Local workflow
 
-Para la web no se necesita `npm install` ni compilar archivos. Usa Python para servirla localmente:
+From the repository root, run `python -m http.server 8000` and open <http://localhost:8000/web/>. The static app does not require a build step or a backend.
+
+Existing quick checks are documented in [`tests/README.md`](tests/README.md). The GitHub Actions workflow runs them on pushes and pull requests.
+
+## Change the site
+
+- The application home page is `web/index.html`; the root `index.html` is the Pages redirect.
+- Course pages live in `web/`. Keep the data declaration before `web/assets/js/course-runtime.js`.
+- Shared course behavior lives in `web/assets/js/course-runtime.js`; storage calls go through `web/assets/js/campus-storage.js`; common styles live in `web/assets/css/course.css`.
+- Place books, audio, and fonts in their corresponding `web/assets/` subfolders and update references when adding resources.
+- User progress is local to the browser. Do not add credentials or sensitive user information.
+
+## Add or update a course
+
+Follow an existing course page and preserve the `PAGE` fields expected by the runtime. Add source material under `curriculum/code/` when applicable. Update the source index and ZIP if the educational bundle changes. There is no page compiler; course pages are maintained as static files.
+
+## Update the analysis data
+
+Course pages are the source for the descriptive catalog. After changing `PAGE` metadata, run:
 
 ```bash
-python -m http.server 8000
+python -m pip install -e .
+python -m campus_analytics.catalog --build
+python -m campus_analytics.catalog --check
 ```
 
-Abre <http://localhost:8000>. Las comprobaciones rápidas requieren Node.js 20 o superior y Python 3.12 o superior.
-
-## Flujo recomendado
-
-1. Crea una rama para el cambio.
-2. Mantén cada cambio acotado: contenido, comportamiento o documentación.
-3. Ejecuta `npm test` y `python -m compileall -q Campus_Codigo`.
-4. Para cambios de interacción, ejecuta también las pruebas de navegador indicadas en [`tests/README.md`](tests/README.md).
-5. Actualiza el README o la guía correspondiente si cambian los pasos de uso, instalación o publicación.
-
-GitHub Actions repite las comprobaciones rápidas al enviar cambios a `main` o abrir una solicitud de cambio.
-
-## Cambiar el sitio
-
-- La portada es `index.html`; los nombres de archivo y las rutas entre páginas forman parte de la publicación. Evita moverlos sin actualizar todos sus enlaces.
-- Los 48 cursos usan `course-runtime.js`, `course.css` y `campus-storage.js`. Cambia ahí la lógica o el estilo común; no copies el bloque común a otra página.
-- Cada página de curso declara sus datos (`PAGE`, `DATA` y, cuando aplica, `FIG`). Conserva el orden de carga: adaptador de almacenamiento, datos del curso y motor compartido.
-- Agenda, Inglés y traductor tienen flujos propios; revisa sus rutas de almacenamiento y sus permisos cuando los modifiques.
-- El progreso del usuario es local. No agregues secretos, tokens ni información sensible a `localStorage` ni al repositorio.
-
-## Añadir un curso
-
-1. Usa una página existente como referencia y respeta el contrato de datos que espera `course-runtime.js`.
-2. Conserva las etiquetas de idioma, codificación, viewport y los recursos relativos.
-3. Comprueba navegación, búsqueda, ejercicios, guardado de progreso y vista móvil.
-4. Si también agregas la materia a `Campus_Codigo/`, crea su README de curso y actualiza el índice, el ZIP y el validador, que comprueba actualmente 46 carpetas.
-
-No hay un generador de páginas en este repositorio: las páginas de curso y sus datos se mantienen como archivos estáticos.
-
-## Cambiar los cursos fuente
-
-Cada materia de [`Campus_Codigo/`](Campus_Codigo/README.md) tiene un README con su índice y archivos. Mantén las instrucciones específicas de herramientas y compiladores en esa guía. Los ejemplos educativos no reemplazan el código de la web ni el proyecto Android nativo.
-
-## Convenciones
-
-- Escribe documentación orientada a tareas, con comandos completos y rutas existentes.
-- Mantén la interfaz y los mensajes en español, con nombres y comportamiento consistentes.
-- Usa `CampusStorage` para persistir datos JSON del sitio; no añadas acceso directo a `localStorage` desde una página nueva.
-- Mantén separados el contenido, la presentación, el comportamiento compartido y la persistencia.
-- No agregues una licencia global a materiales cuyos derechos no estén confirmados.
+Review the CSV, JSON, and data-quality summary. Do not describe curriculum counts as student or learning data.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the static Campus site and the files linked from it."""
+"""Validate the static Campus site under web/ and the files linked from it."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
 MAX_GITHUB_FILE_SIZE = 100 * 1024 * 1024
 
 
@@ -45,12 +46,12 @@ def local_target(source: Path, reference: str) -> Path | None:
     if parsed.scheme or reference.startswith("//") or not parsed.path:
         return None
     path = unquote(parsed.path)
-    return (ROOT / path.lstrip("/") if path.startswith("/") else source.parent / path).resolve()
+    return (WEB / path.lstrip("/") if path.startswith("/") else source.parent / path).resolve()
 
 
 def validate() -> int:
     errors: list[str] = []
-    pages = sorted(ROOT.glob("*.html"))
+    pages = sorted(WEB.glob("*.html"))
     course_pages = 0
     storage_pages = {"index.html", "campus.html", "agenda.html", "ingles.html", "traductor.html"}
 
@@ -67,13 +68,13 @@ def validate() -> int:
         if not parser.viewport:
             fail(f"{page.name}: falta viewport móvil", errors)
 
-        if "src=\"course-runtime.js\"" in source:
+        if "src=\"assets/js/course-runtime.js\"" in source:
             course_pages += 1
-            if 'href="course.css"' not in source:
+            if 'href="assets/css/course.css"' not in source:
                 fail(f"{page.name}: no carga course.css", errors)
-            if source.index('src="campus-storage.js"') > source.index("const PAGE="):
+            if source.index('src="assets/js/campus-storage.js"') > source.index("const PAGE="):
                 fail(f"{page.name}: el adaptador de almacenamiento carga tarde", errors)
-            if source.index("const PAGE=") > source.index('src="course-runtime.js"'):
+            if source.index("const PAGE=") > source.index('src="assets/js/course-runtime.js"'):
                 fail(f"{page.name}: el motor carga antes que los datos", errors)
             storage_pages.add(page.name)
 
@@ -97,21 +98,21 @@ def validate() -> int:
         fail(f"Solo {course_pages} páginas cargan el motor compartido; se esperaban al menos 40", errors)
 
     for name in sorted(storage_pages):
-        page = ROOT / name
-        if page.exists() and 'src="campus-storage.js"' not in page.read_text(encoding="utf-8"):
+        page = WEB / name
+        if page.exists() and 'src="assets/js/campus-storage.js"' not in page.read_text(encoding="utf-8"):
             fail(f"{name}: no carga campus-storage.js", errors)
 
-    css_path = ROOT / "course.css"
+    css_path = WEB / "assets" / "css" / "course.css"
     css = css_path.read_text(encoding="utf-8") if css_path.exists() else ""
     for match in re.finditer(r"url\(\s*(['\"]?)([^)'\"\s]+)", css, re.IGNORECASE):
         reference = match.group(2)
         if reference.startswith(("data:", "http:", "https:", "//")):
             continue
-        target = (ROOT / unquote(reference)).resolve()
+        target = (css_path.parent / unquote(reference)).resolve()
         if not target.exists():
             fail(f"course.css: no existe el recurso {reference}", errors)
 
-    course_dir = ROOT / "Campus_Codigo"
+    course_dir = ROOT / "curriculum" / "code"
     courses = [path for path in course_dir.iterdir() if path.is_dir() and re.match(r"^\d+_", path.name)] if course_dir.exists() else []
     if len(courses) != 46:
         fail(f"Se esperaban 46 carpetas de cursos y se encontraron {len(courses)}", errors)
@@ -137,9 +138,9 @@ def validate() -> int:
             fail(f"La APK no es un paquete ZIP válido: {error}", errors)
             apk_ok = False
 
-    if not (ROOT / "campus-storage.js").is_file():
+    if not (WEB / "assets" / "js" / "campus-storage.js").is_file():
         fail("Falta el adaptador compartido campus-storage.js", errors)
-    if "localStorage." in (ROOT / "course-runtime.js").read_text(encoding="utf-8"):
+    if "localStorage." in (WEB / "assets" / "js" / "course-runtime.js").read_text(encoding="utf-8"):
         fail("El motor de cursos accede directamente a localStorage", errors)
 
     print(f"HTML: {len(pages)} páginas; cursos con motor compartido: {course_pages}")
