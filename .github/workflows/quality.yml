@@ -32,5 +32,7 @@ jobs:
         run: python -m campus_analytics.catalog --check
         env:
           PYTHONPATH: src
+      - name: Check generated course artwork
+        run: python tools/sync_course_artwork.py --check
       - name: Check course Python syntax
         run: python -m compileall -q curriculum/code

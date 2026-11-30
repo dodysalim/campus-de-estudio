@@ -25,7 +25,8 @@ def artwork_files() -> dict[Path, str]:
         lowered = artwork.lower()
         if any(forbidden in lowered for forbidden in ("<script", "href=", "url(", "foreignobject")):
             raise ValueError(f"{page_path.name}: PAGE.deco must remain a self-contained static SVG")
-        files[OUTPUT / f"{page_path.stem}.svg"] = artwork.replace('class="deco"', 'class="course-illustration"')
+        standalone = artwork.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+        files[OUTPUT / f"{page_path.stem}.svg"] = standalone.replace('class="deco"', 'class="course-illustration"')
     return files
 
 
