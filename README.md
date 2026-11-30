@@ -12,14 +12,14 @@ Proyecto educativo completo: sitio web estático, cursos con código fuente, ins
 ## Estructura
 
 ```text
-Campus_de_Estudio/          Sitio web; index.html está en la raíz para GitHub Pages
-  *.html                    Inicio, cursos, agenda, simulacro y traductor
-  Libro_*.pdf               Libros de apoyo
-  audio/                    Recursos de audio
-  katex_fonts/              Fuentes para fórmulas matemáticas
-  Campus_Codigo/             Fuente editable de los cursos (46 materias)
-  android/                   Instalador APK para Android
-  docs/                      Instrucciones e informe del proyecto
+index.html                  Inicio y entrada al sitio publicado con Pages
+*.html                      Cursos, agenda, simulacro y traductor
+Libro_*.pdf                 Libros de apoyo
+audio/                      Recursos de audio
+katex_fonts/                Fuentes para fórmulas matemáticas
+Campus_Codigo/              Fuente editable de los cursos (46 materias)
+android/                    Instalador APK para Android
+docs/                       Instrucciones e informe del proyecto
 ```
 
 ## Ejecutar la web
