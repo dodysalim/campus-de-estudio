@@ -194,7 +194,7 @@ var voices=[];
 function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 if("speechSynthesis" in window){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
 function say(m,err,id){var e=$(id||"status");e.textContent=m;e.className="status"+(err?" err":"")}
-function speak(text,lang,rate,statusId){
+function speak(text,lang,rate,statusId,retried){
   if(!text)return;
   if(window.__nativeApp){
     window.location.href="campus-speech://speak?txt="+encodeURIComponent(text)+"&lang="+lang;
@@ -204,10 +204,14 @@ function speak(text,lang,rate,statusId){
   try{
     loadVoices();
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);u.lang=CODE[lang];u.rate=rate||1;
     var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().replace("_","-").indexOf(lang)===0})[0];
-    if(v)u.voice=v;
-    else if(voices.length)say("No hay una voz instalada para "+NAME[lang].toLowerCase()+". Instálala en los ajustes del sistema.",true,statusId);
+    if(!v&&!voices.length&&!retried){
+      say("Buscando voces instaladas…",false,statusId);
+      setTimeout(function(){loadVoices();speak(text,lang,rate,statusId,true)},400);
+      return;
+    }
+    if(!v){say("No hay una voz instalada para "+NAME[lang].toLowerCase()+". Instálala en los ajustes del sistema.",true,statusId);return}
+    var u=new SpeechSynthesisUtterance(text);u.lang=CODE[lang];u.voice=v;u.rate=rate||1;
     speechSynthesis.speak(u);
     if(speechSynthesis.paused)speechSynthesis.resume();
   }catch(e){say("No se pudo reproducir la voz.",true,statusId)}
