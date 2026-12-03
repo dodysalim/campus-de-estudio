@@ -57,3 +57,15 @@ El generador usa la biblioteca estándar de Python, ordena los registros de form
 Desde la raíz, inicia `python -m http.server 8000` y abre <http://localhost:8000/web/>. La página `index.html` de la raíz redirige a la aplicación. GitHub Pages puede servirla desde la raíz de `main` sin cambiar esa configuración.
 
 `curriculum/code/` contiene ejemplos educativos independientes del runtime web. `android/` solo contiene la APK; este repositorio no tiene el proyecto Gradle ni el código nativo necesario para reconstruirla.
+
+
+## Patrones de diseño en el código
+
+La aplicación mantiene una arquitectura sencilla porque se publica como archivos estáticos:
+
+- **Adapter:** `web/assets/js/campus-storage.js` convierte el almacenamiento del navegador en una interfaz segura con `getJson`, `setJson` y `remove`. El resto de la aplicación no repite la serialización JSON ni el manejo de excepciones.
+- **Factory:** `createJsonStorage(storage)` recibe una dependencia de almacenamiento y construye el adaptador JSON. La creación queda separada del uso y puede recibir otra implementación del mismo contrato.
+- **Configuración por datos:** cada curso declara el contenido en `PAGE` y `DATA`; el runtime compartido genera las vistas de temas y ejercicios con esos datos. Para extender el catálogo se agrega contenido de curso y se reutiliza el runtime.
+- **Recursos locales:** cada portada de curso declara una ilustración SVG guardada en `web/assets/images/courses/`; no depende de servicios externos de imágenes.
+
+Estos patrones complementan SOLID: separar almacenamiento y contenido apoya responsabilidad única; el adaptador limita las dependencias; y el runtime usa la interfaz de persistencia en lugar de acceder a `window.localStorage` directamente.
