@@ -58,4 +58,6 @@ GitHub Actions ejecuta los controles configurados para el sitio y el material Py
 
 ## GitHub Pages
 
+**Catálogo en inglés:** [English course catalog](https://dodysalim.github.io/campus-de-estudio/web/catalog.en.html). Los nombres y las descripciones están en inglés; las lecciones y evaluaciones originales permanecen principalmente en español.
+
 Pages conserva la entrada en la raiz y redirige a `web/`. Si Pages esta habilitado para `main` con la carpeta raiz, la URL publicada es <https://dodysalim.github.io/campus-de-estudio/>.

@@ -6,7 +6,9 @@
 
 Spanish-language static educational platform with 48 interactive courses, study tools, PDF books, audio and source materials for 46 subjects. The repository also includes reproducible descriptive curriculum analytics.
 
-[Open the campus](https://dodysalim.github.io/campus-de-estudio/) · [Web entry point](web/index.html)
+[Open the campus](https://dodysalim.github.io/campus-de-estudio/) · [Web entry point](web/index.html) · [English course catalog](https://dodysalim.github.io/campus-de-estudio/web/catalog.en.html)
+
+The English catalog contains translated course names and descriptions; original lessons, quizzes and progress interfaces remain primarily in Spanish.
 
 ## Architecture
 
