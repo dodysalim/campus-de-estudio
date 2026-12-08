@@ -16,7 +16,7 @@ from sklearn.metrics import silhouette_score
 rng = np.random.default_rng(0)
 X = np.vstack([rng.normal(0,.5,(30,2)), rng.normal(4,.5,(30,2)), rng.normal([0,4],.5,(30,2))])
 for k in (2,3,4):
-    print(k, round(silhouette_score(X, KMeans(k,n_init=10,random_state=0).fit_predict(X)),3))
+    print(k, round(silhouette_score(X, KMeans(k,n_init=10,random_state=0).fit_predict(X), random_state=0),3))
 print("DBSCAN grupos:", len(set(DBSCAN(eps=.8,min_samples=5).fit_predict(X)) - {-1}))
 
 # --- RESULTADO ESPERADO ---

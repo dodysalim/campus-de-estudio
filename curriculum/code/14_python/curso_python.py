@@ -2606,16 +2606,24 @@ def leer(id: int):
 # 
 
 
-import hashlib, hmac, secrets
+import hashlib
+import hmac
+import secrets
 
-sal = b"sal-fija-solo-para-demo"
-def hashear(clave: str) -> str:
-    return hashlib.pbkdf2_hmac("sha256", clave.encode(), sal, 100_000).hex()
+# Una sal diferente por contraseña / A unique salt for each password.
+ITERACIONES = 600_000
 
-guardado = hashear("MiClave#2026")
+def hashear(clave: str, sal: bytes) -> str:
+    return hashlib.pbkdf2_hmac("sha256", clave.encode(), sal, ITERACIONES).hex()
+
+# Ejemplo local: guardar sal, iteraciones y hash, nunca la contraseña.
+# Local example: store salt, iterations and hash; never the password.
+sal = secrets.token_bytes(16)
+clave_demo = secrets.token_hex(16)
+guardado = hashear(clave_demo, sal)
 print(len(guardado))
-print(hmac.compare_digest(guardado, hashear("MiClave#2026")))
-print(hmac.compare_digest(guardado, hashear("otra")))
+print(hmac.compare_digest(guardado, hashear(clave_demo, sal)))
+print(hmac.compare_digest(guardado, hashear("otra", sal)))
 print(len(secrets.token_hex(16)))
 
 

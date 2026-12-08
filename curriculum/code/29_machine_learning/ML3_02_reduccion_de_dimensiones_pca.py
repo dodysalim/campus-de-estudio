@@ -13,7 +13,7 @@ from sklearn.datasets import load_wine
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 X,_ = load_wine(return_X_y=True)
-p = PCA().fit(StandardScaler().fit_transform(X))
+p = PCA(random_state=0).fit(StandardScaler().fit_transform(X))
 print("varianza explicada acumulada:", p.explained_variance_ratio_.cumsum().round(3)[:4])
 
 # --- RESULTADO ESPERADO ---

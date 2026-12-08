@@ -7,6 +7,8 @@
 # FÓRMULAS / SINTAXIS:
 #   Hosts utilizables = 2^(32 − prefijo) − 2
 
+# Ejemplo local RFC 1918; no se contacta ningún equipo.
+# RFC 1918 local example; no device is contacted.
 import ipaddress
 r = ipaddress.ip_network("192.168.1.0/24")
 print("Red:", r, "| máscara:", r.netmask)

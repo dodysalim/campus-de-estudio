@@ -49,3 +49,9 @@ The catalog uses course metadata and counts of topics, exercises and questions. 
 - [iOS installation (Spanish)](docs/INSTALAR_IOS.md)
 
 GitHub Actions runs configured checks. Course content remains primarily Spanish; this English guide does not imply all lessons are translated.
+
+## Code quality and security
+
+- [SonarQube Cloud: main branch analysis](https://sonarcloud.io/project/overview?id=dodysalim_campus-de-estudio).
+- The scan includes lessons, notebooks and exports. Intentional duplication across educational formats should be interpreted separately from application code; automatic analysis does not measure test coverage.
+- See the [updated source materials](curriculum/code/) and the web lessons. The educational ZIP is a snapshot predating the December 2026 corrections; it still needs to be regenerated.

@@ -61,3 +61,9 @@ GitHub Actions ejecuta los controles configurados para el sitio y el material Py
 **Catálogo en inglés:** [English course catalog](https://dodysalim.github.io/campus-de-estudio/web/catalog.en.html). Los nombres y las descripciones están en inglés; las lecciones y evaluaciones originales permanecen principalmente en español.
 
 Pages conserva la entrada en la raiz y redirige a `web/`. Si Pages esta habilitado para `main` con la carpeta raiz, la URL publicada es <https://dodysalim.github.io/campus-de-estudio/>.
+
+## Calidad de código y seguridad
+
+- [SonarQube Cloud: análisis de la rama main](https://sonarcloud.io/project/overview?id=dodysalim_campus-de-estudio).
+- La revisión incluye las lecciones, notebooks y exportaciones. La duplicación intencional entre formatos educativos debe interpretarse por separado del código de aplicación; el análisis automático no mide la cobertura de pruebas.
+- Consulta los [archivos fuente actualizados](curriculum/code/) y las páginas web. El ZIP de materiales es una instantánea anterior a las correcciones de diciembre de 2026; aún debe regenerarse.
