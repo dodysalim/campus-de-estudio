@@ -153,7 +153,7 @@
     "exercises": 0,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 397302
+    "html_bytes": 397453
   },
   {
     "course_id": "eco",
@@ -426,7 +426,7 @@
     "exercises": 39,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 569213
+    "html_bytes": 569507
   },
   {
     "course_id": "mle",
@@ -465,7 +465,7 @@
     "exercises": 60,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 81617
+    "html_bytes": 81895
   },
   {
     "course_id": "powerbi",
@@ -504,7 +504,7 @@
     "exercises": 93,
     "exam": false,
     "exam_only": false,
-    "html_bytes": 824954
+    "html_bytes": 826380
   },
   {
     "course_id": "r",
