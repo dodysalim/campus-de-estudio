@@ -1,3 +1,5 @@
+<p align="center"><b>Español</b> · <a href="README.en.md">English</a></p>
+
 # Campus de Estudio
 
 Plataforma educativa estatica en espanol con 48 cursos interactivos, herramientas de estudio, libros PDF, audio y material fuente de 46 materias. El repositorio incluye un flujo reproducible de analisis descriptivo de la estructura curricular.
