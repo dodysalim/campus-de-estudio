@@ -1,4 +1,4 @@
-const CACHE="campus-shell-v2";
+const CACHE="campus-shell-v3";
 const ROOT=new URL("./",self.registration.scope);
 const CORE=["./","./index.html","./campus.html","./manifest.webmanifest","./assets/css/responsive.css","./assets/js/campus-storage.js","./assets/js/course-runtime.js","./assets/icons/icon-192.png","./assets/icons/icon-512.png","./assets/icons/apple-touch-icon.png"];
 const MAX_PAGE_BYTES=1500000;
