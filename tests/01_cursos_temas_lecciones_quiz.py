@@ -1,8 +1,7 @@
-import os
 import re,os,json,sys,glob
 from playwright.sync_api import sync_playwright
-T=sys.argv[1]; OUT=sys.argv[2]
-pages=sorted(f for f in os.listdir(T) if f.endswith(".html") and f not in ("index.html","ingles.html","agenda.html","campus.html"))
+T=os.path.abspath(sys.argv[1]); OUT=sys.argv[2]
+pages=sorted(f for f in os.listdir(T) if f.endswith(".html") and "const DATA=" in open(os.path.join(T,f),encoding="utf-8").read())
 JS="""
 async()=>{
  const tick=()=>new Promise(r=>setTimeout(r,0)); const bad=[]; let nt=0, nl=0, nq=0;
@@ -34,7 +33,7 @@ rep={}
 with sync_playwright() as p:
     b=p.chromium.launch()
     for f in pages:
-        ctx=b.new_context(viewport={"width":1100,"height":800}); pg=ctx.new_page(); errs=[]
+        ctx=b.new_context(viewport={"width":1100,"height":800}); pg=ctx.new_page(); pg.route("**/fonts.googleapis.com/**", lambda r: r.abort()); errs=[]
         pg.on("pageerror",lambda e:errs.append(str(e)[:150]))
         pg.goto(f"file://{T}/{f}"); pg.wait_for_timeout(300)
         try: r=pg.evaluate(JS)
