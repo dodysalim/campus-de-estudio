@@ -143,7 +143,18 @@ def validate() -> int:
     if "localStorage." in (WEB / "assets" / "js" / "course-runtime.js").read_text(encoding="utf-8"):
         fail("El motor de cursos accede directamente a localStorage", errors)
 
+    # Audios del curso de inglés: ingles.html los pide como "assets/audio/" + archivo.
+    english = WEB / "ingles.html"
+    audio_refs: set[str] = set()
+    if english.is_file():
+        audio_refs = set(re.findall(r'"([0-9a-f]{10}\.mp3)"', english.read_text(encoding="utf-8")))
+        audio_dir = WEB / "assets" / "audio"
+        missing = sorted(name for name in audio_refs if not (audio_dir / name).is_file())
+        if missing:
+            fail(f"Faltan {len(missing)} audios de inglés en web/assets/audio (p. ej. {missing[0]})", errors)
+
     print(f"HTML: {len(pages)} páginas; cursos con motor compartido: {course_pages}")
+    print(f"Audios de inglés referenciados: {len(audio_refs)}")
     print(f"Cursos fuente: {len(courses)}; APK: {'OK' if apk_ok else 'revisar'}")
     if errors:
         for error in errors:

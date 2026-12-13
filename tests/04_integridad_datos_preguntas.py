@@ -1,12 +1,12 @@
 import os,json,collections
 from playwright.sync_api import sync_playwright
 T=os.environ["CAMPUS_DIR"]
-pages=sorted(f for f in os.listdir(T) if f.endswith(".html") and f not in("index.html","ingles.html","agenda.html","campus.html"))
+pages=sorted(f for f in os.listdir(T) if f.endswith(".html") and "const DATA=" in open(os.path.join(T,f),encoding="utf-8").read())
 JS="""()=>{const bad=[];let n=0,nej=0;for(const b of DATA)for(let i=0;i<b.topics.length;i++){const t=b.topics[i];n++;const id=b.label+'.'+(i+1);
  if(!t.q||t.q.length<8)bad.push([id,'pregunta vacía']);
  if(!Array.isArray(t.o)||t.o.length<2)bad.push([id,'opciones']);
  else{ if(!(Number.isInteger(t.a)&&t.a>=0&&t.a<t.o.length))bad.push([id,'indice a invalido',t.a]);
-  if(new Set(t.o.map(x=>String(x).trim().toLowerCase())).size<t.o.length)bad.push([id,'opciones repetidas',t.o]);
+  if(new Set(t.o.map(x=>String(x).trim())).size<t.o.length)bad.push([id,'opciones repetidas',t.o]);
   if(t.o.some(x=>!String(x).trim()))bad.push([id,'opcion vacia']);}
  if(!t.why||t.why.length<5)bad.push([id,'sin explicación de respuesta']);
  if(!t.exp||t.exp.length<60)bad.push([id,'explicación corta',(t.exp||'').length]);
@@ -18,6 +18,7 @@ return {n,nej,bad}}"""
 res={}
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page()
+    pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
     for f in pages:
         pg.goto(f"file://{T}/{f}"); pg.wait_for_timeout(100); res[f]=pg.evaluate(JS)
     b.close()

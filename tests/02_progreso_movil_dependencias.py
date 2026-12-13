@@ -4,20 +4,32 @@ T=os.environ["CAMPUS_DIR"]
 R={}
 with sync_playwright() as p:
     b=p.chromium.launch()
-    ctx=b.new_context(viewport={"width":1100,"height":800}); pg=ctx.new_page(); ext=set(); errs=[]
+    ctx=b.new_context(viewport={"width":1100,"height":800}); pg=ctx.new_page(); pg.route("**/fonts.googleapis.com/**", lambda r: r.abort()); ext=set(); errs=[]
     pg.on("request",lambda r: ext.add(r.url.split('/')[2]) if r.url.startswith("http") else None)
     pg.on("pageerror",lambda e:errs.append(str(e)[:120]))
     # --- progreso: completar lección en python y recargar
     pg.goto(f"file://{T}/python.html"); pg.wait_for_timeout(300)
     pg.evaluate("location.hash='LbPY1t0'"); pg.wait_for_timeout(200)
-    for _ in range(60):
+    # Las lecciones tienen vidas: se recuerda la respuesta correcta que muestra la app
+    # tras un error y se elige al reaparecer la pregunta, para terminar sin quedarse sin vidas.
+    known={}
+    for _ in range(80):
         if pg.locator(".endc").count(): break
         o=pg.locator(".opt")
-        if o.count() and pg.locator(".opt.sel").count()==0: o.first.click()
+        if o.count() and pg.locator(".opt.sel").count()==0 and pg.locator(".opt.ok").count()==0:
+            q=pg.inner_text(".lq") if pg.locator(".lq").count() else ""
+            texts=o.all_inner_texts()
+            right=known.get(q) or pg.evaluate("""([q,opts])=>{const t=DATA.find(b=>b.label==='PY1').topics[0];
+              const e=t.ej.find(e=>e[0]===q);if(e)return String(e[1]);if(q===t.q)return t.o[t.a];
+              if(q.startsWith('¿Cuál frase'))return firstSent(t.exp);
+              const fp=t.f?t.f.split(' · '):[];return opts.find(x=>fp.includes(x))||null}""",[q,texts])
+            pick=texts.index(right) if right in texts else 0
+            o.nth(pick).click()
         g=pg.locator("#go")
-        if g.count(): 
-            if g.is_disabled() and o.count(): o.first.click()
+        if g.count():
             g.click()
+            if pg.locator(".opt.ko").count() and pg.locator(".lq").count():
+                known[pg.inner_text(".lq")]=pg.inner_text(".opt.ok")
     R["leccion_termina"]=pg.locator(".endc").count()==1
     sk=pg.evaluate("Object.keys(localStorage)"); R["ls_keys"]=sk
     before=pg.evaluate("localStorage.getItem('study_python')")
