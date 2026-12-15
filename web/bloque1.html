@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus de Estudio v6</title>
+<meta name="claude:search" content="Campus virtual de estudio, versión 6, al estilo de un aula Moodle, para preparar el examen de conocimientos del preuniversitario (Bloque 1). Tiene cursos de Física, Matemáticas y Lenguaje con lecciones explicadas desde cero, práctica con retroalimentación, simulacro de examen con temporizador, tarjetas de repaso, temario con casillas y panel de progreso. Diseño claro con barra lateral azul tinta y acento coral.">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.mathReady&&mathReady()"></script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#12151d);--panel:light-dark(#fff,#1b202b);--ink:light-dark(#171a22,#eceef3);--mut:light-dark(#5b6170,#a3a9b8);--line:light-dark(#e2e0da,#2c3240);--blue:light-dark(#1f3b8f,#7d9cff);--deep:light-dark(#162a66,#0c1430);--coral:#ff5a36;--ok:light-dark(#137a4b,#4fd393);--bad:light-dark(#c0392b,#ff8a7a);--soft:light-dark(#eaeefa,#232a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(22px,3vw,30px)}h3{font-size:19px}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--blue);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+a{color:var(--blue)}
+.katex{font-size:1.08em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:.8em 0}.opt .katex{font-size:1.05em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+nav.side{background:var(--deep);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:Outfit;font-size:22px;font-weight:700;padding:4px 10px 2px}
+.brand small{display:block;font:13px Inter;opacity:.7;font-weight:400}
+nav.side a{display:flex;align-items:center;gap:10px;color:#dfe5ff;text-decoration:none;padding:11px 12px;border-radius:10px;margin:2px 0}
+nav.side a:hover{background:#ffffff14}nav.side a.on{background:#fff;color:var(--deep);font-weight:600}
+nav.side .grp{font-size:13px;opacity:.6;padding:16px 12px 4px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.top{display:flex;gap:12px;align-items:center;padding:14px clamp(16px,3vw,36px);border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+.top input{flex:1;max-width:460px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.menu{display:none}
+main{padding:clamp(16px,3vw,36px);max-width:1240px;width:100%}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:20;transform:translateX(-100%);transition:transform .2s}nav.side.open{transform:none}.menu{display:inline-block}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.bar{height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);border-radius:6px}
+.mut{color:var(--mut)}.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--soft);color:var(--blue);font-weight:600}
+</style>
+<div class="app">
+<nav class="side" id="side">
+  <div class="brand">Campus de Estudio<small>Versión 6 · Preuniversitario, Bloque 1</small></div>
+  <a href="index.html" style="margin-top:8px;opacity:.85">← Volver al Campus de Estudio</a>
+  <div class="grp">Aula</div>
+  <a href="#inicio" data-r="inicio">Inicio</a>
+  <div class="grp">Mis cursos</div>
+  <a href="#fisica" data-r="fisica"><span class="dot" style="background:#ff5a36"></span>Física</a>
+  <a href="#matematicas" data-r="matematicas"><span class="dot" style="background:#ffc53d"></span>Matemáticas</a>
+  <a href="#lenguaje" data-r="lenguaje"><span class="dot" style="background:#5fd3a6"></span>Lenguaje</a>
+  <div class="grp">Entrenamiento</div>
+  <a href="#practica" data-r="practica">Práctica guiada</a>
+  <a href="#simulacro" data-r="simulacro">Simulacro de examen</a>
+  <a href="#tarjetas" data-r="tarjetas">Tarjetas de repaso</a>
+  <div class="grp">Seguimiento</div>
+  <a href="#temario" data-r="temario">Temario oficial</a>
+  <a href="#progreso" data-r="progreso">Mi progreso</a>
+</nav>
+<div>
+  <div class="top">
+    <button class="ghost menu" id="menu" aria-label="Abrir menú">Menú</button>
+    <input id="q" type="search" placeholder="Buscar lección: vectores, conjuntos, tilde…" aria-label="Buscar lección">
+  </div>
+  <main id="view"><h1>Cargando el campus…</h1></main>
+</div>
+</div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--deep);color:#fff;border-radius:20px;padding:clamp(20px,4vw,40px);margin-bottom:20px}
+.hero p{color:#cfd7f5;max-width:60ch}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.path{display:grid;gap:10px}
+.path a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;background:#ffffff12;border-radius:14px;padding:12px;color:#fff;text-decoration:none}
+.path b{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-family:Outfit;font-size:20px}
+.course h3{display:flex;align-items:center;gap:8px}
+.lay{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:980px){.lay{grid-template-columns:1fr}}
+.toc{position:sticky;top:84px}.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:flex;gap:8px;align-items:center;padding:9px 10px;border-radius:9px;text-decoration:none;color:var(--ink)}
+.toc a.on{background:var(--soft);color:var(--blue);font-weight:600}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px}
+.chk.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.lesson h2{margin-top:.2em}.lesson h3{margin-top:1.4em}
+.lesson p,.lesson li{max-width:72ch}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft)}
+.box.idea{border-left:5px solid var(--blue)}.box.trap{border-left:5px solid var(--coral)}.box.ex{border-left:5px solid var(--ok)}
+.box b:first-child{display:block;margin-bottom:4px}
+.f{font-family:ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:6px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+</style>
+<style>
+.qz{max-width:820px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{text-align:left;background:var(--panel);color:var(--ink);border:2px solid var(--line);padding:12px 14px;font-weight:400;line-height:1.4}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--panel))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.opt.sel{border-color:var(--blue);background:var(--soft)}
+.fb{border-radius:12px;padding:14px;background:var(--soft);margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:44px}
+.timer{font-family:Outfit;font-size:30px;color:var(--coral)}
+.big{font-family:Outfit;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--blue)}
+.flash{min-height:240px;display:grid;place-items:center;text-align:center;font-size:20px;cursor:pointer;border:2px dashed var(--line);user-select:none}
+.flash.back{background:var(--deep);color:#fff;border-style:solid}
+.tm details{border-bottom:1px solid var(--line);padding:8px 0}.tm summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:44px;display:flex;align-items:center}
+.tm label{display:flex;gap:10px;align-items:center;padding:6px 0}.tm input{width:20px;height:20px}
+.st{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:10px;align-items:center;margin:8px 0}
+</style>
+
+<script>
+{
+/* ============ CONTENIDO: LECCIONES ============ */
+const C={
+fisica:{name:"Física",color:"#ff5a36",desc:"Medir, describir y explicar el movimiento: de las unidades a la energía.",units:[
+{id:"f-mag",t:"Magnitudes, unidades y notación científica",h:`
+<div class="box idea"><b>Idea en una frase</b>Medir es comparar algo con una unidad. Todo dato físico es <i>número + unidad</i>: “5” no dice nada, “5 m” sí.</div>
+<h3>1. Magnitud: lo que se puede medir</h3>
+<p>Una <b>magnitud</b> es una propiedad que se puede medir: longitud, masa, tiempo, temperatura. El amor o la belleza no son magnitudes porque no se miden con un instrumento.</p>
+<p>La palabra “física” viene del griego <i>physis</i> (physiké): <b>naturaleza</b>. La física estudia la naturaleza midiéndola.</p>
+<h3>2. Fundamentales y derivadas</h3>
+<p>Las <b>fundamentales</b> no dependen de otras. El Sistema Internacional (SI) tiene 7:</p>
+<div class="scroll"><table><tr><th>Magnitud</th><th>Unidad</th><th>Símbolo</th></tr>
+<tr><td>Longitud</td><td>metro</td><td>m</td></tr><tr><td>Masa</td><td>kilogramo</td><td>kg</td></tr><tr><td>Tiempo</td><td>segundo</td><td>s</td></tr><tr><td>Intensidad de corriente</td><td>amperio</td><td>A</td></tr><tr><td>Temperatura</td><td>kelvin</td><td>K</td></tr><tr><td>Cantidad de sustancia</td><td>mol</td><td>mol</td></tr><tr><td>Intensidad luminosa</td><td>candela</td><td>cd</td></tr></table></div>
+<p>Las <b>derivadas</b> se forman combinando fundamentales: velocidad (m/s), área (m²), <b>fuerza</b> (newton: \\(\\text{N} = \\text{kg}\\cdot\\text{m/s}^2\\)). Por eso la fuerza <i>no</i> es fundamental.</p>
+<p><b>Principio de homogeneidad:</b> en una ecuación física, ambos lados deben tener las mismas unidades. No puedes sumar metros con segundos.</p>
+<h3>3. Notación científica</h3>
+<p>Sirve para escribir números muy grandes o muy pequeños: \\(a \\times 10^{n}\\) con \\(1 \\le a \\lt 10\\).</p>
+<div class="box ex"><b>Ejemplo resuelto</b>0,000026 m → mueve la coma 5 lugares a la derecha hasta tener 2,6 → \\(2{,}6 \\times 10^{-5}\\ \\text{m}\\). Si mueves la coma a la derecha el exponente es negativo; a la izquierda, positivo (\\(45\\,000 = 4{,}5 \\times 10^{4}\\)).</div>
+<h3>4. Cifras significativas</h3>
+<p>Son las cifras que realmente “dicen algo” de la medida. Reglas: los dígitos distintos de cero cuentan; los ceros <b>entre</b> dígitos cuentan; los ceros <b>a la izquierda</b> no cuentan (solo ubican la coma).</p>
+<div class="box ex"><b>Ejemplo</b>0,004073 → los ceros iniciales no cuentan; quedan 4, 0, 7, 3 → <b>4 cifras significativas</b>.</div>
+<h3>5. Conversiones</h3>
+<p>Multiplica por un “factor uno” (una fracción que vale 1): 1 in = 2,54 cm · 1 ft = 0,3048 m · 1 m = 10 dm = 100 cm = 1000 mm.</p>
+<div class="box ex"><b>Ejemplo resuelto</b>Terreno de 7,8 ft × 11,97 ft. Pasa cada lado a metros: \\(7{,}8 \\times 0{,}3048 = 2{,}377\\ \\text{m}\\); \\(11{,}97 \\times 0{,}3048 = 3{,}648\\ \\text{m}\\). Área \\(= 2{,}377 \\times 3{,}648 \\approx 8{,}7\\ \\text{m}^2\\).</div>
+<div class="box trap"><b>Trampa común</b>Para comparar longitudes, pásalas todas a la misma unidad antes de decidir. 0,04 dm = 4 mm y 0,04 in ≈ 1 mm, así que 0,4 mm es la menor.</div>`,
+cards:[["¿Cuántas magnitudes fundamentales tiene el SI?","Siete: longitud, masa, tiempo, corriente, temperatura, cantidad de sustancia e intensidad luminosa."],["¿La fuerza es fundamental?","No. Es derivada: \\(1\\ \\text{N} = 1\\ \\text{kg}\\cdot\\text{m/s}^2\\)."],["Principio de homogeneidad","Los dos lados de una ecuación física deben tener las mismas unidades."],["0,000026 en notación científica","\\(2{,}6 \\times 10^{-5}\\)"]]},
+{id:"f-ang",t:"Ángulos y triángulos (trigonometría básica)",h:`
+<div class="box idea"><b>Idea en una frase</b>Un ángulo mide cuánto “gira” una recta; en un triángulo rectángulo, seno, coseno y tangente relacionan ese giro con los lados.</div>
+<h3>1. Sistemas para medir ángulos</h3>
+<div class="scroll"><table><tr><th>Sistema</th><th>Una vuelta completa</th></tr>
+<tr><td>Sexagesimal (grado °)</td><td>360°</td></tr><tr><td>Centesimal (gon o grado centesimal)</td><td>400 gon</td></tr><tr><td>Radián</td><td>2π rad</td></tr><tr><td>Milesimal (militar)</td><td>6400 mil</td></tr></table></div>
+<div class="box ex"><b>Ejemplo resuelto</b>¿Cuántos gon son 4528 milésimas? Regla de tres: 6400 mil ↔ 400 gon → \\(\\dfrac{4528 \\times 400}{6400} = 283\\) <b>gon</b>.</div>
+<p>Un ángulo es <b>positivo</b> si gira en sentido antihorario y negativo si gira como las agujas del reloj.</p>
+<h3>2. Rectas y triángulos</h3>
+<ul><li><b>Perpendiculares:</b> se cortan formando cuatro ángulos de 90°.</li><li><b>Mediatriz:</b> recta perpendicular que pasa por el punto medio de un segmento.</li><li><b>Bisectriz:</b> divide un ángulo en dos iguales. <b>Mediana:</b> une un vértice con el punto medio del lado opuesto.</li><li>Triángulos por lados: <b>equilátero</b> (3 iguales), <b>isósceles</b> (2 iguales), <b>escaleno</b> (ninguno).</li><li>Semejanza: <b>AA</b> (dos ángulos iguales), <b>LAL</b> (un ángulo igual y sus lados proporcionales), <b>LLL</b> (tres lados proporcionales).</li></ul>
+<h3>3. Triángulo rectángulo: SOH-CAH-TOA</h3>
+\\[\\sin\\theta=\\frac{\\text{opuesto}}{\\text{hipotenusa}}\\qquad \\cos\\theta=\\frac{\\text{adyacente}}{\\text{hipotenusa}}\\qquad \\tan\\theta=\\frac{\\text{opuesto}}{\\text{adyacente}}\\]<p>Y Pitágoras: \\(c^2 = a^2 + b^2\\).</p>
+<div class="box ex"><b>Ejemplo resuelto</b>Un edificio mide 29 m y lo ves con un ángulo de elevación de 35°. La altura es el opuesto y la distancia es el adyacente: \\(\\tan 35^\\circ = \\dfrac{29}{d} \\Rightarrow d = \\dfrac{29}{0{,}700} \\approx 41{,}4\\ \\text{m}\\).</div>
+<p><b>Ángulo de elevación:</b> miras hacia arriba desde la horizontal. <b>De depresión:</b> miras hacia abajo.</p>
+<h3>4. Triángulos que no son rectángulos</h3>
+<p><b>Ley del coseno</b> (dos lados y el ángulo entre ellos): \\[c^2 = a^2 + b^2 - 2ab\\cos C\\] <b>Ley de senos</b>: \\[\\frac{a}{\\sin A}=\\frac{b}{\\sin B}=\\frac{c}{\\sin C}\\]</p>
+<div class="box ex"><b>Ejemplo</b>Lados 8 ft y 6 ft con 60° entre ellos: \\(c^2 = 64 + 36 - 2\\cdot 8\\cdot 6\\cdot 0{,}5 = 52 \\Rightarrow c \\approx 7{,}2\\ \\text{ft}\\).</div>
+<div class="box trap"><b>Trampa común</b>Revisa que la calculadora esté en modo grados (DEG), no en radianes.</div>`,
+cards:[["Vuelta completa en milesimal","6400 mil"],["Ley del coseno","\\(c^2 = a^2 + b^2 - 2ab\\cos C\\)"],["Triángulo con dos lados iguales","Isósceles"],["Mediatriz","Recta perpendicular que pasa por el punto medio de un segmento"]]},
+{id:"f-vec",t:"Vectores",h:`
+<div class="box idea"><b>Idea en una frase</b>Un escalar es solo un número con unidad (28 s); un vector además tiene dirección y sentido (40 m al norte).</div>
+<h3>1. Partes de un vector</h3>
+<p>Se dibuja como una flecha: <b>punto de origen</b> (cola), <b>cabeza</b> (punta), <b>módulo o norma</b> (largo de la flecha), <b>línea de acción</b> (la recta que lo contiene) y <b>sentido</b> (hacia dónde apunta).</p>
+<h3>2. Tipos</h3>
+<ul><li><b>Colineales:</b> en la misma recta (misma dirección u opuesta).</li><li><b>Unitario:</b> módulo 1. Se obtiene dividiendo un vector para su módulo.</li><li><b>Posición:</b> va del origen a un punto.</li><li><b>Ortonormales:</b> unitarios y perpendiculares entre sí (como i, j, k).</li></ul>
+<p><b>Ángulos directores:</b> los ángulos que forma el vector con cada eje. <b>Coordenadas polares:</b> describen un punto con una distancia r y un ángulo θ.</p>
+<h3>3. Sumar vectores</h3>
+<p>Métodos gráficos: <b>polígono</b> (uno tras otro) y <b>paralelogramo</b>. Método <b>analítico</b>: se descompone cada vector en componentes y se suman x con x, y con y.</p>
+<div class="box ex"><b>Ejemplo resuelto</b>Dos vectores dan resultante máxima 65 (mismo sentido: a + b) y mínima 25 (sentidos opuestos: a − b). Sumando: \\(2a = 90 \\Rightarrow a = 45,\\ b = 20\\).</div>
+<h3>4. Módulo y vector unitario</h3>
+<p>Si \\(\\vec v = (x, y, z)\\):</p>\\[|\\vec v| = \\sqrt{x^2 + y^2 + z^2}\\qquad \\hat u = \\frac{\\vec v}{|\\vec v|}\\]
+<div class="box ex"><b>Ejemplo</b>\\(\\vec v = (0, -5, 1)\\): \\(|\\vec v| = \\sqrt{26} \\Rightarrow \\hat u = \\left(0, \\frac{-5}{\\sqrt{26}}, \\frac{1}{\\sqrt{26}}\\right) = \\left(0, -\\frac{5\\sqrt{26}}{26}, \\frac{\\sqrt{26}}{26}\\right)\\).</div>
+<h3>5. Producto escalar (punto)</h3>
+\\[\\vec a\\cdot\\vec b = a_1b_1 + a_2b_2 + a_3b_3 = |\\vec a||\\vec b|\\cos\\theta\\]<p>Da un número. Si vale 0, los vectores son perpendiculares. La <b>proyección escalar</b> es el tamaño de la “sombra” de un vector sobre otro; la <b>proyección vectorial</b> es esa sombra como vector.</p>
+<div class="box ex"><b>Ejemplo</b>\\(\\vec u = (-2, 1, 3),\\ \\vec v = (1, 3, 2)\\): \\(\\vec u\\cdot\\vec v = -2 + 3 + 6 = 7\\).</div>
+<h3>6. Producto vectorial (cruz)</h3>
+<p>\\(\\vec a\\times\\vec b\\) da un <b>vector perpendicular</b> al plano de \\(\\vec a\\) y \\(\\vec b\\), con módulo \\(|\\vec a||\\vec b|\\sin\\theta\\). Ese módulo es el <b>área del paralelogramo</b> formado por a y b. Si a y b son paralelos, a × b = (0, 0, 0).</p>
+<p>Fórmula:</p>\\[\\vec a\\times\\vec b = (a_2b_3 - a_3b_2,\\ a_3b_1 - a_1b_3,\\ a_1b_2 - a_2b_1)\\]
+<div class="box ex"><b>Ejemplo</b>\\(\\vec a = (2, 2, -1),\\ \\vec b = (2, 0, 1)\\): \\[\\vec a\\times\\vec b = (2\\cdot1-(-1)\\cdot0,\\ (-1)\\cdot2-2\\cdot1,\\ 2\\cdot0-2\\cdot2) = (2,-4,-4)\\] Área \\(= \\sqrt{4+16+16} = 6\\ \\text{u}^2\\).</div>
+<div class="box trap"><b>Trampa común</b>Si \\(|\\vec a\\times\\vec b| = \\vec a\\cdot\\vec b\\), entonces \\(\\sin\\theta=\\cos\\theta \\Rightarrow \\theta = 45^\\circ\\).</div>`,
+cards:[["¿28 s es escalar o vector?","Escalar: no tiene dirección."],["Vector unitario","Vector dividido para su módulo; mide 1."],["\\(\\vec a\\times\\vec b\\) cuando son paralelos","El vector nulo \\((0, 0, 0)\\)."],["Módulo de \\(\\vec a\\times\\vec b\\)","El área del paralelogramo que forman a y b."]]},
+{id:"f-cin",t:"Cinemática: MRU, MRUV, caída libre y proyectiles",h:`
+<div class="box idea"><b>Idea en una frase</b>La cinemática describe <i>cómo</i> se mueve algo (dónde está, qué tan rápido, cómo cambia su rapidez) sin preguntarse <i>por qué</i>.</div>
+<h3>1. Las palabras clave</h3>
+<ul><li><b>Movimiento:</b> cambio de posición respecto a un sistema de referencia en un tiempo.</li><li><b>Posición:</b> dónde está (vector). <b>Trayectoria:</b> el camino recorrido.</li><li><b>Distancia</b> (escalar, todo lo que caminaste) vs <b>desplazamiento</b> (vector, de dónde saliste a dónde llegaste).</li><li><b>Rapidez media</b> = distancia/tiempo. <b>Velocidad media</b> = desplazamiento/tiempo.</li><li><b>Aceleración:</b> cuánto cambia la velocidad por segundo.</li></ul>
+<p>Si vas en línea recta y en un solo sentido, distancia = desplazamiento, entonces rapidez media = velocidad media. Si das una vuelta y regresas, el desplazamiento es 0 pero la distancia no.</p>
+<h3>2. MRU (velocidad constante)</h3>
+<p>\\(x = x_0 + v\\,t\\). En la gráfica posición–tiempo, la <b>pendiente es la velocidad</b>.</p>
+<div class="box ex"><b>Ejemplo resuelto (alcance)</b>Una gata huye a 7,5 m/s con 60 m de ventaja; la niña corre a 10 m/s. La niña le “descuenta” \\(10 - 7{,}5 = 2{,}5\\) m cada segundo \\(\\Rightarrow t = \\dfrac{60}{2{,}5} = 24\\ \\text{s}\\).</div>
+<h3>3. MRUV (aceleración constante)</h3>
+\\[v = v_0 + a\\,t \\qquad x = v_0\\,t + \\tfrac{1}{2}a\\,t^2 \\qquad v^2 = v_0^2 + 2a\\,d\\]
+<div class="box ex"><b>Ejemplo</b>Un auto a 30 m/s debe frenar en 342 m: \\(0 = 30^2 + 2a(342) \\Rightarrow a = -\\dfrac{900}{684} \\approx -1{,}32\\ \\text{m/s}^2\\) (negativa porque frena).</div>
+<p>Si un móvil va hacia la derecha y frena, la aceleración apunta a la <b>izquierda</b> (contraria a la velocidad).</p>
+<h3>4. Caída libre y tiro vertical</h3>
+<p>La aceleración es la gravedad, <b>\\(g \\approx 9{,}8\\ \\text{m/s}^2\\) hacia abajo, siempre</b> (también en el punto más alto). En el punto más alto la velocidad es <b>0</b>. Altura máxima: \\(h = \\dfrac{v_0^2}{2g}\\); tiempo de subida: \\(t = \\dfrac{v_0}{g}\\); subir tarda lo mismo que bajar al mismo nivel.</p>
+<div class="box ex"><b>Ejemplo</b>Lanzas hacia arriba a 60 m/s: \\(h = \\dfrac{3600}{19{,}6} \\approx 183{,}7\\ \\text{m}\\) y tarda 6,12 s. Un objeto que se suelta cae en esos 6,12 s otros 183,7 m; para encontrarse arriba debe soltarse desde h ≈ <b>367 m</b>.</div>
+<h3>5. Proyectiles</h3>
+<p>Dos movimientos a la vez: en <b>x</b> MRU (vx no cambia) y en <b>y</b> caída libre. En el punto más alto vy = 0, así que la rapidez es solo <b>vx</b>.</p>
+<div class="box ex"><b>Ejemplo</b>Disparo horizontal a 40 m/s. ¿Cuándo va a 80 m/s? \\(v_y = \\sqrt{80^2 - 40^2} \\approx 69{,}3\\ \\text{m/s} \\Rightarrow t = \\dfrac{69{,}3}{9{,}8} \\approx 7{,}1\\ \\text{s}\\).</div>
+<div class="box trap"><b>Trampa común</b>“Velocidad cero arriba” no significa “aceleración cero”. La gravedad nunca se apaga.</div>`,
+cards:[["Pendiente de la gráfica x–t","La velocidad"],["Velocidad en el punto más alto de un tiro vertical","0 m/s"],["Aceleración en el punto más alto","\\(g = 9{,}8\\ \\text{m/s}^2\\) hacia abajo (no es cero)"],["Rapidez en la cima de una parábola","Solo la componente horizontal \\(v_x\\)"],["\\(v^2 = \\,?\\)","\\(v_0^2 + 2a\\,d\\)"]]},
+{id:"f-din",t:"Dinámica: las leyes de Newton y las fuerzas",h:`
+<div class="box idea"><b>Idea en una frase</b>La dinámica explica <i>por qué</i> cambia el movimiento: porque actúan fuerzas.</div>
+<h3>1. Las tres leyes</h3>
+<ol><li><b>Inercia:</b> si la fuerza neta es cero, un cuerpo sigue quieto o sigue en línea recta a velocidad constante. Ejemplo: al despegar un avión sientes que el asiento te empuja; tu cuerpo “quiere” quedarse como estaba.</li><li><b>Fundamental:</b> \\(\\vec F = m\\,\\vec a\\). Más fuerza, más aceleración; más masa, menos aceleración.</li><li><b>Acción y reacción:</b> si A empuja a B, B empuja a A con la misma fuerza en sentido contrario.</li></ol>
+<p><b>Equilibrio traslacional:</b> fuerza neta cero → reposo o velocidad constante.</p>
+<h3>2. Fuerzas que debes reconocer</h3>
+<ul><li><b>Peso:</b> \\(w = m\\,g\\), hacia abajo.</li><li><b>Normal (N):</b> la superficie empuja perpendicular a ella. En un plano inclinado \\(N = m\\,g\\cos\\theta\\), menor que el peso.</li><li><b>Rozamiento:</b> \\(f = \\mu N\\), se opone al movimiento.</li><li><b>Tensión:</b> la que hace una cuerda.</li></ul>
+<div class="box ex"><b>Ejemplo resuelto</b>Empujas una cortadora de 25 kg con 30 N a 37° (sin rozamiento). Solo la parte horizontal acelera: \\(F_x = 30\\cos 37^\\circ \\approx 24\\ \\text{N} \\Rightarrow a = \\dfrac{24}{25} \\approx 0{,}96\\ \\text{m/s}^2\\).</div>
+<div class="box ex"><b>Ejemplo con rozamiento</b>\\(a = \\dfrac{F - f}{m}\\). Si duplicas F, el rozamiento no cambia, así que a aumenta <b>más del doble</b>.</div>
+<h3>3. Receta para cualquier problema</h3>
+<ol><li>Dibuja el cuerpo aislado con todas sus fuerzas (diagrama de cuerpo libre).</li><li>Elige ejes (en planos inclinados, uno paralelo al plano).</li><li>Escribe \\(\\sum F_x = m\\,a\\) y \\(\\sum F_y = 0\\) (si no se mueve en y).</li><li>Despeja.</li></ol>
+<div class="box trap"><b>Trampa común</b>La normal no siempre es igual al peso: cambia en planos inclinados o si empujas en diagonal.</div>`,
+cards:[["Primera ley","Inercia: sin fuerza neta, el estado de movimiento no cambia."],["Segunda ley","\\(\\vec F = m\\,\\vec a\\)"],["Normal en un plano inclinado","\\(N = m\\,g\\cos\\theta\\) (menor que el peso)"],["Equilibrio traslacional","Fuerza neta cero: reposo o velocidad constante"]]},
+{id:"f-ene",t:"Trabajo y energía",h:`
+<div class="box idea"><b>Idea en una frase</b>La energía es la capacidad de hacer trabajo, y el trabajo es energía que pasa de un cuerpo a otro mediante una fuerza.</div>
+<h3>1. Trabajo</h3>
+<p>\\(W = F\\,d\\cos\\theta\\) (en joules, J). Es un escalar. Si la fuerza es perpendicular al movimiento, no hace trabajo.</p>
+<h3>2. Tipos de energía mecánica</h3>
+<ul><li><b>Cinética:</b> \\(E_c = \\tfrac12 m v^2\\) (por moverse).</li><li><b>Potencial gravitatoria:</b> \\(E_p = m g h\\) (por la altura).</li><li><b>Potencial elástica:</b> \\(E_{pe} = \\tfrac12 k x^2\\) (resorte). <b>Ley de Hooke:</b> \\(F = k\\,x\\).</li></ul>
+<h3>3. Teorema del trabajo y la energía</h3>
+<p>El trabajo de la fuerza neta es igual al cambio de energía cinética: \\(W_{\\text{neto}} = \\Delta E_c\\).</p>
+<div class="box ex"><b>Ejemplo resuelto</b>Una pelota de 0,255 kg pasa de 36,6 m/s a 33,5 m/s por el aire. \\(\\Delta E_c = \\tfrac12(0{,}255)(33{,}5^2 - 36{,}6^2) \\approx -27{,}7\\ \\text{J}\\): esa energía la “se llevó” el rozamiento del aire.</div>
+<h3>4. Fuerzas conservativas y no conservativas</h3>
+<p><b>Conservativas</b> (gravedad, elástica): su trabajo solo depende del punto inicial y final, y en una trayectoria cerrada es <b>cero</b>. <b>No conservativas</b> (rozamiento): su trabajo depende del camino y cambia la energía mecánica.</p>
+<p>Si solo hay fuerzas conservativas: \\(E_c + E_p = \\text{constante}\\) (conservación de la energía mecánica).</p>
+<div class="box trap"><b>Trampa común</b>El trabajo del rozamiento siempre es negativo: le quita energía al cuerpo.</div>`,
+cards:[["Ley de Hooke","\\(F = k\\,x\\)"],["Teorema del trabajo y la energía","\\(W_{\\text{neto}} = \\Delta E_c\\)"],["Trabajo de la gravedad en una trayectoria cerrada","Cero: es una fuerza conservativa"],["Energía cinética","\\(\\tfrac12 m v^2\\)"]]}
+]},
+matematicas:{name:"Matemáticas",color:"#ffc53d",desc:"Lógica, conjuntos, álgebra, funciones y estadística, paso a paso.",units:[
+{id:"m-log",t:"Lógica proposicional",h:`
+<div class="box idea"><b>Idea en una frase</b>Una proposición es una frase que puede ser verdadera (1) o falsa (0), pero no ambas a la vez.</div>
+<h3>1. ¿Qué es y qué no es proposición?</h3>
+<p>Sí: “Las islas Galápagos pertenecen al Ecuador” (V), “Guayaquil es la capital del Ecuador” (F, pero <i>es</i> proposición). No: preguntas, órdenes, exclamaciones, opiniones (“Barcelona es el mejor equipo”) o hechos que aún no pasan (“mañana lloverá”).</p>
+<h3>2. Conectores lógicos</h3>
+<div class="scroll"><table><tr><th>Símbolo</th><th>Nombre</th><th>Se lee</th><th>Es falsa solo cuando…</th></tr>
+<tr><td>\\(\\neg p\\)</td><td>Negación</td><td>no p</td><td>p es verdadera</td></tr>
+<tr><td>\\(p\\land q\\)</td><td>Conjunción</td><td>p y q</td><td>al menos una es falsa (solo es V si ambas son V)</td></tr>
+<tr><td>\\(p\\lor q\\)</td><td>Disyunción</td><td>p o q</td><td>ambas son falsas</td></tr>
+<tr><td>\\(p\\to q\\)</td><td>Condicional</td><td>si p, entonces q</td><td>p = 1 y q = 0</td></tr>
+<tr><td>\\(p\\leftrightarrow q\\)</td><td>Bicondicional</td><td>p si y solo si q</td><td>tienen valores distintos</td></tr></table></div>
+<p>“Tengo sed, tengo hambre”: la coma equivale a “y” → <b>conjunción</b>.</p>
+<h3>3. Antecedente y consecuente</h3>
+<p>En “si p, entonces q”, p es el antecedente y q el consecuente. Ojo con “q <b>porque/dado que</b> p”: el antecedente es p (lo que va después de “porque”).</p>
+<p>Para \\(p\\to q\\): <b>recíproca</b> \\(q\\to p\\) · <b>inversa</b> \\(\\neg p\\to\\neg q\\) · <b>contrarrecíproca</b> \\(\\neg q\\to\\neg p\\) (equivale a la original). También \\(p\\to q \\equiv \\neg p\\lor q\\).</p>
+<h3>4. Tablas de verdad</h3>
+<p>Con n variables hay \\(2^n\\) filas: 2 variables → 4, 3 → 8, 4 → 16.</p>
+<ul><li><b>Tautología:</b> siempre 1. <b>Contradicción:</b> siempre 0. <b>Contingencia:</b> a veces 1, a veces 0.</li></ul>
+<div class="box ex"><b>Ejemplo resuelto</b>¿Cuándo es falsa \\((p\\land\\neg q)\\to(r\\to\\neg p)\\)? Un condicional es falso solo si antecedente = 1 y consecuente = 0. Antecedente 1: p = 1, q = 0. Consecuente 0: \\(r\\to\\neg p\\) falso \\(\\Rightarrow r = 1\\) y \\(\\neg p = 0\\) (ya se cumple). Respuesta: <b>p = 1, q = 0, r = 1</b>.</div>
+<div class="box trap"><b>Atajo</b>\\([X]\\lor[\\neg X]\\) siempre es tautología. Por ejemplo \\([(p\\lor q)\\to r]\\lor[(p\\lor q)\\land\\neg r]\\): el segundo corchete es la negación del primero.</div>`,
+cards:[["¿Cuándo es falso \\(p\\to q\\)?","Solo cuando \\(p = 1\\) y \\(q = 0\\)"],["Filas de una tabla con 4 variables","\\(2^4 = 16\\)"],["Contrarrecíproca de \\(p\\to q\\)","\\(\\neg q\\to\\neg p\\)"],["Tautología","Forma que siempre es verdadera"]]},
+{id:"m-con",t:"Conjuntos",h:`
+<div class="box idea"><b>Idea en una frase</b>Un conjunto es una colección de elementos; las operaciones dicen qué elementos “se quedan”.</div>
+<h3>1. Operaciones</h3>
+<div class="scroll"><table><tr><th>Operación</th><th>Se queda con…</th></tr>
+<tr><td>\\(A\\cup B\\) (unión)</td><td>lo que está en A o en B</td></tr><tr><td>\\(A\\cap B\\) (intersección)</td><td>lo que está en ambos</td></tr><tr><td>\\(A-B\\) (diferencia)</td><td>lo de A que no está en B</td></tr><tr><td>\\(A^c\\) (complemento)</td><td>lo del referencial que no está en A</td></tr><tr><td>\\(A\\,\\Delta\\,B\\) (diferencia simétrica)</td><td>lo que está en uno solo: \\((A-B)\\cup(B-A)\\)</td></tr></table></div>
+<div class="box ex"><b>Ejemplo resuelto</b>\\(Re=\\{0,\\dots,9\\},\\ A=\\{0,2,4,5\\},\\ B=\\{1,2,3,5\\},\\ C=\\{0,3,5,9\\}\\). Calcula \\((A-B)^c\\cap(C\\,\\Delta\\,B)\\).<br>\\(A-B=\\{0,4\\}\\Rightarrow (A-B)^c=\\{1,2,3,5,6,7,8,9\\}\\). \\(C\\,\\Delta\\,B=\\{0,9\\}\\cup\\{1,2\\}=\\{0,1,2,9\\}\\). Intersección \\(=\\{1,2,9\\}\\).</div>
+<p>Método seguro: resuelve paréntesis de adentro hacia afuera y escribe cada paso.</p>
+<h3>2. Problemas de conteo (Venn)</h3>
+<p>Fórmula clave:</p>\\[n(A\\cup B) = n(A) + n(B) - n(A\\cap B)\\]
+<div class="box ex"><b>Ejemplo</b>70 alumnos; a 30 les gusta Química, a 50 Matemáticas y 5 no gustan de ninguna. Les gusta alguna: 70 − 5 = 65. Entonces \\(65 = 30 + 50 - x \\Rightarrow x = 15\\) gustan de ambas.</div>
+<div class="box trap"><b>Trampa común</b>En los diagramas de Venn sombreados, prueba cada opción con una región: marca qué zonas incluye y compara.</div>`,
+cards:[["\\(A-B\\)","Elementos de A que no están en B"],["\\(A\\,\\Delta\\,B\\)","Elementos que están en uno solo de los dos"],["\\(n(A\\cup B)\\)","\\(n(A) + n(B) - n(A\\cap B)\\)"]]},
+{id:"m-ari",t:"Aritmética: fracciones, decimales y mcm",h:`
+<div class="box idea"><b>Idea en una frase</b>Casi todo ejercicio de aritmética se vuelve fácil si conviertes todo a fracciones.</div>
+<h3>1. Decimales a fracción</h3>
+<ul><li>Exacto: \\(1{,}8 = \\frac{18}{10} = \\frac95\\).</li><li>Periódico puro: \\(1{,}\\overline{3} = \\frac{13-1}{9} = \\frac{12}{9} = \\frac43\\).</li><li>Periódico mixto: \\(0{,}0\\overline{6} = \\frac{6-0}{90} = \\frac{6}{90} = \\frac{1}{15}\\).</li></ul>
+<p>Regla del periódico: arriba (número completo − parte que no se repite); abajo, un 9 por cada cifra periódica y un 0 por cada cifra no periódica después de la coma.</p>
+<div class="box ex"><b>Ejemplo resuelto</b>\\[\\tfrac{5}{14}\\left(1{,}8 + 0{,}0\\overline{6}\\right) = \\tfrac{5}{14}\\left(\\tfrac{27}{15} + \\tfrac{1}{15}\\right) = \\tfrac{5}{14}\\cdot\\tfrac{28}{15} = \\tfrac{140}{210} = \\tfrac23\\]</div>
+<h3>2. Mínimo común múltiplo</h3>
+<p>Descompón en primos y toma cada primo con su mayor exponente: \\(15 = 3\\cdot5,\\ 25 = 5^2 \\Rightarrow \\text{mcm} = 3\\cdot5^2 = 75\\).</p>
+<h3>3. Términos semejantes</h3>
+<p>Solo se suman letras iguales:</p>\\[-6m + 8n + 5 - m - n - 6m - 11 = (-6-1-6)m + (8-1)n + (5-11) = -13m + 7n - 6\\]`,
+cards:[["\\(1{,}\\overline{3}\\) como fracción","\\(\\frac43\\)"],["\\(0{,}0\\overline{6}\\) como fracción","\\(\\frac{1}{15}\\)"],["mcm(15, 25)","75"]]},
+{id:"m-alg",t:"Álgebra: exponentes, productos notables y factorización",h:`
+<div class="box idea"><b>Idea en una frase</b>Las leyes de exponentes y los productos notables son “atajos” que debes reconocer a simple vista.</div>
+<h3>1. Leyes de exponentes</h3>
+\\[a^m a^n = a^{m+n}\\quad \\frac{a^m}{a^n} = a^{m-n}\\quad (a^m)^n = a^{mn}\\]\\[a^0 = 1\\quad a^{-n} = \\frac{1}{a^n}\\quad a^{m/n} = \\sqrt[n]{a^m}\\]
+<div class="box ex"><b>Ejemplo resuelto</b>\\[\\frac{2a^{-4}b^4}{(3a^{-2}b^3)^2} = \\frac{2a^{-4}b^4}{9a^{-4}b^6} = \\frac29 a^0 b^{-2} = \\frac{2}{9b^2}\\]</div>
+<h3>2. Productos notables</h3>
+<ul><li>\\((a + b)^2 = a^2 + 2ab + b^2\\)</li><li>\\((a + b)(a - b) = a^2 - b^2\\) (diferencia de cuadrados)</li><li>\\((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\\)</li></ul>
+<div class="box ex"><b>Ejemplo</b>\\(8x^3 + 12x^2a + 6xa^2 + a^3\\): \\(8x^3 = (2x)^3\\) y \\(a^3\\) es el cubo de \\(a\\) → es \\((2x + a)^3\\).</div>
+<h3>3. Factorizar trinomios</h3>
+<p>\\(x^2 + bx + c\\): busca dos números que multiplicados den \\(c\\) y sumados den \\(b\\). \\(x^2 + 6x + 9 = (x + 3)^2\\); \\(x^2 + 4x + 3 = (x + 1)(x + 3)\\).</p>
+<h3>4. Racionalizar con el conjugado</h3>
+<div class="box ex"><b>Ejemplo</b>\\[\\frac{3}{2-\\sqrt{4-x}}\\cdot\\frac{2}{2+\\sqrt{4-x}} = \\frac{6}{4-(4-x)} = \\frac{6}{x}\\] Se usa \\((a - b)(a + b) = a^2 - b^2\\).</div>`,
+cards:[["\\(a^{-n}\\)","\\(\\frac{1}{a^n}\\)"],["\\((a + b)(a - b)\\)","\\(a^2 - b^2\\)"],["\\(8x^3 + 12x^2a + 6xa^2 + a^3\\)","\\((2x + a)^3\\)"]]},
+{id:"m-ecu",t:"Ecuaciones: lineales, sistemas y cuadráticas",h:`
+<div class="box idea"><b>Idea en una frase</b>Resolver una ecuación es encontrar el valor que la hace verdadera, haciendo lo mismo a ambos lados.</div>
+<h3>1. Ecuación lineal</h3>
+<p>Forma \\(ax + b = 0 \\Rightarrow x = -\\frac{b}{a}\\).</p>
+<h3>2. Sistemas 2×2 (método de reducción)</h3>
+<div class="box ex"><b>Ejemplo resuelto</b>\\[\\begin{cases}6s + 5t = 22\\\\ 2s + 7t = -14\\end{cases}\\] Multiplica la 2.ª por 3: \\(6s + 21t = -42\\). Resta: \\(-16t = 64 \\Rightarrow t = -4\\). Reemplaza: \\(2s - 28 = -14 \\Rightarrow s = 7\\).</div>
+<p>Otros métodos: sustitución (despejas y reemplazas) e igualación.</p>
+<h3>3. Ecuación cuadrática ax² + bx + c = 0</h3>
+<p>Fórmula general:</p>\\[x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\]<p>Relaciones de las raíces: suma \\(x_1 + x_2 = -\\frac{b}{a}\\) y producto \\(x_1 \\cdot x_2 = \\frac{c}{a}\\).</p>
+<div class="box ex"><b>Ejemplo</b>\\(x^2 - (K + 2)x + (7K - 1) = 0\\). ¿K para que el producto sea 13? \\(7K - 1 = 13 \\Rightarrow K = 2\\).</div>
+<div class="box ex"><b>Ejemplo</b>\\(x^2 - (3 - K)x + (7K - 1) = 0\\), suma = triple del producto: \\(3 - K = 3(7K - 1) \\Rightarrow 6 = 22K \\Rightarrow K = \\frac{3}{11}\\).</div>
+<div class="box trap"><b>Trampa común</b>En ecuaciones con fracciones, descarta las soluciones que anulan un denominador.</div>`,
+cards:[["Fórmula general","\\(x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\\)"],["Suma de raíces","\\(-\\frac{b}{a}\\)"],["Producto de raíces","\\(\\frac{c}{a}\\)"]]},
+{id:"m-int",t:"Intervalos e inecuaciones",h:`
+<div class="box idea"><b>Idea en una frase</b>Un intervalo es un “tramo” de la recta numérica: corchete [ ] incluye el extremo, paréntesis ( ) no lo incluye.</div>
+<h3>1. Notación</h3>
+<p>\\([-2, 6)\\) = todos los números desde −2 (incluido) hasta 6 (sin incluir). El infinito siempre lleva paréntesis: \\([3, +\\infty)\\).</p>
+<h3>2. Operaciones</h3>
+<div class="box ex"><b>Ejemplo resuelto</b>\\([-2, 6) - (2, 8)\\): quita a \\([-2, 6)\\) todo lo que esté entre 2 y 8 (sin incluir 2). Queda \\([-2, 2]\\); el 2 se queda porque \\((2, 8)\\) no lo contiene.</div>
+<h3>3. Inecuaciones lineales</h3>
+<p>Se resuelven como ecuaciones, con una regla extra: <b>si multiplicas o divides por un negativo, el signo se invierte</b>.</p>
+<div class="box ex"><b>Ejemplo</b>\\(\\frac{x}{2} + 1 \\ge \\frac{x}{3} - 1\\) → multiplica por 6: \\(3x + 6 \\ge 2x - 6 \\Rightarrow x \\ge -12\\).</div>`,
+cards:[["¿Qué significa el corchete [?","El extremo está incluido"],["Al dividir una inecuación por un negativo…","se invierte el signo"],["\\([3, 6) - (4, 8)\\)","\\([3, 4]\\)"]]},
+{id:"m-fun",t:"Funciones: dominio, rango, lineales y cuadráticas",h:`
+<div class="box idea"><b>Idea en una frase</b>Una función es una “máquina”: entra un x y sale un único y. Su <b>regla de correspondencia</b> es la fórmula.</div>
+<h3>1. Dominio (qué x puedo usar)</h3>
+<ul><li>Fracción: el denominador no puede ser 0. \\(f(x) = \\frac{3x - 4}{x + 2} \\Rightarrow \\text{Dom} = \\mathbb{R} - \\{-2\\}\\).</li><li>Raíz cuadrada: lo de adentro ≥ 0. \\(\\sqrt{x^2 - 9} \\Rightarrow x^2 \\ge 9 \\Rightarrow (-\\infty, -3] \\cup [3, +\\infty)\\).</li></ul>
+<h3>2. Rango (qué y salen)</h3>
+<p>Para \\(f(x) = \\frac{x + 1}{x - 1}\\), \\(y\\) nunca vale 1 (el cociente de los coeficientes principales) → \\(\\text{Rg} = \\mathbb{R} - \\{1\\}\\).</p>
+<h3>3. Propiedades</h3>
+<ul><li><b>Inyectiva:</b> x distintos dan y distintos. <b>Sobreyectiva:</b> alcanza todo el codominio. <b>Biyectiva:</b> ambas.</li><li><b>Par:</b> simétrica respecto al eje y, \\(f(-x) = f(x)\\). <b>Impar:</b> simétrica respecto al origen.</li></ul>
+<h3>4. Función lineal \\(y = ax + b\\)</h3>
+<p>Siempre es una recta. <b>a</b> es la pendiente (a &gt; 0 sube, a &lt; 0 baja, a = 0 horizontal) y <b>b</b> es el corte con el eje y, el punto (0, b).</p>
+<h3>5. Función cuadrática \\(f(x) = ax^2 + bx + c\\)</h3>
+<p>Es una parábola. Vértice en \\(x = -\\frac{b}{2a}\\). Si a &gt; 0 abre hacia arriba (rango [y vértice, +∞)); si a &lt; 0 abre hacia abajo.</p>
+<div class="box ex"><b>Ejemplo resuelto</b>\\(f(x) = -x^2 - 4x + 5\\): \\(x = -\\frac{-4}{2(-1)} = -2\\); \\(f(-2) = -4 + 8 + 5 = 9\\). Abre hacia abajo → rango \\((-\\infty, 9]\\).</div>
+<h3>6. Operaciones con funciones</h3>
+<div class="box ex"><b>Ejemplo</b>\\(f(x) = x + 3,\\ g(x) = x - 2\\): \\(2f + 3g = 2x + 6 + 3x - 6 = 5x\\).</div>
+<div class="box trap"><b>Trampa común</b>\\(x^2 - 2x + 1 = (x - 1)^2\\) no es par: su eje de simetría es \\(x = 1\\), no el eje y.</div>`,
+cards:[["Dominio de \\(\\frac{3x - 4}{x + 2}\\)","\\(\\mathbb{R} - \\{-2\\}\\)"],["Vértice de una parábola","\\(x = -\\frac{b}{2a}\\)"],["En \\(y = ax + b\\), ¿qué es \\(b\\)?","El corte con el eje y: \\((0, b)\\)"],["Función par","\\(f(-x) = f(x)\\)"]]},
+{id:"m-est",t:"Estadística descriptiva",h:`
+<div class="box idea"><b>Idea en una frase</b>La estadística resume muchos datos en pocos números y gráficos que se puedan entender.</div>
+<h3>1. Vocabulario</h3>
+<ul><li><b>Población:</b> todos los que interesan. <b>Muestra:</b> la parte que estudias. <b>Elemento:</b> cada individuo.</li><li><b>Variable:</b> la característica que mides. Cualitativa (color, preferencia) o cuantitativa: <b>discreta</b> (se cuenta: hijos) o <b>continua</b> (se mide: estatura, peso).</li></ul>
+<h3>2. Tabla de frecuencias</h3>
+<p>\\(f_i\\) frecuencia absoluta (cuántos) · \\(F_i\\) absoluta acumulada · \\(h_i = \\frac{f_i}{n}\\) relativa · \\(H_i\\) relativa acumulada · <b>marca de clase</b> = punto medio del intervalo.</p>
+<div class="box ex"><b>Ejemplo</b>Si \\(n = 200\\) y \\(h_i = 0{,}05\\), entonces \\(f_i = 0{,}05 \\cdot 200 = 10\\).</div>
+<h3>3. Medidas de tendencia central</h3>
+<ul><li><b>Media:</b> \\(\\bar x = \\dfrac{\\sum x_i}{n}\\).</li><li><b>Mediana:</b> el dato del centro, con los datos <b>ordenados</b>. Si la cantidad es par, el promedio de los dos centrales.</li><li><b>Moda:</b> el dato que más se repite.</li></ul>
+<div class="box ex"><b>Ejemplo resuelto</b>Datos 10, 15, 16, y, 20, 22 con mediana 17: los centrales son 16 e y → \\(\\frac{16 + y}{2} = 17 \\Rightarrow y = 18\\).</div>
+<div class="box ex"><b>Ejemplo con tabla</b>Dinero $10, 19, 28, 37, 46, 55 con 4, 5, 10, 9, 6, 3 estudiantes. \\[\\text{Total} = 10\\cdot4 + 19\\cdot5 + 28\\cdot10 + 37\\cdot9 + 46\\cdot6 + 55\\cdot3 = \\$1189\\]</div>
+<h3>4. Dispersión</h3>
+\\[\\sigma^2 = \\frac{\\sum (x_i - \\bar x)^2}{n}\\qquad \\sigma = \\sqrt{\\sigma^2}\\]<p>La varianza es el promedio de las distancias al cuadrado; la desviación típica, su raíz.</p>
+<div class="box trap"><b>Trampa común</b>Para la mediana, <b>ordena primero</b>. Es el error más frecuente.</div>`,
+cards:[["Frecuencia relativa","\\(h_i = \\frac{f_i}{n}\\)"],["Estatura: ¿discreta o continua?","Continua"],["Mediana con cantidad par de datos","Promedio de los dos centrales"]]}
+]},
+lenguaje:{name:"Lenguaje",color:"#5fd3a6",desc:"Ortografía, comunicación, lectura y tipos de texto con ejemplos propios.",units:[
+{id:"l-ace",t:"Acentuación: agudas, graves y esdrújulas",h:`
+<div class="box idea"><b>Idea en una frase</b>Toda palabra tiene una sílaba que suena más fuerte (tónica); según dónde esté, se decide si lleva tilde.</div>
+<h3>1. Encuentra la sílaba tónica</h3>
+<p>Divide en sílabas y pronuncia en voz alta: ca-<b>fé</b>, <b>lá</b>-piz, <b>mú</b>-si-ca.</p>
+<h3>2. Las reglas</h3>
+<div class="scroll"><table><tr><th>Tipo</th><th>Sílaba tónica</th><th>Lleva tilde si…</th><th>Ejemplos</th></tr>
+<tr><td>Aguda</td><td>última</td><td>termina en <b>n, s o vocal</b></td><td>acordeón, champú · sin tilde: clavel, reloj</td></tr>
+<tr><td>Grave (llana)</td><td>penúltima</td><td><b>no</b> termina en n, s o vocal</td><td>lápiz, revólver, máster · sin tilde: examen, Colombia</td></tr>
+<tr><td>Esdrújula</td><td>antepenúltima</td><td><b>siempre</b></td><td>exámenes, Galápagos, Cáceres</td></tr>
+<tr><td>Sobresdrújula</td><td>antes de la antepenúltima</td><td><b>siempre</b></td><td>ábremelo, cédemelo</td></tr></table></div>
+<div class="box ex"><b>Ejemplo</b>“Examen” es grave (e-<b>xa</b>-men) y no lleva tilde porque termina en n. En plural, “exámenes” pasa a esdrújula y sí lleva tilde.</div>
+<div class="box trap"><b>Trampa común</b>“María” no es esdrújula: es grave con hiato (Ma-<b>rí</b>-a). La tilde rompe el diptongo.</div>`,
+cards:[["Aguda con tilde","Termina en n, s o vocal: acordeón"],["Grave con tilde","No termina en n, s o vocal: revólver"],["Esdrújulas","Siempre llevan tilde"],["Ábremelo","Sobresdrújula"]]},
+{id:"l-com",t:"Elementos de la comunicación",h:`
+<div class="box idea"><b>Idea en una frase</b>Comunicar es que alguien (emisor) le haga llegar una idea (mensaje) a otro (receptor) usando signos (código) por un medio (canal).</div>
+<div class="scroll"><table><tr><th>Elemento</th><th>Qué es</th><th>Ejemplo</th></tr>
+<tr><td>Emisor</td><td>quien produce el mensaje</td><td>el profesor que escribe un correo</td></tr>
+<tr><td>Receptor</td><td>quien lo recibe e interpreta</td><td>el estudiante que lo lee</td></tr>
+<tr><td>Mensaje</td><td>el contenido</td><td>lo que dice la noticia, el video o el blog</td></tr>
+<tr><td>Código</td><td>sistema de signos compartido</td><td>el idioma español</td></tr>
+<tr><td>Canal</td><td>el medio físico</td><td>internet, la red telefónica, la televisión, el papel</td></tr>
+<tr><td>Contexto</td><td>la <b>situación</b> comunicativa (no solo el lugar)</td><td>una reunión formal o una charla entre amigos</td></tr>
+<tr><td>Retroalimentación</td><td>la respuesta del receptor</td><td>el estudiante contesta el correo</td></tr>
+<tr><td>Interferencia (ruido)</td><td>lo que dificulta el mensaje</td><td>mala señal, ruido de fondo</td></tr></table></div>
+<h3>Codificar y decodificar</h3>
+<p>El emisor <b>codifica</b> (convierte la idea en signos claros); el receptor <b>decodifica</b> (interpreta los signos). Cuando el receptor es <b>activo</b> y responde, hay <b>retroalimentación</b> y se vuelve emisor.</p>`,
+cards:[["Canal","Medio físico: internet, teléfono, TV"],["Contexto","La situación comunicativa"],["Retroalimentación","Respuesta del receptor activo"],["Codificación","Convertir la idea en signos claros"]]},
+{id:"l-lec",t:"La lectura: etapas y niveles",h:`
+<div class="box idea"><b>Idea en una frase</b>Leer bien es un proceso por etapas y por niveles: primero entiendes lo que dice, luego lo que quiere decir, y al final lo juzgas.</div>
+<h3>1. Etapas</h3>
+<ol><li><b>Prelectura:</b> mirar título, imágenes, estructura y activar lo que ya sabes.</li><li><b>Lectura:</b> leer con atención, subrayar, preguntar.</li><li><b>Poslectura:</b> resumir, organizar en esquemas, opinar.</li></ol>
+<h3>2. Niveles</h3>
+<ul><li><b>Literal:</b> extraer lo que el autor dice explícitamente (quién, qué, cuándo).</li><li><b>Inferencial:</b> sacar conclusiones de lo que no está dicho directamente.</li><li><b>Crítico-valorativo:</b> opinar y juzgar el texto con argumentos.</li><li><b>Analógico:</b> comparar varios textos y sacar nuevas ideas de sus semejanzas y diferencias.</li></ul>
+<h3>3. Lectura informativa</h3>
+<p>Busca datos: noticias, tratados científicos, estadísticas.</p>
+<h3>4. Denotación y connotación</h3>
+<p><b>Denotativo:</b> significado literal (“zorro” = animal). <b>Connotativo:</b> significado figurado (“es un zorro” = astuto).</p>`,
+cards:[["Prelectura","Revisar título, imágenes y saberes previos antes de leer"],["Nivel literal","Extraer lo que el autor dice explícitamente"],["Nivel inferencial","Sacar conclusiones de lo que no se dice directamente"],["Nivel analógico","Comparar varios textos"]]},
+{id:"l-fun",t:"Funciones del lenguaje",h:`
+<div class="box idea"><b>Idea en una frase</b>Según para qué hablamos, el lenguaje cumple una función distinta.</div>
+<div class="scroll"><table><tr><th>Función</th><th>Se centra en</th><th>Ejemplo propio</th></tr>
+<tr><td>Referencial (denotativa)</td><td>informar datos objetivos</td><td>“El examen será el lunes a las 8:00.”</td></tr>
+<tr><td>Expresiva (emotiva)</td><td>sentimientos del emisor</td><td>“¡Estoy feliz con mi nota!”</td></tr>
+<tr><td>Apelativa (conativa)</td><td>convencer o mandar al receptor</td><td>“Compra hoy y ahorra.” / “Cierra la puerta.”</td></tr>
+<tr><td>Fática</td><td>abrir o mantener el canal</td><td>“¿Me escuchas?”, “Aló”</td></tr>
+<tr><td>Metalingüística</td><td>hablar del propio idioma</td><td>“Se dice ‘hubo’, no ‘hubieron’.”</td></tr>
+<tr><td>Poética (estética)</td><td>la belleza de la forma</td><td>versos, rimas, metáforas</td></tr></table></div>
+<div class="box trap"><b>Pista</b>Publicidad = apelativa. Corrección de gramática = metalingüística. Informe oficial = referencial.</div>`,
+cards:[["Publicidad","Función apelativa"],["“Se dice ‘hubo’, no ‘hubieron’”","Función metalingüística"],["“¿Me escuchas?”","Función fática"]]},
+{id:"l-par",t:"Tipos de párrafo",h:`
+<div class="box idea"><b>Idea en una frase</b>Un texto tiene párrafos de introducción, desarrollo y conclusión, y cada uno puede empezar o cerrar de varias maneras.</div>
+<h3>Introducción</h3>
+<ul><li><b>Síntesis:</b> resume de qué tratará.</li><li><b>Analógica:</b> compara el tema con otro hecho (“como un edificio dañado por un sismo…”).</li><li><b>Cita:</b> empieza con una frase célebre.</li><li><b>Anécdota:</b> cuenta una experiencia personal.</li><li><b>Interrogante:</b> abre con preguntas.</li></ul>
+<h3>Desarrollo</h3>
+<ul><li><b>Concepto:</b> define algo (“Las TIC son…”).</li><li><b>Enumeración:</b> lista elementos o tipos.</li><li><b>Comparación-contraste:</b> semejanzas y diferencias (ropa de verano vs invierno).</li><li><b>Enunciado/solución de problemas:</b> plantea un hecho o problema y lo explica.</li></ul>
+<h3>Conclusión</h3>
+<ul><li><b>Síntesis:</b> resume los resultados.</li><li><b>Analógica:</b> cierra con una comparación.</li><li><b>Cita</b> y <b>anécdota</b>.</li><li><b>Interrogante:</b> deja preguntas abiertas para futuras investigaciones.</li></ul>`,
+cards:[["Introducción con frase célebre","Introducción cita"],["Párrafo que lista tipos","Desarrollo de enumeración"],["Conclusión con preguntas abiertas","Conclusión interrogante"]]},
+{id:"l-ora",t:"La oración y sus clases",h:`
+<div class="box idea"><b>Idea en una frase</b>La oración es la unidad mínima con sentido completo y autonomía.</div>
+<h3>1. Por su estructura</h3>
+<ul><li><b>Unimembre:</b> no se divide en sujeto y predicado (“¡Señores!”, “Llueve”).</li><li><b>Bimembre:</b> tiene sujeto y predicado.</li><li><b>Simple:</b> un solo verbo conjugado (“El agricultor siembra maíz”).</li><li><b>Compuesta:</b> más de un verbo conjugado (“Luis viaja mientras María se queda”).</li></ul>
+<h3>2. Por la actitud del hablante</h3>
+<div class="scroll"><table><tr><th>Clase</th><th>Ejemplo</th></tr><tr><td>Enunciativa (informa)</td><td>La bandera del Ecuador tiene tres colores.</td></tr><tr><td>Interrogativa</td><td>¿Cómo elaborar un ensayo?</td></tr><tr><td>Exclamativa</td><td>¡Qué feliz me siento!</td></tr><tr><td>Exhortativa o imperativa (ruega u ordena)</td><td>Muéstreme su tarea. Haga silencio, por favor.</td></tr><tr><td>Dubitativa (duda)</td><td>Posiblemente mañana haya lección.</td></tr><tr><td>Desiderativa (deseo)</td><td>Ojalá apruebe.</td></tr></table></div>
+<h3>3. Activa y pasiva</h3>
+<p><b>Activa:</b> el sujeto hace la acción (“El agricultor siembra maíz”). <b>Pasiva:</b> el sujeto la recibe (“El maíz es sembrado por el agricultor”).</p>`,
+cards:[["“Posiblemente mañana haya lección”","Oración dubitativa"],["“El maíz es sembrado por el agricultor”","Oración pasiva"],["Oración exhortativa","Ruega u ordena algo"]]},
+{id:"l-pal",t:"Formación de palabras: prefijos y sufijos",h:`
+<div class="box idea"><b>Idea en una frase</b>Muchas palabras nacen de otra agregando piezas antes (prefijos) o después (sufijos).</div>
+<ul><li><b>Primitiva:</b> no viene de otra (fuego, luz, pan).</li><li><b>Derivada:</b> se forma de una primitiva (fogata, lucir, panadero).</li><li><b>Compuesta:</b> une dos palabras (sacapuntas).</li></ul>
+<h3>Prefijos</h3>
+<div class="scroll"><table><tr><th>Clase</th><th>Prefijos</th><th>Ejemplos</th></tr>
+<tr><td>Locativos (lugar)</td><td>ante-, sub-, inter-, sobre-</td><td>antebrazo, subsuelo</td></tr>
+<tr><td>Temporales</td><td>pre-, pos-</td><td>prehistoria, posguerra</td></tr>
+<tr><td>Cantidad o tamaño</td><td>multi-, bi-, mono-, mini-</td><td>multimillonario, bicicleta</td></tr>
+<tr><td>Negación u oposición</td><td>a-, in-, des-, anti-</td><td>antiestético, impuntual</td></tr></table></div>
+<h3>Sufijos</h3>
+<p>Van al final y a veces muestran afecto o tamaño: diminutivos (-ito, -illo), aumentativos (-ón, -azo), despectivos (-ucho).</p>`,
+cards:[["Prefijo de “prehistoria”","Temporal"],["Prefijo de “antebrazo”","Locativo"],["Derivado de “luz”","Lucir"]]},
+{id:"l-sem",t:"Significado: sinónimos, antónimos y más",h:`
+<div class="box idea"><b>Idea en una frase</b>Las palabras se relacionan por su significado (sinónimos, antónimos) o por su forma y sonido (homófonas, homógrafas).</div>
+<h3>1. Sinonimia</h3>
+<ul><li><b>Conceptual:</b> mismo significado (lindo–hermoso).</li><li><b>Referencial:</b> no significan lo mismo, pero se refieren al mismo objeto en el texto.</li><li><b>Contextual:</b> se intercambian solo en ciertos contextos.</li><li><b>De connotación:</b> por sentido figurado (amparo–techo).</li></ul>
+<h3>2. Antonimia</h3>
+<ul><li><b>Gramatical o de negación:</b> por prefijo (puntual–impuntual).</li><li><b>Complementaria o excluyente:</b> uno niega al otro (vivo–muerto).</li><li><b>Recíproca:</b> uno implica al otro (comprar–vender).</li><li><b>Gradual:</b> hay grados intermedios (frío–caliente).</li></ul>
+<h3>3. Forma y sonido</h3>
+<ul><li><b>Homófonas:</b> suenan igual, se escriben distinto (botar/votar, hecho/echo).</li><li><b>Homógrafas:</b> se escriben igual, significan distinto (vino de venir / vino la bebida).</li><li><b>Parónimas:</b> se parecen pero no son iguales (actitud/aptitud).</li></ul>
+<h3>4. Uno o varios significados</h3>
+<p><b>Monosémica:</b> un solo significado (fisiología, aceituna). <b>Polisémica:</b> varios (capital: dinero o ciudad principal).</p>
+<h3>5. Más relaciones</h3>
+<p><b>Hiperónimo:</b> palabra general que incluye a otras (meses → enero, febrero). <b>Heterónimos:</b> parejas de raíz distinta según el género (caballo/yegua, padre/madre).</p>`,
+cards:[["Botar / votar","Homófonas"],["“Capital”","Polisémica"],["Caballo / yegua","Heterónimos"],["Meses → enero, febrero","Hiperónimo e hipónimos"]]},
+{id:"l-con",t:"Conectores",h:`
+<div class="box idea"><b>Idea en una frase</b>Los conectores son el “pegamento” entre ideas: dicen cómo se relaciona una frase con la anterior.</div>
+<div class="scroll"><table><tr><th>Tipo</th><th>Ejemplos</th></tr>
+<tr><td>Adición</td><td>además, también, encima, asimismo</td></tr>
+<tr><td>Oposición o contraste</td><td>pero, sin embargo, no obstante, sino</td></tr>
+<tr><td>Causa</td><td>porque, debido a, ya que</td></tr>
+<tr><td>Consecuencia</td><td>por eso, así que, por lo tanto</td></tr>
+<tr><td>Conclusivos</td><td>en conclusión, en definitiva, en resumen</td></tr>
+<tr><td>Orden</td><td>en primer lugar, en segundo lugar, para acabar</td></tr>
+<tr><td>Temporales</td><td>después, mientras, durante</td></tr>
+<tr><td>Espaciales</td><td>a la izquierda, encima de, al fondo</td></tr></table></div>
+<div class="box ex"><b>Ejemplo</b>“<b>En primer lugar</b>, no sonó el despertador. <b>Encima</b>, el jefe estaba de mal humor. <b>En segundo lugar</b>, perdí la tarjeta, <b>así que</b> pedí dinero prestado. <b>Para acabar</b>, se pinchó una rueda. <b>En conclusión</b>, fue un día desastroso.”</div>`,
+cards:[["“En definitiva”","Conector conclusivo"],["“Sin embargo”","Conector de oposición"],["“A la izquierda”","Conector espacial"]]},
+{id:"l-tex",t:"El texto: propiedades y tipos",h:`
+<div class="box idea"><b>Idea en una frase</b>Un texto es un conjunto coherente y ordenado de signos que transmite un mensaje.</div>
+<h3>1. Propiedades</h3>
+<ul><li><b>Coherencia:</b> las ideas tienen sentido y un tema central.</li><li><b>Cohesión:</b> las frases están bien unidas (conectores, pronombres).</li><li><b>Adecuación:</b> el lenguaje se ajusta a la situación.</li><li><b>Concordancia:</b> género y número coinciden.</li><li><b>Objetividad, claridad, sencillez, concisión</b> (decir mucho con pocas palabras).</li></ul>
+<h3>2. Tipos según la intención</h3>
+<div class="scroll"><table><tr><th>Tipo</th><th>Para qué</th><th>Pista</th></tr>
+<tr><td>Narrativo</td><td>contar hechos</td><td>personajes, tiempo, acciones (fábulas, cuentos)</td></tr>
+<tr><td>Descriptivo</td><td>decir cómo es algo</td><td>adjetivos, características</td></tr>
+<tr><td>Expositivo</td><td>explicar un tema</td><td>datos, clasificaciones, ventajas y desventajas</td></tr>
+<tr><td>Argumentativo</td><td>defender una opinión</td><td>tesis y razones</td></tr>
+<tr><td>Dialogal</td><td>mostrar una conversación</td><td>guiones de diálogo</td></tr>
+<tr><td>Instructivo</td><td>indicar pasos</td><td>verbos en imperativo</td></tr></table></div>
+<h3>3. Tipos según el ámbito</h3>
+<p>Literario (poemas, novelas), periodístico (noticias), científico (estudios con datos y método), jurídico (actas, leyes), humanístico (filosofía, sociedad) y de la vida cotidiana (correos, avisos).</p>`,
+cards:[["Texto con pasos e imperativos","Instructivo"],["Texto que defiende una opinión","Argumentativo"],["Acta de matrimonio","Texto jurídico"],["Cohesión","Las frases están bien unidas"]]}
+]}
+};
+
+/* ============ BANCO DE PREGUNTAS: [tema, enunciado, [correcta, distractores…], explicación] ============ */
+const RAW=[
+["f-mag","La palabra “física” proviene del griego physis, que significa:",["naturaleza","conocimiento","movimiento","ámbar"],"Physis = naturaleza. “Ámbar” es elektron, origen de “electricidad”."],
+["f-mag","¿Cuántas cifras significativas tiene 0,004073?",["4","7","3","6"],"Los ceros a la izquierda no cuentan; el cero entre 4 y 7 sí: 4, 0, 7, 3."],
+["f-mag","¿Cuál NO es una magnitud fundamental del SI?",["Fuerza","Longitud","Tiempo","Intensidad de corriente"],"La fuerza es derivada: \\(\\text{N} = \\text{kg}\\cdot\\text{m/s}^2\\)."],
+["f-mag","¿Cuál de estas longitudes es la menor?",["0,4 mm","0,04 dm","4 m","0,04 in"],"0,04 dm = 4 mm y 0,04 in ≈ 1,02 mm; 0,4 mm es la menor."],
+["f-mag","Las magnitudes fundamentales son aquellas que:",["No dependen de otras magnitudes","Resultan de combinar magnitudes derivadas","Son secundarias","Dependen de la combinación de otras"],"Son la base: las derivadas se construyen a partir de ellas."],
+["f-mag","Que ambos lados de una ecuación física tengan las mismas unidades se conoce como:",["Principio de homogeneidad","Sistema de unidades","Error de medición","Magnitudes fundamentales"],"Si las unidades no coinciden, la ecuación está mal planteada."],
+["f-mag","\\(0{,}000026\\ \\text{m}\\) en notación científica es:",["\\(2{,}6\\times10^{-5}\\ \\text{m}\\)","\\(2{,}6\\times10^{5}\\ \\text{m}\\)","\\(2{,}6\\times10^{-4}\\ \\text{m}\\)","\\(2{,}6\\times10^{4}\\ \\text{m}\\)"],"La coma se mueve 5 lugares a la derecha → exponente −5."],
+["f-mag","Un terreno mide 7,8 ft × 11,97 ft. Su área en m² es aproximadamente:",["8,7 m²","93,4 m²","8,9 m²","96 m²"],"Cada lado \\(\\times\\, 0{,}3048\\): \\(2{,}377 \\times 3{,}648 \\approx 8{,}7\\ \\text{m}^2\\). 93,4 es el área en \\(\\text{ft}^2\\)."],
+["f-ang","Unidad angular que divide la circunferencia en 6400 partes:",["Grado milesimal","Gon","Radián","Grado sexagesimal"],"Milesimal (militar): 6400 mil por vuelta."],
+["f-ang","¿Cuántos gon hay en 4528 grados milesimales?",["283 gon","254,7 gon","300 gon","268,3 gon"],"\\(\\frac{4528\\times400}{6400} = 283\\)."],
+["f-ang","Conociendo dos lados y el ángulo entre ellos se halla el tercer lado con:",["Ley del coseno","Ley de senos","Semejanza de triángulos","Teorema de Pitágoras"],"\\(c^2 = a^2 + b^2 - 2ab\\cos C\\)."],
+["f-ang","Triángulo con dos lados congruentes:",["Isósceles","Equilátero","Escaleno","Rectángulo"],"Isósceles: dos lados iguales."],
+["f-ang","Si miras hacia abajo a un objeto, el ángulo desde la horizontal se llama:",["Ángulo de depresión","Ángulo de elevación","Ángulo de subida","Ángulo adyacente"],"Hacia abajo = depresión; hacia arriba = elevación."],
+["f-ang","Rectas que se cortan formando cuatro ángulos de 90°:",["Perpendiculares","Paralelas","Oblicuas","Secantes no perpendiculares"],"Perpendicular = 90°."],
+["f-ang","Recta perpendicular que pasa por el punto medio de un segmento:",["Mediatriz","Mediana","Bisectriz","Altura"],"La mediatriz corta en el punto medio y a 90°."],
+["f-ang","Un edificio de 29 m se observa con elevación de 35°. ¿A qué distancia está el observador?",["41,4 m","50,6 m","35,4 m","20,3 m"],"\\(\\tan 35^\\circ = \\frac{29}{d} \\Rightarrow d = \\frac{29}{0{,}700} \\approx 41{,}4\\ \\text{m}\\)."],
+["f-ang","Catetos \\(x\\) y \\(x + 2\\), hipotenusa \\(\\sqrt{10}\\) cm. ¿Cuánto vale \\(x\\)?",["1 cm","3 cm","\\(\\sqrt5\\) cm","1,3 cm"],"\\(x^2 + (x+2)^2 = 10 \\Rightarrow x^2 + 2x - 3 = 0 \\Rightarrow x = 1\\)."],
+["f-ang","Lados de 8 ft y 6 ft con 60° entre ellos. El tercer lado mide:",["7,2 ft","2,1 ft","6,7 ft","2,7 ft"],"\\(c^2 = 64 + 36 - 48 = 52 \\Rightarrow c \\approx 7{,}2\\ \\text{ft}\\)."],
+["f-vec","Vectores con la misma dirección u opuesta, sobre una misma recta:",["Colineales","Perpendiculares","Unitarios","De posición"],"Colineal = sobre la misma línea."],
+["f-vec","¿Cuál de estas cantidades es escalar?",["28 s","35 kg a 45°","\\((5\\hat i + 3\\hat j)\\ \\text{N}\\)","80 ft/s N30°O"],"Un tiempo no tiene dirección."],
+["f-vec","Métodos para sumar vectores:",["Polígono, paralelogramo y analítico","Solo polígono y paralelogramo","Circunferencia, paralelogramo y analítico","Paralelogramo, producto punto y analítico"],"El producto punto no suma vectores."],
+["f-vec","La longitud de la flecha que representa un vector es su:",["Módulo","Sentido","Ángulo director","Sistema de referencia"],"Módulo o norma = tamaño."],
+["f-vec","Sistema de referencia formado por una distancia r y un ángulo θ:",["Coordenadas polares","Coordenadas rectangulares","Coordenadas geográficas","Coordenadas esféricas"],"Polares: (r, θ)."],
+["f-vec","Dos vectores dan resultante máxima 65 y mínima 25. Sus módulos son:",["45 y 20","65 y 0","21 y 15","90 y 0"],"\\(a + b = 65,\\ a - b = 25 \\Rightarrow a = 45,\\ b = 20\\)."],
+["f-vec","Vector unitario de \\(\\vec v = (0, -5, 1)\\):",["\\(\\left(0, -\\frac{5\\sqrt{26}}{26}, \\frac{\\sqrt{26}}{26}\\right)\\)","\\(\\left(0, -\\frac{\\sqrt{26}}{26}, \\frac{\\sqrt{26}}{26}\\right)\\)","\\(\\left(0, -\\frac{\\sqrt6}{6}, \\frac{\\sqrt6}{6}\\right)\\)","\\(\\left(0, -5\\sqrt{26}, -\\frac{\\sqrt6}{26}\\right)\\)"],"\\(|\\vec v| = \\sqrt{26}\\); se divide cada componente para \\(\\sqrt{26}\\)."],
+["f-vec","Vectores unitarios y perpendiculares entre sí:",["Ortonormales","Ortogonales no unitarios","Paralelos","Iguales"],"Orto (perpendicular) + normal (unitario)."],
+["f-vec","¿Qué ángulo cumple \\(\\|\\vec a\\times\\vec b\\| = \\vec a\\cdot\\vec b\\)?",["45°","0°","60°","90°"],"\\(|\\vec a||\\vec b|\\sin\\theta = |\\vec a||\\vec b|\\cos\\theta \\Rightarrow \\tan\\theta = 1 \\Rightarrow \\theta = 45^\\circ\\)."],
+["f-vec","Operación entre dos vectores que da un vector perpendicular a su plano:",["Producto cruz","Producto escalar","Proyección vectorial","Paralelismo"],"El producto cruz (vectorial) es perpendicular a ambos."],
+["f-vec","\\(\\vec u = (-2, 1, 3)\\), \\(\\vec v = (1, 3, 2)\\). ¿Cuánto vale \\(\\vec u\\cdot\\vec v\\)?",["7","5","6","8"],"\\(-2 + 3 + 6 = 7\\)."],
+["f-vec","\\(\\vec a = (2, 10, -2)\\), \\(\\vec b = (1, 5, -1)\\). ¿Cuánto vale \\(\\vec a\\times\\vec b\\)?",["(0, 0, 0)","(20, 4, 20)","(20, −4, 20)","(10, −2, 10)"],"\\(\\vec a = 2\\vec b\\): son paralelos, el producto cruz es nulo."],
+["f-vec","Área del paralelogramo formado por \\(\\vec a = 2\\hat i + 2\\hat j - \\hat k\\) y \\(\\vec b = 2\\hat i + \\hat k\\):",["6 u²","3 u²","4 u²","5 u²"],"\\(\\vec a\\times\\vec b = (2, -4, -4)\\); módulo \\(= \\sqrt{36} = 6\\)."],
+["f-cin","La cinemática estudia:",["El movimiento de los cuerpos sin sus causas","Las propiedades de la luz","La transferencia de calor","La electricidad y el magnetismo"],"Describe el movimiento; las causas las estudia la dinámica."],
+["f-cin","Magnitud escalar = distancia recorrida / tiempo:",["Rapidez media","Velocidad media","Aceleración","Trayectoria"],"Distancia (escalar) → rapidez. Desplazamiento (vector) → velocidad."],
+["f-cin","En la gráfica posición–tiempo del MRU, la pendiente representa:",["La velocidad","La aceleración","El desplazamiento","El trabajo"],"Pendiente = Δx/Δt = velocidad."],
+["f-cin","Si la rapidez media en un intervalo es cero, entonces:",["La velocidad media también es cero","La trayectoria no es recta","El desplazamiento supera a la distancia","La velocidad media es distinta de cero"],"Distancia 0 implica que no se movió: desplazamiento 0."],
+["f-cin","Si el movimiento es en línea recta y en un solo sentido:",["Rapidez media = velocidad media (en módulo)","La rapidez media siempre es mayor","La rapidez media es menor","El desplazamiento supera la distancia"],"Distancia y desplazamiento coinciden."],
+["f-cin","Una bicicleta va hacia +x y frena poco a poco. Entonces:",["La aceleración apunta hacia la izquierda","La aceleración apunta hacia la derecha","La aceleración es cero","La velocidad apunta a la izquierda"],"Al frenar, la aceleración es opuesta a la velocidad."],
+["f-cin","Una gata huye a 7,5 m/s con 60 m de ventaja; la niña corre a 10 m/s. ¿Cuándo la alcanza?",["24 s","32,5 s","17,2 s","20,8 s"],"Velocidad relativa 2,5 m/s: \\(t = \\frac{60}{2{,}5} = 24\\ \\text{s}\\)."],
+["f-cin","Un auto a 30 m/s debe detenerse en 342 m. Aceleración necesaria:",["−1,32 m/s²","−0,8 m/s²","0,4 m/s²","1,32 m/s²"],"\\(0 = 900 + 2a(342) \\Rightarrow a \\approx -1{,}32\\ \\text{m/s}^2\\)."],
+["f-cin","En un lanzamiento vertical, es FALSO que:",["La altura máxima no depende de la velocidad inicial","Al volver, la rapidez es igual a la inicial","Arriba la velocidad es cero","Subir y bajar tardan lo mismo"],"\\(h = \\frac{v_0^2}{2g}\\): sí depende de \\(v_0\\)."],
+["f-cin","Velocidad de una pelota en el punto más alto de un tiro vertical:",["0 m/s","2 m/s","Mayor que 0","Menor que 0"],"Se detiene un instante antes de bajar."],
+["f-cin","Disparo horizontal a 40 m/s. ¿Cuándo la rapidez llega a 80 m/s? (g = 9,8)",["7,1 s","8,2 s","6,5 s","7,6 s"],"\\(v_y = \\sqrt{6400 - 1600} \\approx 69{,}3 \\Rightarrow t = \\frac{69{,}3}{9{,}8} \\approx 7{,}1\\ \\text{s}\\)."],
+["f-cin","En un tiro parabólico, el módulo de la velocidad en el punto más alto es:",["\\(v_{0x}\\)","\\(\\sqrt{v_{0x}^2 + v_{0y}^2}\\)","0","\\(v_{fy}\\)"],"Allí \\(v_y = 0\\) y solo queda la horizontal."],
+["f-cin","P se lanza hacia arriba a 60 m/s y Q se suelta al mismo tiempo. ¿Desde qué altura debe caer Q para encontrarse en la altura máxima de P?",["367,2 m","450,0 m","187,7 m","210,3 m"],"\\(h_{max} = \\frac{60^2}{2(9{,}8)} \\approx 183{,}6\\) m en 6,12 s; Q cae 183,6 m en ese tiempo: \\(183{,}6 + 183{,}6 \\approx 367\\) m."],
+["f-din","La dinámica estudia:",["El movimiento y sus causas","Solo los sistemas en equilibrio","La luz visible","Electricidad y magnetismo"],"Las causas del movimiento son las fuerzas."],
+["f-din","Reacción perpendicular a la superficie de contacto:",["Fuerza normal","Tensión","Inercia","Fricción cinética"],"Normal = perpendicular."],
+["f-din","La segunda ley de Newton es:",["\\(F = m\\,a\\)","\\(v = a\\,t\\)","\\(W = F\\,d\\)","\\(d = v\\,t\\)"],"Ley fundamental de la dinámica."],
+["f-din","Un móvil acelera sobre una superficie rugosa. Si duplicas la fuerza horizontal, la aceleración:",["Aumenta más del doble","Aumenta exactamente el doble","Aumenta menos del doble","Se vuelve cero"],"\\(a = \\frac{F - f}{m}\\); \\(f\\) no cambia, así que \\(2F - f\\) es más del doble de \\(F - f\\)."],
+["f-din","Un objeto en reposo o con velocidad constante está en:",["Equilibrio traslacional","Fuerza normal","Fricción cinética","Fuerza neta máxima"],"Fuerza neta cero."],
+["f-din","Al despegar un avión, el pasajero se siente empujado contra el asiento. Es un ejemplo de:",["Primera ley de Newton (inercia)","Segunda ley","Tercera ley","Ninguna ley"],"El cuerpo tiende a mantener su estado de reposo."],
+["f-din","Una cortadora de 25 kg se empuja con 30 N a 37° de la horizontal (sin rozamiento). Su aceleración es:",["0,96 m/s²","1,20 m/s²","0,72 m/s²","18,1 m/s²"],"\\(30\\cos 37^\\circ \\approx 24\\ \\text{N} \\Rightarrow a = \\frac{24}{25} \\approx 0{,}96\\ \\text{m/s}^2\\)."],
+["f-din","En un plano inclinado, la normal comparada con el peso es:",["Menor","Igual","Mayor","No existe"],"\\(N = mg\\cos\\theta \\lt mg\\)."],
+["f-din","Ley que dice que a toda acción corresponde una reacción igual y opuesta:",["Acción y reacción","Principio fundamental","Inercia","Conservación de la energía"],"Tercera ley de Newton."],
+["f-ene","Fuerza cuyo trabajo en una trayectoria cerrada es cero:",["Gravitacional","Fricción","Propulsión","Empuje del motor"],"La gravedad es conservativa."],
+["f-ene","Sobre las fuerzas NO conservativas, es FALSO que:",["Su trabajo depende solo de la posición inicial y final","Cambian la energía mecánica","Su trabajo depende del camino","En trayectoria cerrada su trabajo no es cero"],"Depender solo de los extremos es propio de las conservativas."],
+["f-ene","Magnitud escalar = fuerza necesaria para mover un cuerpo a lo largo de un desplazamiento:",["Trabajo","Energía","Fuerza neta","Fricción estática"],"\\(W = F\\,d\\cos\\theta\\)."],
+["f-ene","“El trabajo neto produce un cambio en la energía cinética” se llama:",["Teorema del trabajo y la energía","Conservación de la energía","Principio de homogeneidad","Principio fundamental"],"\\(W_{\\text{neto}} = \\Delta E_c\\)."],
+["f-ene","Fuerza de un resorte = constante × estiramiento:",["Ley de Hooke","Ley de la inercia","Fuerza normal","Fricción estática"],"\\(F = k\\,x\\)."],
+["f-ene","Una pelota de 255 g baja de 36,6 m/s a 33,5 m/s por el aire. Cambio de energía cinética:",["−27,71 J","27,71 J","−39,52 J","31,35 J"],"\\(\\tfrac12(0{,}255)(33{,}5^2 - 36{,}6^2) \\approx -27{,}71\\ \\text{J}\\)."],
+["m-log","Enunciados: Atacames es la capital de Esmeraldas · Galápagos pertenece al Ecuador · ¡Que viva Quito! · ¿Hubo temblores? · Ecuador tiene 23 provincias. ¿Cuántos son proposiciones?",["3","1","2","4"],"Son proposiciones el 1.º, 2.º y 5.º (aunque dos sean falsas). Exclamación y pregunta no lo son."],
+["m-log","Filas de la tabla de verdad con 4 proposiciones:",["16","8","9","12"],"\\(2^4 = 16\\)."],
+["m-log","a: “La bandera de Ecuador tiene un solo color” (F); b: \\(\\frac{a}{b} = \\left(\\frac{b}{a}\\right)^{-1}\\) (V). ¿Cuál es FALSA?",["\\(a\\land b\\)","\\(a\\lor b\\)","\\(b\\lor a\\)","\\(\\neg a\\)"],"Una conjunción con un falso es falsa."],
+["m-log","“Tengo sed, tengo hambre” usa el operador:",["Conjunción","Disyunción exclusiva","Negación","Disyunción inclusiva"],"La coma funciona como “y”."],
+["m-log","Para \\(q\\to r\\), es FALSO que:",["Su inversa es \\(\\neg r\\to\\neg q\\)","Equivale a \\(\\neg q\\lor r\\)","Equivale a \\(\\neg r\\to\\neg q\\)","Su contrarrecíproca es \\(\\neg r\\to\\neg q\\)"],"La inversa es \\(\\neg q\\to\\neg r\\); \\(\\neg r\\to\\neg q\\) es la contrarrecíproca."],
+["m-log","Si \\((p\\land\\neg q)\\to(r\\to\\neg p)\\) es falsa, los valores de p, q, r son:",["1, 0, 1","0, 0, 1","1, 0, 0","0, 1, 1"],"Antecedente 1: p=1, q=0. Consecuente 0: r=1."],
+["m-log","Si \\((\\neg p\\land\\neg q)\\to(\\neg r\\to p)\\) es falsa, los valores de p, q, r son:",["0, 0, 0","0, 0, 1","0, 1, 1","1, 0, 1"],"Antecedente 1: p=0, q=0. \\(\\neg r\\to p\\) falso: \\(\\neg r=1 \\Rightarrow r=0\\)."],
+["m-log","\\([(p\\lor q)\\to r]\\lor[(p\\lor q)\\land\\neg r]\\) es:",["Tautología","Contradicción","Contingencia","Depende de los valores"],"El segundo corchete es la negación del primero: \\(X\\lor\\neg X\\)."],
+["m-log","\\([(a\\to b)\\land(\\neg b\\lor a)]\\to\\neg b\\) es:",["Contingencia","Tautología","Contradicción","Verdadera cuando a = b = 1"],"Con a=b=1 vale 0; con a=b=0 vale 1."],
+["m-log","\\((b\\land\\neg a)\\lor(b\\to a)\\) es:",["Tautología","Contradicción","Contingencia","Falsa con a = b = 1"],"\\(b\\to a\\) solo falla con \\(b=1,\\ a=0\\), y justo ahí \\(b\\land\\neg a = 1\\)."],
+["m-log","Una proposición es:",["Una unidad semántica que es verdadera o falsa","Algo siempre verdadero","Algo siempre falso","Verdadera y falsa a la vez"],"Tiene un único valor de verdad."],
+["m-log","¿Cuál es una proposición?",["Guayaquil es la capital del Ecuador","Mañana lloverá","Barcelona es el mejor equipo","¡Qué es eso…!"],"Es falsa, pero se puede verificar."],
+["m-con","Re = {0,…,9}, A = {1,3,5,7}, B = {2,3,5,7}, C = {2,4,6,8}. \\((A - C)\\cup(B - C)\\) =",["{1, 3, 5, 7}","{2, 4, 5, 7}","{1, 3, 6, 8}","{0, 9, 7, 8}"],"\\(A - C = \\{1,3,5,7\\}\\); \\(B - C = \\{3,5,7\\}\\)."],
+["m-con","Con los mismos conjuntos, \\((Re - C)\\cap B\\) =",["{3, 5, 7}","{4, 5, 7}","{3, 6, 8}","{0, 9, 7}"],"\\(Re - C = \\{0,1,3,5,7,9\\}\\); al intersecar con \\(B\\) queda \\(\\{3,5,7\\}\\)."],
+["m-con","A = {0,2,4,5}, B = {1,2,3,5}, C = {0,3,5,9}, Re = {0,…,9}. \\((A - B)^c\\cap(C\\,\\Delta\\,B)\\) =",["{1, 2, 9}","{0, 2, 7}","{0, 1, 2}","{2, 3, 9}"],"\\((A - B)^c = \\{1,2,3,5,6,7,8,9\\}\\); \\(C\\,\\Delta\\,B = \\{0,1,2,9\\}\\)."],
+["m-con","Mismos conjuntos: \\([(B\\cap C)\\cup(A\\cap B)]^c\\) =",["{0, 1, 4, 6, 7, 8, 9}","{2, 3, 4, 6, 7, 8, 9}","{2, 3, 5}","{5}"],"\\(B\\cap C = \\{3,5\\}\\); \\(A\\cap B = \\{2,5\\}\\); unión \\(\\{2,3,5\\}\\); el complemento es lo demás."],
+["m-con","Re = {a,…,i}, A = {a,c,e,g,i}, B = {b,d,f,i}, C = {d,e,f}. \\((A - B)^c\\cup C\\) =",["{b, d, e, f, h, i}","{a, d, e, f, h, i}","{b, d, e, f, g, h}","{a, d, e, f, g, i}"],"\\(A - B = \\{a,c,e,g\\}\\); complemento \\(\\{b,d,f,h,i\\}\\); unir con \\(C\\) agrega e."],
+["m-con","Re = {1,…,10}, A = {2,…,7}, B = {5,…,9}, C = {1,2,3,4,5,9,10}. \\((A\\cap B)^c - (B - C)\\) =",["{1, 2, 3, 4, 9, 10}","{1, 2, 3, 4, 5, 6}","{2, 3, 4, 5, 6, 7}","{1, 2, 3, 4, 8, 9}"],"\\((A\\cap B)^c = \\{1,2,3,4,8,9,10\\}\\); \\(B - C = \\{6,7,8\\}\\); se quita el 8."],
+["m-con","De 70 alumnos, a 30 les gusta Química, a 50 Matemáticas y a 5 ninguna. ¿A cuántos les gustan ambas?",["15","5","10","20"],"\\(65 = 30 + 50 - x \\Rightarrow x = 15\\)."],
+["m-ari","Mínimo común múltiplo de 15 y 25:",["75","375","15","5"],"\\(3\\cdot5^2 = 75\\)."],
+["m-ari","\\(-6m + 8n + 5 - m - n - 6m - 11 =\\)",["\\(-13m + 7n - 6\\)","\\(13m - 7n - 6\\)","\\(13m + 7n - 6\\)","\\(-13m - 7n + 6\\)"],"m: −6 −1 −6 = −13; n: 8 − 1 = 7; números: 5 − 11 = −6."],
+["m-ari","\\(\\left(1{,}\\overline{3} + 0{,}1\\right)\\div\\frac35 =\\)",["\\(\\frac{43}{18}\\)","\\(\\frac{43}{30}\\)","\\(\\frac73\\)","\\(\\frac{21}{25}\\)"],"\\(\\frac43 + \\frac1{10} = \\frac{43}{30}\\); \\(\\frac{43}{30}\\cdot\\frac53 = \\frac{43}{18}\\)."],
+["m-ari","\\(\\frac{5}{14}\\left(1{,}8 + 0{,}0\\overline{6}\\right) =\\)",["\\(\\frac23\\)","\\(\\frac32\\)","\\(\\frac{140}{93}\\)","\\(\\frac{93}{140}\\)"],"\\(\\frac95 + \\frac1{15} = \\frac{28}{15}\\); \\(\\frac{28}{15}\\cdot\\frac{5}{14} = \\frac23\\)."],
+["m-alg","\\(\\dfrac{2a^{-4}b^4}{(3a^{-2}b^3)^2} =\\)",["\\(\\frac{2}{9b^2}\\)","\\(\\frac29\\)","\\(\\frac{4a}{9b^2}\\)","\\(\\frac{2a}{9b^2}\\)"],"Denominador \\(9a^{-4}b^6\\); las \\(a\\) se cancelan y queda \\(b^{-2}\\)."],
+["m-alg","\\(8x^3 + 12x^2a + 6xa^2 + a^3 =\\)",["\\((2x + a)^3\\)","\\((x + a)^3\\)","\\((2x + a)^2\\)","\\((x + a)^2\\)"],"Cubo de un binomio con 2x y a."],
+["m-alg","\\(\\dfrac{3}{2-\\sqrt{4-x}}\\cdot\\dfrac{2}{2+\\sqrt{4-x}} =\\)",["\\(\\frac6x\\)","\\(-\\frac6x\\)","\\(x\\)","\\(-x\\)"],"Denominador: \\(4 - (4 - x) = x\\)."],
+["m-ecu","Una ecuación lineal en x tiene la forma:",["\\(ax + b = 0\\)","\\(ax^2 + bx + c = 0\\)","\\(a + b = 0\\)","\\(ax^2 + b = 0\\)"],"Primer grado: x elevado a 1."],
+["m-ecu","Solución de \\(\\begin{cases}6s + 5t = 22\\\\ 2s + 7t = -14\\end{cases}\\)",["\\(s = 7,\\ t = -4\\)","\\(s = 7,\\ t = 4\\)","\\(s = -7,\\ t = 4\\)","\\(s = -7,\\ t = -4\\)"],"Reducción: t = −4, luego s = 7."],
+["m-ecu","Sistema \\(4x = 5y + 22\\), \\(3y = 2x - 10\\). ¿Cuánto vale \\(\\frac{x}{y}\\)?",["4","6","2","\\(\\frac14\\)"],"\\(x = 8,\\ y = 2\\)."],
+["m-ecu","En \\(x^2 - (K + 2)x + (7K - 1) = 0\\), ¿qué K hace que el producto de raíces sea 13?",["2","1","3","4"],"\\(7K - 1 = 13 \\Rightarrow K = 2\\)."],
+["m-ecu","En \\(x^2 - (3 - K)x + (7K - 1) = 0\\), la suma de raíces es el triple del producto. K =",["\\(\\frac{3}{11}\\)","\\(\\frac{11}{3}\\)","\\(\\frac{5}{12}\\)","\\(\\frac{12}{5}\\)"],"\\(3 - K = 21K - 3 \\Rightarrow K = \\frac{6}{22} = \\frac{3}{11}\\)."],
+["m-ecu","Misma ecuación, la suma es el doble del producto. K =",["\\(\\frac13\\)","\\(\\frac12\\)","\\(\\frac14\\)","\\(\\frac15\\)"],"\\(3 - K = 14K - 2 \\Rightarrow 15K = 5\\)."],
+["m-int","\\([-2, 6) - (2, 8) =\\)",["\\([-2, 2]\\)","\\([2, 2]\\)","\\([-2, 2)\\)","\\((-2, 2]\\)"],"Se quitan los números mayores que 2; el 2 queda."],
+["m-int","Solución de \\(\\frac{x}{2} + 1 \\ge \\frac{x}{3} - 1\\):",["\\(x \\ge -12\\)","\\(x \\ge 12\\)","\\(x \\gt -12\\)","\\(x \\le -12\\)"],"Multiplica por 6: \\(3x + 6 \\ge 2x - 6 \\Rightarrow x \\ge -12\\)."],
+["m-int","\\([3, 6) - (4, 8) =\\)",["\\([3, 4]\\)","\\([3, 8]\\)","\\([3, 8)\\)","\\([3, 6)\\)"],"Se quita todo lo mayor que 4."],
+["m-fun","Dominio de \\(f(x) = \\frac{3x - 4}{x + 2}\\):",["\\(\\mathbb{R} - \\{-2\\}\\)","\\(\\mathbb{R} - \\{2\\}\\)","\\(\\mathbb{R} - \\{0\\}\\)","\\(\\mathbb{R}\\)"],"\\(x + 2 \\neq 0\\)."],
+["m-fun","Rango de \\(f(x) = \\frac{x + 1}{x - 1}\\):",["\\(\\mathbb{R} - \\{1\\}\\)","\\(\\mathbb{R} - \\{-1\\}\\)","\\(\\mathbb{R}^+\\)","\\(\\mathbb{R}^-\\)"],"La función nunca toma el valor 1 (asíntota horizontal y = 1)."],
+["m-fun","Dominio de \\(f(x) = \\sqrt{x^2 - 9}\\):",["\\((-\\infty, -3] \\cup [3, +\\infty)\\)","\\((-\\infty, -3) \\cup [3, +\\infty)\\)","\\((-\\infty, -3) \\cup (3, +\\infty)\\)","\\([-3, 3]\\)"],"\\(x^2 - 9 \\ge 0\\); \\(\\pm 3\\) se incluyen porque \\(\\sqrt0\\) existe."],
+["m-fun","En la función lineal \\(y = ax + b\\), es correcto que:",["Corta al eje y en \\((0, b)\\)","Tiene dos cortes con el eje x","b es la pendiente","Siempre es horizontal"],"Con x = 0, y = b."],
+["m-fun","Proposición FALSA sobre funciones lineales de ℝ en ℝ:",["Solo pueden ser crecientes o constantes","Su gráfica es una recta","Son de primer grado","Su regla es \\(y = ax + b\\)"],"También pueden ser decrecientes (a < 0)."],
+["m-fun","La regla de correspondencia de una función se expresa mediante:",["Una fórmula","Una gráfica","Un dibujo","Una relación de conjuntos"],"Es la ley que asigna a cada x su y."],
+["m-fun","Vértice de \\(f(x) = 2x^2 - 4x\\):",["\\((1, -2)\\)","\\((1, 0)\\)","\\((-1, 0)\\)","\\((-1, -2)\\)"],"\\(x = \\frac{4}{4} = 1\\); \\(f(1) = 2 - 4 = -2\\)."],
+["m-fun","Para \\(f(x) = x^2 - 2x + 1\\), es FALSO que:",["\\(f\\) es par","\\(\\text{Rg}\\,f = [0, +\\infty)\\)","El eje de simetría es \\(x = 1\\)","Corta al eje x en \\((1, 0)\\)"],"Es \\((x - 1)^2\\): simétrica respecto a \\(x = 1\\), no al eje y."],
+["m-fun","Rango de \\(f(x) = -x^2 - 4x + 5\\):",["\\((-\\infty, 9]\\)","\\([9, +\\infty)\\)","\\([2, +\\infty)\\)","\\((-\\infty, 2]\\)"],"Vértice en \\(x = -2,\\ y = 9\\); abre hacia abajo."],
+["m-fun","\\(f(x) = 1 - x\\), \\(g(x) = x - 3\\). \\(\\frac{f(x)\\cdot g(x)}{2} =\\)",["\\(\\frac{-x^2 + 4x - 3}{2}\\)","\\(\\frac{x^2 + 4x - 3}{2}\\)","\\(\\frac{x^2 - 4x + 3}{2}\\)","\\(\\frac{-x^2 - 4x - 3}{2}\\)"],"\\((1 - x)(x - 3) = -x^2 + 4x - 3\\)."],
+["m-fun","\\(f(x) = 1 - \\frac{x}{2}\\), \\(g(x) = \\frac{x}{3} - 3\\). \\(f(x) + g(x) =\\)",["\\(-2 - \\frac{x}{6}\\)","\\(2 - \\frac{x}{6}\\)","\\(-2 + \\frac{x}{6}\\)","\\(2 + \\frac{x}{6}\\)"],"\\(1 - 3 = -2\\); \\(-\\frac{x}{2} + \\frac{x}{3} = -\\frac{x}{6}\\)."],
+["m-fun","\\(f(x) = x + 3\\), \\(g(x) = x - 2\\). \\(2f(x) + 3g(x) =\\)",["\\(5x\\)","\\(5x - 1\\)","\\(5x + 1\\)","\\(-5x\\)"],"\\(2x + 6 + 3x - 6 = 5x\\)."],
+["m-fun","Para \\(f(x) = \\begin{cases}-2x + 1, & x \\lt 1\\\\ 3x - 1, & x \\ge 1\\end{cases}\\), es FALSO que:",["\\(\\text{Rg}\\,f = [-1, +\\infty)\\)","Su dominio son todos los reales","Es discontinua en \\(x = 1\\)","\\(\\text{Rg}\\,f = (-1, +\\infty)\\)"],"El tramo 1 da \\((-1, +\\infty)\\) y el tramo 2 da \\([2, +\\infty)\\): el \\(-1\\) nunca se alcanza."],
+["m-est","“Característica de los elementos que se mide u observa; puede ser cuantitativa o cualitativa”:",["Variable","Dato","Atributo","Ente"],"La variable; su valor numérico es el dato."],
+["m-est","Se encuesta a 120 profesores de una universidad sobre clases presenciales o virtuales. Opción INCORRECTA:",["Elemento: un estudiante de estadística","Población: todos los profesores","Muestra: 120 profesores","Variable: cualitativa"],"El elemento es cada profesor, no quien hace la encuesta."],
+["m-est","Se mide la estatura de los estudiantes de 2.º A de bachillerato. Opción INCORRECTA:",["Variable cuantitativa discreta","Población: estudiantes de 2.º de bachillerato","Muestra: estudiantes de 2.º A","Elemento: cada estudiante"],"La estatura se mide: es continua."],
+["m-est","Cociente entre la frecuencia absoluta y el tamaño n:",["Frecuencia relativa","Frecuencia absoluta acumulada","Frecuencia relativa acumulada","Tabla tipo II"],"\\(h_i = \\frac{f_i}{n}\\)."],
+["m-est","En una tabla con n = 200, una clase tiene hᵢ = 0,05. Su frecuencia absoluta es:",["10","20","30","40"],"\\(f_i = 0{,}05 \\times 200 = 10\\)."],
+["m-est","Dinero $10, 19, 28, 37, 46, 55 con 4, 5, 10, 9, 6, 3 estudiantes. Es correcto que:",["En total tienen $1189","En total tienen $195","La barra más alta mide 55","Las barras crecen de 10 a 55"],"\\(\\sum x_i f_i = 1189\\)."],
+["m-est","Datos 10, 15, 16, y, 20, 22 con mediana 17. Entonces y =",["18","19,5","19","17"],"\\(\\frac{16 + y}{2} = 17 \\Rightarrow y = 18\\)."],
+["m-est","Mediana de 9, 7, 6, 5, 9, 8, 10, 15, 7, 12, 7, 13, 14, 20, 11:",["9","12,5","15","20"],"Ordenados, el 8.º de 15 datos es 9."],
+["m-est","Media de 500, 500, 502, 503, 505, 505, 505, 510, 515, 516:",["506,1","508,2","501,2","510,8"],"\\(\\bar x = \\frac{5061}{10} = 506{,}1\\)."],
+["l-ace","¿Cuál NO es esdrújula?",["María","Cáceres","Exámenes","Galápagos"],"Ma-rí-a es grave (hiato)."],
+["l-ace","Palabra aguda con tilde:",["Acordeón","Célebre","Lápiz","Máster"],"Aguda terminada en n."],
+["l-ace","Palabra grave sin tilde:",["Colombia","Administrar","Guayaquil","Maldecir"],"Co-lom-bia: grave terminada en vocal. Las demás son agudas."],
+["l-ace","Palabra grave con tilde:",["Revólver","Champú","Transición","Vívido"],"Re-vól-ver: grave terminada en r."],
+["l-ace","“Ábremelo” y “cédemelo” son:",["Sobresdrújulas","Esdrújulas","Graves","Agudas"],"La tónica está antes de la antepenúltima."],
+["l-ace","“Examen” y “exámenes” son, en orden:",["Grave y esdrújula","Aguda y grave","Aguda y esdrújula","Grave y sobresdrújula"],"e-xa-men / e-xá-me-nes."],
+["l-ace","Aguda sin tilde:",["Clavel","Cantaron","Playa","Café"],"Cla-vel: aguda terminada en l."],
+["l-com","Lo que dicen las noticias, los videos de YouTube o un correo es el:",["Mensaje","Código","Canal","Contexto"],"Es el contenido que se comunica."],
+["l-com","Envías un correo y el destinatario responde. Eso es:",["Retroalimentación","Decodificación","Codificación","Interferencia"],"La respuesta del receptor."],
+["l-com","La red telefónica, la TV, lo impreso e internet son el:",["Canal","Mensaje","Código","Contexto"],"El medio físico."],
+["l-com","“No es el lugar sino la situación comunicativa”:",["Contexto","Mensaje","Código","Canal"],"El contexto es la situación."],
+["l-com","Convertir la idea en signos claros para que llegue bien al receptor es la:",["Codificación","Decodificación","Retroalimentación","Interferencia"],"La hace el emisor."],
+["l-com","Quien decodifica, vuelve a codificar y responde, convirtiéndose en emisor, es el:",["Receptor activo (retroalimentación)","Receptor pasivo","Emisor activo","Emisor pasivo"],"Al responder hay retroalimentación."],
+["l-lec","Etapa que te familiariza con el texto y lo relaciona con lo que ya sabes:",["Prelectura","Lectura","Poslectura","Esquema"],"Va antes de leer a fondo."],
+["l-lec","Etapas de la lectura:",["Prelectura, lectura y poslectura","Literal, inferencial y crítica","Informativa, connotativa y denotativa","Interpretativa, denotativa y crítica"],"Antes, durante y después."],
+["l-lec","Noticias, tratados científicos y estadísticas pertenecen a la lectura:",["Informativa","Interpretativa","Crítica","Recreativa"],"Buscan datos."],
+["l-lec","Niveles de lectura:",["Literal, inferencial, analógico y crítico-valorativo","Prelectura, lectura y poslectura","Connotativo y denotativo","Investigación e intertextualización"],"Las etapas son otra cosa."],
+["l-lec","Nivel cuya finalidad es extraer las ideas expresadas por el autor:",["Literal","Inferencial","Crítico-valorativo","Analógico"],"Lo explícito."],
+["l-lec","Nivel que elabora conclusiones a partir de la información:",["Inferencial","Literal","Analógico","Crítico-valorativo"],"Inferir = deducir."],
+["l-lec","Nivel que compara varios textos para sacar nuevas ideas:",["Analógico","Crítico","Literal","Inferencial"],"Analogía = comparación."],
+["l-fun","“Informo que los estudiantes aprobaron con un 90 %.” Función:",["Referencial","Apelativa","Fática","Metalingüística"],"Informa datos."],
+["l-fun","“Disfruta tu comida con esta bebida y serás feliz.” Función:",["Apelativa","Expresiva","Metalingüística","Referencial"],"Busca convencer al receptor."],
+["l-fun","“No se dice ‘hubieron estudiantes’, sino ‘hubo’.” Función:",["Metalingüística","Expresiva","Poética","Referencial"],"El idioma habla de sí mismo."],
+["l-fun","“¿Aló? ¿Me escuchas bien?” Función:",["Fática","Apelativa","Poética","Referencial"],"Comprueba el canal."],
+["l-par","Párrafo que compara el país con un edificio dañado por un sismo, al inicio del texto:",["Introducción analógica","Introducción síntesis","Introducción cita","Introducción anécdota"],"Usa una comparación."],
+["l-par","Un autor empieza contando el eclipse que vio a los 8 años. Es una:",["Introducción anécdota","Introducción analógica","Introducción cita","Introducción síntesis"],"Experiencia personal."],
+["l-par","Texto que inicia con “Solo sé que no sé nada”:",["Introducción cita","Introducción anécdota","Introducción síntesis","Introducción analógica"],"Frase célebre."],
+["l-par","Inicio con preguntas sobre si las redes sociales son negativas:",["Introducción interrogante","Introducción analógica","Introducción cita","Introducción anécdota"],"Abre con preguntas."],
+["l-par","Párrafo sobre ropa de verano frente a ropa de invierno:",["Desarrollo de comparación-contraste","Desarrollo de un concepto","Desarrollo de enumeración","Enunciado/solución"],"Compara diferencias."],
+["l-par","“Las TIC son el conjunto de tecnologías…”:",["Desarrollo de un concepto","Comparación-contraste","Enumeración","Enunciado/solución"],"Define."],
+["l-par","Párrafo que lista mamíferos, peces, anfibios, reptiles y aves:",["Desarrollo de enumeración","Desarrollo de un concepto","Comparación-contraste","Enunciado/solución"],"Enumera tipos."],
+["l-par","Párrafos que cierran resumiendo los resultados de una investigación:",["Conclusión síntesis","Conclusión anécdota","Conclusión analógica","Conclusión cita"],"Sintetizar = resumir."],
+["l-par","Conclusión con preguntas no resueltas para futuras investigaciones:",["Conclusión interrogante","Conclusión síntesis","Conclusión cita","Conclusión anécdota"],"Deja preguntas abiertas."],
+["l-ora","Oraciones con un solo sujeto y predicado:",["Simples","Compuestas","Unimembres","Pasivas"],"Un solo verbo conjugado."],
+["l-ora","Oración con más de un verbo conjugado y distintos sujetos:",["Compuesta","Simple","Unimembre","Bimembre simple"],"Une varias proposiciones."],
+["l-ora","Las oraciones enunciativas:",["Informan algo al receptor","Carecen de predicado","Informan algo al emisor","Carecen de sentido"],"Afirman o niegan un hecho."],
+["l-ora","Oraciones que ruegan u ordenan:",["Exhortativas","Interrogativas","Exclamativas","Enunciativas"],"También llamadas imperativas."],
+["l-ora","“¡Señores!” es una oración:",["Unimembre","Bimembre","Activa","Pasiva"],"No se divide en sujeto y predicado."],
+["l-ora","“Posiblemente mañana haya lección.”",["Dubitativa","Enunciativa","Imperativa","Exclamativa"],"Expresa duda."],
+["l-ora","“El maíz es sembrado por el agricultor.”",["Pasiva","Activa","Unimembre","Interrogativa"],"El sujeto recibe la acción."],
+["l-ora","“Luis se va de viaje mientras María se queda en casa.”",["Compuesta","Simple","Unimembre","Interrogativa"],"Dos verbos con sujetos distintos."],
+["l-pal","Derivado de “luz”:",["Lucir","Lunita","Lunes","Lunario"],"Comparten la raíz luc-/luz."],
+["l-pal","“Fuego” es una palabra:",["Primitiva","Derivada","Compuesta","Pasiva"],"No viene de otra."],
+["l-pal","El prefijo de “prehistoria” es:",["Temporal","Locativo","De cantidad","De oposición"],"Pre- = antes."],
+["l-pal","El prefijo de “multimillonario” es:",["De cantidad","Temporal","Locativo","Negativo"],"Multi- = muchos."],
+["l-pal","El prefijo de “antiestético” es:",["Negativo o de oposición","Locativo","Temporal","De cantidad"],"Anti- = contra."],
+["l-pal","Morfemas que se añaden al final y a veces expresan afectividad:",["Sufijos","Prefijos","Sinónimos","Antónimos"],"-ito, -ón, -ucho."],
+["l-pal","Prefijos que señalan una ubicación:",["Locativos","Temporales","De cantidad","Negativos"],"Ante-, sub-, inter-."],
+["l-sem","Sinónimo de “entrada”:",["Acceso","Entrar","Salir","Abrir"],"Mismo significado y misma categoría (sustantivo)."],
+["l-sem","Sinonimia en que dos palabras se intercambian en algunos contextos, pero no en otros:",["Contextual","Referencial","Conceptual","De connotación"],"Depende del contexto."],
+["l-sem","Ejemplo de sinonimia de connotación:",["Amparo–techo","Lindo–hermoso","Bueno–malo","Alegre–triste"],"Techo como amparo es sentido figurado."],
+["l-sem","Palabras que suenan igual, se escriben distinto y significan distinto:",["Homófonas","Homógrafas","Monosémicas","Antónimas"],"Fono = sonido."],
+["l-sem","Palabras que se escriben igual y significan distinto:",["Homógrafas","Homófonas","Sinónimas","Parónimas"],"Grafo = escritura."],
+["l-sem","“Botar / votar” son:",["Homófonas","Homógrafas","Sinónimas","Antónimas"],"Suenan igual."],
+["l-sem","Ejemplo de homógrafas:",["Vino (venir) – vino (bebida)","Hecho – echo","Abría – habría","Mar – tierra"],"Misma escritura."],
+["l-sem","“Capital” es una palabra:",["Polisémica","Monosémica","Heterónima","Parónima"],"Dinero o ciudad principal."],
+["l-sem","“Fisiología” es una palabra:",["Monosémica","Polisémica","Heterónima","Parónima"],"Tiene un solo significado."],
+["l-sem","Ejemplo de hiperónimo con sus hipónimos:",["Meses: enero, febrero, marzo","Pan: panadería, panadero","Corto: cortar, recortar","Carne: carnicería, cárnico"],"Las demás son familias de palabras."],
+["l-sem","Padrino/madrina, padre/madre, caballo/yegua son:",["Heterónimos","Polisémicas","Homófonas","Hiperónimos"],"El género cambia la palabra completa."],
+["l-sem","“Puntual – impuntual” es antonimia:",["De negación (gramatical)","Recíproca","Gradual","Complementaria"],"Se forma con el prefijo in-."],
+["l-con","“En definitiva…” y “Por ello se concluye…” son conectores:",["Conclusivos","Temporales","Espaciales","De equivalencia"],"Cierran una idea."],
+["l-con","“A la izquierda del cuestionario” y “por encima del nivel del agua”:",["Espaciales","Temporales","Conclusivos","De concesión"],"Indican lugar."],
+["l-con","“Debido al virus…” usa un conector de:",["Causa","Consecuencia","Adición","Conclusión"],"Debido a = porque."],
+["l-con","Orden correcto para “Ayer fue un día desastroso. ___ no sonó el despertador. ___ el jefe estaba molesto. ___ perdí la tarjeta, ___ pedí prestado. ___ se pinchó una rueda. ___, fue un día desastroso.”",["En primer lugar, encima, en segundo lugar, así que, para acabar, en conclusión","En conclusión, encima, en primer lugar, para acabar, así que, en segundo lugar","Encima, en conclusión, en primer lugar, así que, para acabar, en segundo lugar","En segundo lugar, en conclusión, en primer lugar, encima, así que, para acabar"],"Orden → adición → orden → consecuencia → cierre → conclusión."],
+["l-tex","Conjunto coherente y ordenado de signos que transmite un mensaje:",["Texto","Párrafo","Sufijo","Heterónimo"],"Definición de texto."],
+["l-tex","Ordena: formación – diversidad – durante – gametos – ocurre – recombinación – genética – permite…",["Durante la formación de los gametos ocurre la recombinación genética, que permite aumentar la diversidad genética.","Ocurre que, durante la formación genética de los gametos, la recombinación permite aumentar la diversidad.","Durante la recombinación de los gametos ocurre la formación genética que permite aumentar la diversidad.","Ocurre que en la recombinación y formación de los gametos se permite aumentar durante la diversidad."],"Es la única con sentido científico correcto: la recombinación ocurre al formarse los gametos."],
+["l-tex","“Una zorra vio unas uvas altas, saltó varias veces sin alcanzarlas y se fue diciendo que estaban verdes.” Tipo de texto:",["Narrativo","Descriptivo","Expositivo","Instructivo"],"Cuenta acciones de un personaje."],
+["l-tex","“El colibrí es pequeño, de plumas verdes brillantes y pico largo y fino.” Tipo de texto:",["Descriptivo","Narrativo","Argumentativo","Dialogal"],"Dice cómo es algo."],
+["l-tex","“Las energías renovables se clasifican en solar, eólica e hidráulica; cada una aprovecha un recurso natural distinto.” Tipo:",["Expositivo","Narrativo","Dialogal","Instructivo"],"Explica y clasifica."],
+["l-tex","“Creo que los celulares deben regularse en clase, porque distraen y bajan el rendimiento.” Tipo:",["Argumentativo","Descriptivo","Narrativo","Instructivo"],"Tesis + razón."],
+["l-tex","“—¿Vienes mañana? —Sí, a las ocho. —Te espero.” Tipo:",["Dialogal","Instructivo","Expositivo","Descriptivo"],"Conversación con guiones."],
+["l-tex","“Abre la caja, separa las piezas y atornilla primero la base.” Tipo:",["Instructivo","Narrativo","Argumentativo","Descriptivo"],"Pasos en imperativo."],
+["l-tex","Un acta de matrimonio del Registro Civil es un texto:",["Jurídico","Periodístico","Científico","Humanístico"],"Documento legal."],
+["l-tex","Un resumen de estudio con muestra, método y porcentajes es un texto:",["Científico","Jurídico","Periodístico","Literario"],"Datos y método de investigación."],
+["l-tex","Un correo que convoca a los docentes a una reunión es un texto:",["De la vida cotidiana","Literario","Periodístico","Jurídico"],"Comunicación práctica del día a día."]
+];
+const Q=RAW.map((r,i)=>({id:"q"+i,tp:r[0],s:r[0][0],q:r[1],o:r[2],e:r[3]}));
+const SUB={f:"fisica",m:"matematicas",l:"lenguaje"};
+const TOP={};for(const k in C)for(const u of C[k].units)TOP[u.id]={...u,c:k};
+
+/* ============ TEMARIO (resumen del documento oficial) ============ */
+const TM={fisica:[["Movimiento","Movimiento y reposo; posición y trayectoria; desplazamiento y distancia; velocidad media e instantánea; MRU; aceleración; MRUV; movimiento circular uniforme; composición de movimientos"],["Fuerzas y Newton","Tipos de fuerzas; la fuerza como vector; peso; ley de Hooke; composición y descomposición; equilibrio; momento de una fuerza; tres leyes de Newton; normal y rozamiento; dinámica del movimiento circular"],["Gravitación","Modelos del universo; gravitación universal; leyes de Kepler; planetas y satélites; campo gravitatorio"],["Energía","Formas de energía; conservación y degradación; trabajo y potencia; energía cinética y potencial; energía mecánica; fuentes renovables y no renovables; máquinas y rendimiento"],["Calor y termodinámica","Temperatura y calor; transferencia del calor; equilibrio térmico; cambios de estado; dilatación; equivalente mecánico del calor; primer y segundo principio; entropía; máquinas térmicas"],["Electricidad y magnetismo","Carga y ley de Coulomb; campo eléctrico; corriente; ley de Ohm; resistencias; efecto Joule; generadores y motores; magnetismo; inducción, Faraday y Lenz; ecuaciones de Maxwell"],["Ondas, sonido y luz","MAS y péndulo; clases y características de ondas; sonido; naturaleza de la luz; reflexión, refracción, interferencia, difracción y polarización"],["Física moderna","Relatividad de Galileo y Einstein; cuerpo negro y Planck; efecto fotoeléctrico; modelo de Bohr; dualidad onda-partícula; radiactividad; fisión y fusión nuclear"]],
+matematicas:[["Números y álgebra","Propiedades de los reales; radicales y potencias; notación científica; intervalos; valor absoluto; logaritmos; polinomios; Ruffini y Horner; factorización"],["Ecuaciones","Primer grado; sistemas lineales; cuadráticas; irracionales; inecuaciones y fraccionarias; sistemas de inecuaciones; programación lineal"],["Funciones","Concepto; afín y a trozos; cuadrática; raíz; valor absoluto; inversa; inyectiva, sobreyectiva y biyectiva; exponencial y logarítmica; progresiones"],["Trigonometría","Ángulos, grados y radianes; seno, coseno, tangente y recíprocas; gráficas"],["Cálculo","Límites y laterales; indeterminaciones; continuidad; Bolzano y Weierstrass; derivadas y aplicaciones; máximos y mínimos; integrales y métodos de integración; área bajo la curva"],["Vectores y geometría","Vectores en ℝ² y ℝ³; producto escalar, vectorial y mixto; rectas y planos; distancias; cónicas: circunferencia, elipse, parábola, hipérbola"],["Matrices","Tipos y operaciones; matriz inversa; Gauss-Jordan; sistemas en notación matricial"],["Estadística y probabilidad","Tablas de frecuencia; tendencia central; dispersión y posición; espacio muestral; probabilidad condicionada; Bayes; Bernoulli, binomial y Poisson; Pearson y regresión lineal"]],
+lenguaje:[["Gramática y ortografía","Acentuación; signos de puntuación; prefijos y sufijos; homonimia, polisemia y paronimia; neologismos y extranjerismos; metaplasmos; vicios sintácticos, semánticos y pragmáticos"],["Lectura","Etapas y niveles; ideas principales; subrayado; resumen; parafrasear; lectura inferencial, denotativa y connotativa; organizadores gráficos"],["Escritura académica","El texto y sus características; ensayo argumentativo; tesis, argumentos y contraargumentos; informe académico; normas APA; citación; reseña; monografía"],["Comunicación oral","Entrevista; debate; foro; conversatorio; declamación; dramatización; entonación"],["Medios digitales","Internet y ética; blog; libro electrónico; periódicos y diccionarios digitales; bibliotecas virtuales; el meme; escritura en redes"],["Literatura","Género épico; teatro clásico; modernismo; generación decapitada; realismo social y generación del 30; nueva narrativa; Rulfo, Icaza, Montalvo, Olmedo, Benedetti, Darío, Mistral"],["Diversidad lingüística","Variedades diastráticas, diafásicas y diatópicas; español de América; lenguas en contacto; diglosia; lenguas originarias del Ecuador"]]};
+
+/* ============ ESTADO ============ */
+let S={done:{},ans:{},ex:[],tm:{}};
+try{const s=JSON.parse(localStorage.getItem("cv6")||"null");if(s)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem("cv6",JSON.stringify(S))}catch(e){}};
+const V=document.getElementById("view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function stats(f){let n=0,ok=0;for(const q of Q)if(f(q)&&S.ans[q.id]){n++;if(S.ans[q.id].ok)ok++}return{n,ok}}
+function lessonsDone(k){const u=C[k].units;return{d:u.filter(x=>S.done[x.id]).length,t:u.length}}
+
+/* ============ VISTAS ============ */
+function home(){
+ const all=Object.keys(C);const totL=all.reduce((a,k)=>a+C[k].units.length,0),dL=all.reduce((a,k)=>a+lessonsDone(k).d,0);const st=stats(()=>1);
+ V.innerHTML=`<section class="hero"><div><span class="tag" style="background:#ffffff1f;color:#fff">Preuniversitario · Bloque 1</span><h1 style="margin-top:12px">Aprende desde cero, practica y llega listo al examen.</h1><p>${totL} lecciones explicadas paso a paso, ${Q.length} preguntas con su porqué, simulacro con tiempo y tarjetas de repaso. Tu avance se guarda en este navegador.</p><div class="actions"><button onclick="location.hash='fisica'">Empezar por la primera lección</button><button class="ghost" style="color:#fff;border-color:#ffffff55" onclick="location.hash='simulacro'">Hacer un simulacro</button></div></div>
+ <div class="path">${all.map(k=>{const l=lessonsDone(k),s=stats(q=>SUB[q.s]==k);return`<a href="#${k}"><b style="background:${C[k].color};color:#161a22">${C[k].name[0]}</b><span><strong>${C[k].name}</strong><br><small style="opacity:.75">${l.d}/${l.t} lecciones · ${s.n?pct(s.ok,s.n)+"% de aciertos":"sin práctica aún"}</small></span></a>`}).join("")}</div></section>
+ <div class="grid">
+ <div class="card"><h3>Cómo usar el campus</h3><ol class="mut" style="padding-left:20px;margin:0"><li>Lee una lección (10–15 min).</li><li>Pulsa <b>Practicar este tema</b> y responde.</li><li>Lee el porqué de cada fallo.</li><li>Cada semana, un simulacro.</li></ol></div>
+ <div class="card"><h3>Tu avance</h3><p class="big">${pct(dL,totL)}%</p><p class="mut">${dL} de ${totL} lecciones · ${st.n} preguntas respondidas · ${pct(st.ok,st.n)}% correctas</p></div>
+ <div class="card"><h3>Último simulacro</h3>${S.ex.length?`<p class="big">${S.ex[S.ex.length-1].s}/${S.ex[S.ex.length-1].t}</p><p class="mut">${esc(S.ex[S.ex.length-1].d)}</p>`:`<p class="mut">Aún no has rendido ninguno. Hazlo cuando termines las primeras lecciones.</p>`}</div></div>`;
+}
+function course(k,lid){
+ const c=C[k];lid=lid||c.units.find(u=>!S.done[u.id])?.id||c.units[0].id;const u=TOP[lid];const i=c.units.findIndex(x=>x.id==lid);
+ V.innerHTML=`<p class="mut" style="margin:0 0 6px">Mis cursos › ${c.name}</p><h1>${c.name}</h1><p class="mut" style="max-width:60ch">${c.desc}</p>
+ <div class="lay"><aside class="card toc"><h3>Lecciones</h3><ol>${c.units.map((x,j)=>`<li><a href="#${k}" data-l="${x.id}" class="${x.id==lid?"on":""}"><span class="chk ${S.done[x.id]?"y":""}">${S.done[x.id]?"✓":j+1}</span>${x.t}</a></li>`).join("")}</ol></aside>
+ <article class="card lesson"><span class="tag">Lección ${i+1} de ${c.units.length}</span><h2>${u.t}</h2>${u.h}
+ <div class="actions"><button id="mk">${S.done[lid]?"Completada ✓":"Marcar como completada"}</button><button class="ghost" id="pr">Practicar este tema (${Q.filter(q=>q.tp==lid).length})</button>${c.units[i+1]?`<button class="ghost" id="nx">Siguiente lección →</button>`:""}</div></article></div>`;
+ V.querySelectorAll("[data-l]").forEach(a=>a.onclick=e=>{e.preventDefault();course(k,a.dataset.l);scrollTo(0,0)});
+ document.getElementById("mk").onclick=()=>{S.done[lid]=!S.done[lid];save();course(k,lid)};
+ document.getElementById("pr").onclick=()=>{PF=lid;location.hash="practica"};
+ const nx=document.getElementById("nx");if(nx)nx.onclick=()=>{S.done[lid]=1;save();course(k,c.units[i+1].id);scrollTo(0,0)};
+}
+function filterOpts(sel){return`<option value="all">Todo el banco (${Q.length})</option>`+Object.keys(C).map(k=>`<optgroup label="${C[k].name}"><option value="${k}" ${sel==k?"selected":""}>Todo ${C[k].name}</option>${C[k].units.map(u=>`<option value="${u.id}" ${sel==u.id?"selected":""}>${u.t}</option>`).join("")}</optgroup>`).join("")}
+const pick=f=>f=="all"?Q:SUB[f[0]]==f&&f.length>2&&!TOP[f]?Q.filter(q=>SUB[q.s]==f):Q.filter(q=>q.tp==f);
+let PF="all",PL=[],PI=0;
+function practice(){
+ PL=shuf(pick(PF));PI=0;
+ V.innerHTML=`<h1>Práctica guiada</h1><p class="mut">Responde y lee la explicación. Las preguntas que fallas vuelven a salir al final de la ronda.</p><div class="row" style="margin:14px 0"><select id="pf" aria-label="Tema">${filterOpts(PF)}</select><button class="ghost" id="wk">Solo mis falladas</button></div><div id="pq" class="card qz"></div>`;
+ document.getElementById("pf").onchange=e=>{PF=e.target.value;practice()};
+ document.getElementById("wk").onclick=()=>{PL=shuf(Q.filter(q=>S.ans[q.id]&&!S.ans[q.id].ok));PI=0;pq()};
+ pq();
+}
+function pq(){
+ const box=document.getElementById("pq");
+ if(!PL.length){box.innerHTML=`<p>No hay preguntas para este filtro. ¡Si elegiste “falladas”, no tienes ninguna pendiente!</p>`;return}
+ if(PI>=PL.length){box.innerHTML=`<h2>Ronda terminada</h2><p class="mut">Respondiste ${PL.length} preguntas.</p><button id="ag">Otra ronda</button>`;document.getElementById("ag").onclick=practice;return}
+ const q=PL[PI],o=shuf(q.o);
+ box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag">${TOP[q.tp].t}</span><span class="mut">${PI+1} / ${PL.length}</span></div><h3 style="margin-top:12px">${esc(q.q)}</h3><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${esc(x)}</button>`).join("")}</div><div id="fb"></div>`;
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  if(box.dataset.lock==q.id)return;box.dataset.lock=q.id;
+  const ok=o[b.dataset.i]==q.o[0];S.ans[q.id]={ok,n:(S.ans[q.id]?.n||0)+1};save();
+  box.querySelectorAll(".opt").forEach(x=>{if(o[x.dataset.i]==q.o[0])x.classList.add("ok")});if(!ok){b.classList.add("bad");PL.push(q)}
+  document.getElementById("fb").innerHTML=`<div class="fb"><b style="color:var(--${ok?"ok":"bad"})">${ok?"¡Correcto!":"Respuesta correcta: "+esc(q.o[0])}</b><p style="margin:.4em 0 0">${esc(q.e)}</p></div><div class="actions"><button id="nq">Siguiente</button><a href="#${TOP[q.tp].c}" data-go="${q.tp}" style="align-self:center">Repasar la lección</a></div>`;
+  document.getElementById("nq").onclick=()=>{PI++;pq()};
+  box.querySelector("[data-go]").onclick=e=>{e.preventDefault();GO=q.tp;location.hash=TOP[q.tp].c};
+ });
+}
+let GO=null,EX=null,TI=null;
+function exam(){
+ clearInterval(TI);
+ V.innerHTML=`<h1>Simulacro de examen</h1><p class="mut" style="max-width:62ch">Preguntas mezcladas de las tres materias, con tiempo y sin ver respuestas hasta el final, como en la prueba real. Al terminar ves tu nota, el detalle por tema y el porqué de cada pregunta.</p>
+ <div class="card qz"><div class="row"><label>Materias <select id="em"><option value="all">Las tres</option>${Object.keys(C).map(k=>`<option value="${k}">${C[k].name}</option>`).join("")}</select></label><label>Preguntas <select id="en"><option>20</option><option selected>40</option><option>60</option></select></label><label>Minutos <select id="et"><option>20</option><option selected>40</option><option>60</option></select></label></div><div class="actions"><button id="go">Comenzar simulacro</button></div></div>
+ ${S.ex.length?`<div class="card qz" style="margin-top:16px"><h3>Historial</h3>${S.ex.slice(-8).reverse().map(x=>`<div class="st"><span class="mut">${esc(x.d)}</span><div class="bar"><i style="width:${pct(x.s,x.t)}%"></i></div><b>${x.s}/${x.t}</b></div>`).join("")}</div>`:""}`;
+ document.getElementById("go").onclick=()=>{
+  const m=document.getElementById("em").value,n=+document.getElementById("en").value,t=+document.getElementById("et").value;
+  let pool=m=="all"?Q:Q.filter(q=>SUB[q.s]==m);
+  if(m=="all"){const per=Math.ceil(n/3);pool=["f","m","l"].flatMap(s=>shuf(Q.filter(q=>q.s==s)).slice(0,per))}
+  const qs=shuf(pool).slice(0,n).map(q=>({q,o:shuf(q.o),a:null}));
+  EX={qs,i:0,end:Date.now()+t*60000};TI=setInterval(tick,1000);eq();
+ };
+}
+function tick(){if(!EX)return;const r=Math.max(0,EX.end-Date.now());const el=document.getElementById("tm");if(el)el.textContent=`${String(r/60000|0).padStart(2,"0")}:${String((r%60000)/1000|0).padStart(2,"0")}`;if(!r)finish()}
+function eq(){
+ const x=EX.qs[EX.i];const done=EX.qs.filter(y=>y.a!=null).length;
+ V.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">Simulacro</h2><span class="timer" id="tm"></span></div><div class="bar" style="margin:12px 0"><i style="width:${pct(done,EX.qs.length)}%"></i></div>
+ <div class="card qz"><div class="row" style="justify-content:space-between"><span class="tag">${C[SUB[x.q.s]].name}</span><span class="mut">Pregunta ${EX.i+1} de ${EX.qs.length}</span></div><h3 style="margin-top:12px">${esc(x.q.q)}</h3><div class="opts">${x.o.map((o,i)=>`<button class="opt ${x.a===i?"sel":""}" data-i="${i}">${String.fromCharCode(65+i)}) ${esc(o)}</button>`).join("")}</div>
+ <div class="actions"><button class="ghost" id="pv" ${EX.i?"":"disabled"}>← Anterior</button><button class="ghost" id="nv">${EX.i<EX.qs.length-1?"Siguiente →":"Revisar"}</button><button id="fin">Entregar (${done}/${EX.qs.length})</button></div></div>`;
+ tick();
+ V.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{x.a=+b.dataset.i;if(EX.i<EX.qs.length-1)EX.i++;eq()});
+ document.getElementById("pv").onclick=()=>{EX.i--;eq()};
+ document.getElementById("nv").onclick=()=>{if(EX.i<EX.qs.length-1){EX.i++;eq()}};
+ const f=document.getElementById("fin");f.onclick=()=>{const left=EX.qs.length-done;if(left&&f.dataset.c!="1"){f.dataset.c="1";f.textContent=`Quedan ${left} sin responder. Pulsa otra vez para entregar`;return}finish()};
+}
+function finish(){
+ clearInterval(TI);if(!EX)return;const e=EX;EX=null;
+ let s=0;const by={};
+ for(const x of e.qs){const ok=x.a!=null&&x.o[x.a]==x.q.o[0];if(ok)s++;S.ans[x.q.id]={ok,n:(S.ans[x.q.id]?.n||0)+1};const t=x.q.tp;by[t]=by[t]||{s:0,t:0};by[t].t++;if(ok)by[t].s++}
+ const d=new Date();S.ex.push({d:d.toLocaleDateString("es-EC")+" "+d.toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit"}),s,t:e.qs.length});save();
+ const nota=(s/e.qs.length*1000).toFixed(0);
+ V.innerHTML=`<h1>Resultado del simulacro</h1><div class="grid"><div class="card"><p class="mut">Aciertos</p><p class="big">${s}/${e.qs.length}</p></div><div class="card"><p class="mut">Equivale a (escala sobre 1000)</p><p class="big">${nota}</p></div><div class="card"><h3>Por tema</h3>${Object.entries(by).sort((a,b)=>a[1].s/a[1].t-b[1].s/b[1].t).map(([t,v])=>`<div class="st"><span style="font-size:14px">${TOP[t].t.split(":")[0]}</span><div class="bar"><i style="width:${pct(v.s,v.t)}%"></i></div><b>${v.s}/${v.t}</b></div>`).join("")}</div></div>
+ <h2 style="margin-top:28px">Revisión pregunta por pregunta</h2>${e.qs.map((x,i)=>{const ok=x.a!=null&&x.o[x.a]==x.q.o[0];return`<div class="card qz" style="margin:10px 0;border-left:5px solid var(--${ok?"ok":"bad"})"><b>${i+1}. ${esc(x.q.q)}</b><p style="margin:.4em 0">Tu respuesta: ${x.a==null?"<i>sin responder</i>":esc(x.o[x.a])}${ok?" ✓":`<br>Correcta: <b>${esc(x.q.o[0])}</b>`}</p><p class="mut" style="margin:0">${esc(x.q.e)}</p></div>`}).join("")}
+ <div class="actions"><button onclick="location.hash='inicio';location.hash='simulacro'">Nuevo simulacro</button></div>`;
+ scrollTo(0,0);
+}
+let FC=[],FI=0,FB=false,FF="all";
+function cards(){
+ FC=[];for(const k in C)for(const u of C[k].units)if(FF=="all"||FF==k)for(const c of u.cards)FC.push({c,t:u.t});FC=shuf(FC);FI=0;FB=false;
+ V.innerHTML=`<h1>Tarjetas de repaso</h1><p class="mut">Lee la pregunta, respóndela en voz alta y toca la tarjeta para ver si acertaste. Usa las flechas del teclado para avanzar.</p><div class="row" style="margin:14px 0"><select id="ff" aria-label="Materia"><option value="all">Todas</option>${Object.keys(C).map(k=>`<option value="${k}" ${FF==k?"selected":""}>${C[k].name}</option>`).join("")}</select></div><div class="qz"><div class="card flash" id="fc" tabindex="0"></div><div class="actions"><button class="ghost" id="fp">← Anterior</button><button id="fn">Siguiente →</button><span class="mut" id="fx" style="align-self:center"></span></div></div>`;
+ document.getElementById("ff").onchange=e=>{FF=e.target.value;cards()};
+ const fc=document.getElementById("fc");fc.onclick=()=>{FB=!FB;fr()};fc.onkeydown=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();FB=!FB;fr()}};
+ document.getElementById("fp").onclick=()=>{FI=(FI-1+FC.length)%FC.length;FB=false;fr()};
+ document.getElementById("fn").onclick=()=>{FI=(FI+1)%FC.length;FB=false;fr()};
+ fr();
+}
+function fr(){const x=FC[FI],el=document.getElementById("fc");if(!el)return;el.className="card flash"+(FB?" back":"");el.innerHTML=`<div><small style="opacity:.7">${x.t}</small><p style="margin:.6em 0 0;font-weight:600">${FB?x.c[1]:x.c[0]}</p>${FB?"":`<small class="mut">Toca para ver la respuesta</small>`}</div>`;document.getElementById("fx").textContent=`${FI+1} de ${FC.length}`}
+function temario(){
+ V.innerHTML=`<h1>Temario oficial</h1><p class="mut" style="max-width:62ch">Resumen de los temas del documento del Bloque 1, agrupados. Marca lo que ya dominas; las casillas se guardan en este navegador.</p><div class="grid tm">${Object.keys(TM).map(k=>{const items=TM[k].flatMap(([g,l])=>l.split("; ").map(x=>k+"|"+x));const d=items.filter(x=>S.tm[x]).length;return`<div class="card"><h3><span class="dot" style="background:${C[k].color};display:inline-block;margin-right:8px"></span>${C[k].name}</h3><div class="bar"><i style="width:${pct(d,items.length)}%"></i></div><p class="mut" style="margin:6px 0">${d} de ${items.length} temas</p>${TM[k].map(([g,l])=>`<details><summary>${g}</summary>${l.split("; ").map(x=>{const id=k+"|"+x;return`<label><input type="checkbox" data-t="${esc(id)}" ${S.tm[id]?"checked":""}>${esc(x)}</label>`}).join("")}</details>`).join("")}</div>`}).join("")}</div>`;
+ V.querySelectorAll("[data-t]").forEach(c=>c.onchange=()=>{S.tm[c.dataset.t]=c.checked;save();const o=[...V.querySelectorAll("details")].map(d=>d.open);temario();V.querySelectorAll("details").forEach((d,i)=>d.open=o[i])});
+}
+function progress(){
+ const rows=Object.keys(TOP).map(t=>{const s=stats(q=>q.tp==t);return{t,...s,tot:Q.filter(q=>q.tp==t).length}});
+ const weak=rows.filter(r=>r.n>=2).sort((a,b)=>a.ok/a.n-b.ok/b.n).slice(0,3);
+ V.innerHTML=`<h1>Mi progreso</h1><div class="grid">${Object.keys(C).map(k=>{const l=lessonsDone(k),s=stats(q=>SUB[q.s]==k);return`<div class="card"><h3>${C[k].name}</h3><p class="mut" style="margin:0">Lecciones</p><div class="st" style="grid-template-columns:minmax(0,1fr) 54px"><div class="bar"><i style="width:${pct(l.d,l.t)}%"></i></div><b>${l.d}/${l.t}</b></div><p class="mut" style="margin:0">Aciertos en práctica</p><div class="st" style="grid-template-columns:minmax(0,1fr) 54px"><div class="bar"><i style="width:${pct(s.ok,s.n)}%;background:var(--blue)"></i></div><b>${pct(s.ok,s.n)}%</b></div></div>`}).join("")}</div>
+ <div class="card" style="margin-top:16px"><h3>Refuerza primero</h3>${weak.length?weak.map(w=>`<p><a href="#practica" data-w="${w.t}">${TOP[w.t].t}</a> — ${pct(w.ok,w.n)}% de aciertos</p>`).join(""):`<p class="mut">Responde al menos dos preguntas por tema para ver tus puntos débiles.</p>`}</div>
+ <div class="card scroll" style="margin-top:16px"><h3>Detalle por tema</h3><table class="stack"><thead><tr><th>Tema</th><th>Respondidas</th><th>Aciertos</th><th>Lección</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${TOP[r.t].t}</td><td>${r.n}/${r.tot}</td><td>${r.n?pct(r.ok,r.n)+"%":"—"}</td><td>${S.done[r.t]?"✓":"—"}</td></tr>`).join("")}</tbody></table></div>
+ <div class="actions"><button class="ghost" id="rs">Borrar mi progreso</button></div>`;
+ V.querySelectorAll("[data-w]").forEach(a=>a.onclick=()=>{PF=a.dataset.w});
+ const rs=document.getElementById("rs");rs.onclick=()=>{if(rs.dataset.c!="1"){rs.dataset.c="1";rs.textContent="¿Seguro? Pulsa otra vez para borrar todo";return}S={done:{},ans:{},ex:[],tm:{}};save();progress()};
+}
+function search(t){
+ t=t.trim().toLowerCase();if(!t){route();return}
+ const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");const n=norm(t);
+ const hits=Object.values(TOP).filter(u=>norm(u.t+" "+u.h.replace(/<[^>]+>/g," ")).includes(n));
+ V.innerHTML=`<h1>Resultados para “${esc(t)}”</h1>${hits.length?`<div class="grid">${hits.map(u=>`<a class="card" href="#${u.c}" data-s="${u.id}" style="text-decoration:none;color:var(--ink)"><span class="tag">${C[u.c].name}</span><h3 style="margin-top:10px">${u.t}</h3></a>`).join("")}</div>`:`<p class="mut">No encontré lecciones con esa palabra. Prueba con otra, por ejemplo “vector”, “tilde” o “mediana”.</p>`}`;
+ V.querySelectorAll("[data-s]").forEach(a=>a.onclick=()=>{GO=a.dataset.s;document.getElementById("q").value=""});
+}
+
+/* ============ LaTeX (KaTeX) ============ */
+const MO={delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false};
+const tex=el=>{try{if(window.renderMathInElement)renderMathInElement(el,MO)}catch(e){}};
+let pend=new Set(),raf=0;
+const mo=new MutationObserver(rs=>{for(const r of rs)pend.add(r.target);if(!raf)raf=requestAnimationFrame(()=>{raf=0;mo.disconnect();for(const t of pend)if(t.isConnected)tex(t);pend.clear();mo.observe(V,{childList:true,subtree:true})})});
+window.mathReady=()=>tex(V);
+/* ============ RUTAS ============ */
+function route(){
+ if(EX&&location.hash!="#simulacro"){clearInterval(TI);EX=null}
+ const r=location.hash.slice(1)||"inicio";
+ document.querySelectorAll("nav.side a").forEach(a=>a.classList.toggle("on",a.dataset.r==r));
+ document.getElementById("side").classList.remove("open");
+ if(C[r]){course(r,GO&&TOP[GO]?.c==r?GO:null);GO=null}
+ else if(r=="practica")practice();else if(r=="simulacro")exam();else if(r=="tarjetas")cards();else if(r=="temario")temario();else if(r=="progreso")progress();else home();
+ scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+document.getElementById("menu").onclick=()=>document.getElementById("side").classList.toggle("open");
+document.getElementById("q").oninput=e=>search(e.target.value);
+addEventListener("keydown",e=>{if(location.hash!="#tarjetas"||e.target.tagName=="INPUT"||e.target.tagName=="SELECT")return;if(e.key=="ArrowRight")document.getElementById("fn")?.click();if(e.key=="ArrowLeft")document.getElementById("fp")?.click()});
+mo.observe(V,{childList:true,subtree:true});
+route();
+}
+</script>
+</body>
+</html>
